@@ -7,6 +7,14 @@ module.exports = {
   ],
   theme: {
     extend: {
+      colors: {
+        "primaryPink": "#e6c1d2",
+        "secondaryPink": "#f7d9d7",
+        "lightPink": "#fae7e3",
+        "primaryGreen": "#9bccd5",
+        "secondaryGreen": "#c3deb6",
+        "lightGreen": "#faf9f0",
+      },
       backgroundImage: {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
         'gradient-conic':
