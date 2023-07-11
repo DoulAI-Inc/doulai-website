@@ -1,7 +1,8 @@
 import mongoose from "mongoose"
 
 const uri = "mongodb+srv://team:doulaiisbest@doulai.8k487fq.mongodb.net/"
-import { encryptPassword } from './encryptPassword';
+import { convertHexToBuffer, deriveKeyFromPassword, encryptPassword } from '@/utils/encryptPassword';
+import generateRandomId from "@/utils/generateRandomUserId";
 
 mongoose.connect(uri, {
     useNewUrlParser: true,
@@ -13,6 +14,7 @@ mongoose.connect(uri, {
   });
 
 const userSchema = new mongoose.Schema({
+  user_id: String,
   username: String,
   email: String,
   salt: String,
@@ -23,19 +25,49 @@ const User = mongoose.models.User ?? mongoose.model("User", userSchema)
 
 async function createUser(username, email, password) {
   let { salt, key } = await encryptPassword(password)
+  let user_id = generateRandomId()
+  console.log(`Id: ${user_id}`)
   console.log(`Salt: ${salt}\nKey: ${key}`)
-  let checkingForProf = await User.findOne({username: username})
-  if(checkingForProf) {
+  let checkingForUser = await User.findOne(
+    {
+      $or: [
+        {username},
+        {email}
+      ]
+    }
+    )
+  if(checkingForUser) {
+    console.log("User already exists")
     return {success: false, error: "User already exists"}
   } 
-  let newProfile = User({
+  let newUser = User({
+    user_id,
     username, email, salt, key
   });
-  const saved = await newProfile.save()
+  const saved = await newUser.save()
   console.log("New User: ", saved)
   return {success: true, user: saved};
 }
+
+async function loginUser(usernameOrEmail, password) {
+  let user = await User.findOne({
+    $or: [
+      {username: usernameOrEmail},
+      {email: usernameOrEmail}
+    ]
+  })
+  if(user) {
+    let salt = user.salt
+    let { keyString} = await deriveKeyFromPassword(password, convertHexToBuffer(salt))
+    console.log(`User Key: ${user.key} and or generated key: ${keyString}`)
+    if(user.key == keyString) return { success: true, user: user}
+    return { success: false, error: "Incorrect password" }
+  } else {
+    return { success: false, error: "User with that username or email doesn't exist" }
+  }
+}
   
 module.exports = {
-  createUser
+  createUser,
+  loginUser
 }

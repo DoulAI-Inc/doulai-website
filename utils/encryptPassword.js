@@ -95,7 +95,7 @@ export const deriveKeyFromPassword = async (passwordString, saltBuffer) => {
   return { keyString, saltString };
 };
 
-export async function encryptPassword(password) {
+export async function encryptPassword(password, salt = null) {
   let { keyString, saltString } = await deriveKeyFromPassword(password)
   let data = {};
   data.key = keyString;

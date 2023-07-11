@@ -9,7 +9,7 @@ const sacramento = Sacramento({
   
   const playfair = Playfair({
     subsets: ["latin"],
-    weight: ["300", "400", "500", "600", "700", "800"]
+    weight: ["400", "500", "600", "700", "800", "900"]
   })
   
 export default function Page() {
@@ -31,6 +31,7 @@ export default function Page() {
         })
         if(data.success) alert("Successfully created user!")
     }
+    
     return (
         <div>
         <Navbar></Navbar>
