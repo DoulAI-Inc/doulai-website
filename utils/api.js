@@ -5,7 +5,7 @@ import { convertHexToBuffer, deriveKeyFromPassword, encryptPassword } from '@/ut
 import generateRandomId from "@/utils/generateRandomUserId";
 
 
-const connectMongo = async () =>  {
+export const connectMongo = async () =>  {
   console.log("Attempting to connect to database")
   await mongoose.connect(uri, {
     useNewUrlParser: true,
@@ -17,7 +17,6 @@ const connectMongo = async () =>  {
 });
 }
 
-export default connectMongo
 
 const userSchema = new mongoose.Schema({
   user_id: String,
