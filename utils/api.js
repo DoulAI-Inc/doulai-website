@@ -18,12 +18,17 @@ const userSchema = new mongoose.Schema({
   username: String,
   email: String,
   salt: String,
-  key: String
+  key: String,
+  trimester: Number,
+  todos: [String],
+  createdAt: {type: Date, default: Date.now},
+  streakStart: Date,
+  streakEnd: Date
 })
 
 const User = mongoose.models.User ?? mongoose.model("User", userSchema)
 
-async function createUser(username, email, password) {
+export async function createUser(username, email, password) {
   let { salt, key } = await encryptPassword(password)
   let user_id = generateRandomId()
   console.log(`Id: ${user_id}`)
@@ -36,6 +41,10 @@ async function createUser(username, email, password) {
       ]
     }
     )
+  if(password.length < 6) {
+    console.log("Password is less than 6 characters")
+    return {success: false, error: "Password must be more than 6 characters"}
+  }
   if(checkingForUser) {
     console.log("User already exists")
     return {success: false, error: "User already exists"}
@@ -49,7 +58,31 @@ async function createUser(username, email, password) {
   return {success: true, user: saved};
 }
 
-async function loginUser(usernameOrEmail, password) {
+export async function updateTodos(user_id, todos) {
+  let updated = await User.updateOne({user_id}, {
+    $set: {
+      todos
+    }
+  })
+  console.log("Updated: ", updated)
+  if(!updated) {
+    console.log("All is well")
+    return { success: false, error: "Couldn't add new todo"}
+  }
+  return {success: true, user: updated}
+}
+
+export async function checkForUser(usernameOrEmail) {
+  let user = await User.findOne({
+    $or: [
+      {username: usernameOrEmail},
+      {email: usernameOrEmail}
+    ]
+  })
+  return user
+}
+
+export async function loginUser(usernameOrEmail, password) {
   let user = await User.findOne({
     $or: [
       {username: usernameOrEmail},
@@ -65,9 +98,4 @@ async function loginUser(usernameOrEmail, password) {
   } else {
     return { success: false, error: "User with that username or email doesn't exist" }
   }
-}
-  
-module.exports = {
-  createUser,
-  loginUser
 }

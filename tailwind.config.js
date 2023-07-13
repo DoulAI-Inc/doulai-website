@@ -7,6 +7,10 @@ module.exports = {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        "sacramento": ['Sacramento', 'cursive'],
+        "playfair": ['Playfair', 'serif']
+      },
       colors: {
         "primaryPink": "#e6c1d2",
         "secondaryPink": "#f7d9d7",

@@ -8,11 +8,13 @@ async function handler(req, res) {
     let { username, email, password } = req.body;
     let data = await createUser(username, email, password);
     if(data.success) {
-        console.log("User: ", data.user)
+        console.log("Created User: ", data.user)
         req.session.user = {user_id: data.user.user_id, username: data.user.username, email: data.user.username}
-        res.json(data)
+        await req.session.save()
+        console.log("Session: ", req.session.user)
+        res.send(data)
     } else {
         console.log("Error: ", data.error)
-        res.json(data)
+        res.send(data)
     }
 }
