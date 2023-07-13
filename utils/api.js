@@ -17,6 +17,7 @@ const connectMongo = async () =>  {
 });
 }
 
+await connectMongo()
 
 // export default connectMongo
 
