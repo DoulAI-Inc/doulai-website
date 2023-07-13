@@ -5,6 +5,7 @@ import { withIronSessionApiRoute } from "iron-session/next"
 export default withIronSessionApiRoute(handler, ironOptions)
 
 async function handler(req, res) {
+    await connectMongo()
     let { user_id, todos } = req.body;
     console.log({ user_id, todos })
     let data = await updateTodos(user_id, todos)

@@ -17,9 +17,7 @@ const connectMongo = async () =>  {
 });
 }
 
-connectMongo()
-
-// export default connectMongo
+export default connectMongo
 
 const userSchema = new mongoose.Schema({
   user_id: String,

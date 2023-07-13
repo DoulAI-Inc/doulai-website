@@ -5,6 +5,7 @@ import { withIronSessionApiRoute } from "iron-session/next"
 export default withIronSessionApiRoute(handler, ironOptions)
 
 async function handler(req, res) {
+    await connectMongo()
     let { username, email, password } = req.body;
     let data = await createUser(username, email, password);
     if(data.success) {
