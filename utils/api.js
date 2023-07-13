@@ -7,7 +7,7 @@ import generateRandomId from "@/utils/generateRandomUserId";
 
 export const connectMongo = async () =>  {
   // if(mongoose.connection.readyState == 3 || mongoose.connection.readyState == 0) {
-    console.log("Connection: ", mongooose.connection)
+    console.log("Connection: ", mongoose.connection)
     console.log("Attempting to connect to database")
     await mongoose.connect(uri, {
       useNewUrlParser: true,
