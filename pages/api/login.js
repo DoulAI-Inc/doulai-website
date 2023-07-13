@@ -6,6 +6,7 @@ import connectMongo from "@/utils/api";
 export default withIronSessionApiRoute(handler, ironOptions)
 
 async function handler(req, res) {
+    await connectMongo()
     let { usernameOrEmail, password } = req.body;
     let data = await loginUser(usernameOrEmail, password);
     if(!usernameOrEmail || !password) {

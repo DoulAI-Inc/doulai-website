@@ -1,4 +1,4 @@
-import mongoose, { connect } from "mongoose"
+import mongoose from "mongoose"
 
 const uri = process.env.MONGO_URI
 import { convertHexToBuffer, deriveKeyFromPassword, encryptPassword } from '@/utils/encryptPassword';
