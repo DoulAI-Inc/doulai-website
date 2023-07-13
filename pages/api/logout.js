@@ -1,6 +1,6 @@
-import connectMongo from "@/utils/api";
 import { ironOptions } from "@/utils/ironConfig";
 import { withIronSessionApiRoute } from "iron-session/next"
+import connectMongo from "@/utils/api";
 
 export default withIronSessionApiRoute(handler, ironOptions)
 
