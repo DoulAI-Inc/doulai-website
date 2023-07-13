@@ -1,24 +1,7 @@
-import { Pacifico, Playfair, Sacramento } from 'next/font/google'
 import Navbar from '@/components/Navbar'
 import { withIronSessionSsr } from 'iron-session/next'
 import { ironOptions } from '@/utils/ironConfig'
 import { checkForUser } from '@/utils/api'
-
-const sacramento = Sacramento({
-  subsets: ["latin"],
-  weight: "400"
-})
-
-const playfair = Playfair({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800", "900"]
-})
-
-
-const pacifico = Pacifico({
-  subsets: ["latin"],
-  weight: ["400"]
-})
 
 export const getServerSideProps = withIronSessionSsr(async function({req, res}) {
   let user = await checkForUser(req.session.user.username)

@@ -1,17 +1,11 @@
 import { withIronSessionSsr } from "iron-session/next"
 import { ironOptions } from "@/utils/ironConfig"
-import { Sacramento, Playfair, Pacifico } from "next/font/google"
 import { checkForUser } from "@/utils/api"
 import Navbar from "@/components/Navbar"
 import { useState } from "react"
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
 import { faCross, faListCheck, faPenNib, faTrash, faXmark } from "@fortawesome/free-solid-svg-icons"
 import { useRouter } from "next/router"
-
-const sacramento = Sacramento({
-  subsets: ["latin"],
-  weight: "400"
-})
 
 export const getServerSideProps = withIronSessionSsr(async function({req, res}) {
     let user = await checkForUser(req.session.user.username)

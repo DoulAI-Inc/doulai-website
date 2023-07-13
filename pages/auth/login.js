@@ -1,18 +1,7 @@
-import { Sacramento, Playfair } from 'next/font/google'
 import Navbar from '@/components/Navbar'
 import { useState } from 'react'
 import { useRouter } from 'next/router'
 
-const sacramento = Sacramento({
-    subsets: ["latin"],
-    weight: "400"
-  })
-  
-  const playfair = Playfair({
-    subsets: ["latin"],
-    weight: ["400", "500", "600", "700", "800", "900"]
-  })
-  
 export default function Page() {
   const router = useRouter()
   const [usernameOrEmail, setUsernameOrEmail] = useState("")
