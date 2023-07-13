@@ -1,9 +1,10 @@
 import Navbar from '@/components/Navbar'
 import { withIronSessionSsr } from 'iron-session/next'
 import { ironOptions } from '@/utils/ironConfig'
-import { checkForUser } from '@/utils/api'
+import { checkForUser, connectMongo } from '@/utils/api'
 
 export const getServerSideProps = withIronSessionSsr(async function({req, res}) {
+  await connectMongo()
   let user = null
   if(req.session.user) {
    user = await checkForUser(req.session.user.username)

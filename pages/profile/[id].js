@@ -1,6 +1,6 @@
 import { withIronSessionSsr } from "iron-session/next"
 import { ironOptions } from "@/utils/ironConfig"
-import { checkForUser } from "@/utils/api"
+import { checkForUser, connectMongo } from "@/utils/api"
 import Navbar from "@/components/Navbar"
 import { useState } from "react"
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
@@ -8,6 +8,7 @@ import { faCross, faListCheck, faPenNib, faTrash, faXmark } from "@fortawesome/f
 import { useRouter } from "next/router"
 
 export const getServerSideProps = withIronSessionSsr(async function({req, res}) {
+    await connectMongo()
     let user = null
     if(req.session.user) {
     user = await checkForUser(req.session.user.username)
