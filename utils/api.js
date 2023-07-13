@@ -10,7 +10,7 @@ mongoose.connect(uri, {
   }).then((res) => {
     console.log("Connected to MongoDB");
   }).catch((err) => {
-    console.log(err);
+    console.log("Mongoose Error: " + err);
   });
 
 const userSchema = new mongoose.Schema({
