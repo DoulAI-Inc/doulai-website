@@ -1,12 +1,13 @@
-import mongoose from "mongoose"
+import mongoose, { connect } from "mongoose"
 
 const uri = process.env.MONGO_URI
 import { convertHexToBuffer, deriveKeyFromPassword, encryptPassword } from '@/utils/encryptPassword';
 import generateRandomId from "@/utils/generateRandomUserId";
 
-console.log("This is the api talking")
 
-/* const connectMongo = */ mongoose.connect(uri, {
+const connectMongo = async () =>  {
+  console.log("Attempting to connect to database")
+  await mongoose.connect(uri, {
     useNewUrlParser: true,
     useUnifiedTopology: true,
   }).then((res) => {
@@ -14,6 +15,8 @@ console.log("This is the api talking")
   }).catch((err) => {
     console.log("Mongoose Error: " + err);
 });
+}
+
 
 // export default connectMongo
 
