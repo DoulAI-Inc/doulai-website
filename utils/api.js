@@ -1,6 +1,6 @@
 import mongoose from "mongoose"
 
-const uri = "mongodb+srv://team:doulaiisbest@doulai.8k487fq.mongodb.net/"
+const uri = process.env.MONGO_URI
 import { convertHexToBuffer, deriveKeyFromPassword, encryptPassword } from '@/utils/encryptPassword';
 import generateRandomId from "@/utils/generateRandomUserId";
 
