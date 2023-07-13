@@ -4,6 +4,8 @@ const uri = process.env.MONGO_URI
 import { convertHexToBuffer, deriveKeyFromPassword, encryptPassword } from '@/utils/encryptPassword';
 import generateRandomId from "@/utils/generateRandomUserId";
 
+console.log("This is the api talking")
+
 const connectMongo = mongoose.connect(uri, {
     useNewUrlParser: true,
     useUnifiedTopology: true,
@@ -13,7 +15,7 @@ const connectMongo = mongoose.connect(uri, {
     console.log("Mongoose Error: " + err);
 });
 
-export default connectMongo
+await connectMongo()
 
 const userSchema = new mongoose.Schema({
   user_id: String,
