@@ -5,7 +5,7 @@ import { checkForUser } from "@/utils/api"
 import Navbar from "@/components/Navbar"
 import { useState } from "react"
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
-import { faPenNib, faTrash } from "@fortawesome/free-solid-svg-icons"
+import { faCross, faListCheck, faPenNib, faTrash, faXmark } from "@fortawesome/free-solid-svg-icons"
 import { useRouter } from "next/router"
 
 const sacramento = Sacramento({
@@ -30,6 +30,44 @@ export const getServerSideProps = withIronSessionSsr(async function({req, res}) 
     const [todoValue, setTodoValue] = useState("")
     const [todos, setTodos] = useState(user.todos ?? [])
 
+    const deleteTodo = async (val) => {
+      let user_id = user.user_id
+      let list = []
+      let stillRemoving = true
+      for(let i = 0; i < todos.length; i++) {
+        if(todos[i] == val && stillRemoving) {
+          stillRemoving = false
+          continue
+        }
+        list.push(todos[i])
+      }
+      let data = await updateTodos(user_id, list)
+      console.log("Data: ", data)
+      if(data.success) {
+          alert("Deleted todo!")
+          router.reload()
+          return
+      } else {
+          alert("Error: " + data.error)
+      }
+      setTodoValue("")
+      setIsAddingTodo(false)
+    }
+
+    const updateTodos = async (user_id, todos) => {
+      let data = await fetch("/api/todos/add", {
+          method: "POST",
+          headers: {
+              "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+              user_id,
+              todos
+          })
+      }).then(res => res.json())
+      return data
+    }
+
     const addTodo = async () => {
         if(todoValue.trim() == "") {
             alert("Sorry we didn't receive any todo to add...")
@@ -41,16 +79,7 @@ export const getServerSideProps = withIronSessionSsr(async function({req, res}) 
             let user_id = user.user_id
             let list = todos
             list.unshift(todoValue)
-            let data = await fetch("/api/todos/add", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    user_id,
-                    todos: list
-                })
-            }).then(res => res.json())
+            let data = await updateTodos(user_id, list)
             console.log("Data: ", data)
             if(data.success) {
                 alert("Added todo!")
@@ -84,7 +113,7 @@ export const getServerSideProps = withIronSessionSsr(async function({req, res}) 
                         <div key={`todo${i}`} className="flex group px-2 py-1">
                             <input type="checkbox" className={`w-3 peer group h-3 my-auto mr-2 appearance-none bg-white checked:bg-gray-200 rounded ring-2 checked:ring-gray-200 ring-primaryGreen`} /> 
                             <span className={`peer-checked:text-gray-300`}>{item}</span>
-                            {/* <FontAwesomeIcon className="p-2 hidden group-hover:flex rounded bg-red-400 text-white ml-2 w-4 h-4" icon={faTrash}></FontAwesomeIcon> */}
+                            <FontAwesomeIcon onClick={()=>deleteTodo(item)} className="ml-auto cursor-pointer w-4 h-4 my-auto hover:text-red-500 hover:scale-110 transition duration-300 ease-in-out" icon={faXmark}></FontAwesomeIcon>
                         </div>
                     ))}
                     {todos.length == 0 ? <div className="text-gray-400 flex flex-col text-sm"><FontAwesomeIcon className="mt-4 w-8 h-8 mx-auto text-black" icon={faPenNib}></FontAwesomeIcon><span className="text-sm w-3/4 text-center mx-auto mt-2 text-gray-400">Make your first todo today!</span></div> : <></>}
