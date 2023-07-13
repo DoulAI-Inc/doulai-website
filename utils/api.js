@@ -5,7 +5,7 @@ import { convertHexToBuffer, deriveKeyFromPassword, encryptPassword } from '@/ut
 import generateRandomId from "@/utils/generateRandomUserId";
 
 
-export default async function connectMongo() {
+export async function connectMongo() {
   // if(mongoose.connection.readyState == 3 || mongoose.connection.readyState == 0) {
     console.log("Connection: ", mongoose.connection)
     console.log("Attempting to connect to database")
