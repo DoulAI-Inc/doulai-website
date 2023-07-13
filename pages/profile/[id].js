@@ -105,7 +105,7 @@ export const getServerSideProps = withIronSessionSsr(async function({req, res}) 
           </div>
             <div className="text-3xl font-bold mb-12 text-center bg-lightGreen px-4 py-2 rounded min-w-max mt-8 w-1/2 mx-auto">
                 <span className="font-playfair">To-Do List:</span>
-                <div className="flex flex-col text-lg text-gray-400 space-y-2 font-semibold">
+                <div className="flex flex-col text-lg text-gray-700 space-y-2 font-semibold">
                     {todos.map((item, i) => (
                         <div key={`todo${i}`} className="flex group px-2 py-1">
                             <input type="checkbox" className={`w-3 peer group h-3 my-auto mr-2 appearance-none bg-white checked:bg-gray-200 rounded ring-2 checked:ring-gray-200 ring-primaryGreen`} /> 

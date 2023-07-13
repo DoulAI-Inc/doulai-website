@@ -17,7 +17,7 @@ export default function Page({user}) {
     <div>
       <Navbar user={user}></Navbar>
       <div className="text-center text-white mt-32">
-        <div className={`text-7xl font-sacramento`}>DoulAi</div>
+        <div className="text-7xl font-sacramento">DoulAi</div>
         <div className="text-xl w-1/4 mx-auto text-teal-100">Your comprehensive guide to a healthy pregnancy</div>
       </div>
         {user ? 
