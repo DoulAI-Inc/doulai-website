@@ -6,7 +6,7 @@ import generateRandomId from "@/utils/generateRandomUserId";
 
 
 export const connectMongo = async () =>  {
-  if(mongoose.connection.readyState == "disconnected" || mongoose.connection.readyState == "disconnecting") {
+  if(mongoose.connection.readyState == 3 || mongoose.connection.readyState == 0) {
     console.log("Attempting to connect to database")
     await mongoose.connect(uri, {
       useNewUrlParser: true,
