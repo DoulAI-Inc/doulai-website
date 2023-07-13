@@ -1,4 +1,4 @@
-import mongoose from "mongoose"
+import mongoose, { mongo } from "mongoose"
 
 const uri = process.env.MONGO_URI
 import { convertHexToBuffer, deriveKeyFromPassword, encryptPassword } from '@/utils/encryptPassword';
@@ -6,15 +6,17 @@ import generateRandomId from "@/utils/generateRandomUserId";
 
 
 export const connectMongo = async () =>  {
-  console.log("Attempting to connect to database")
-  await mongoose.connect(uri, {
-    useNewUrlParser: true,
-    useUnifiedTopology: true,
-  }).then((res) => {
-    console.log("Connected to MongoDB");
-  }).catch((err) => {
-    console.log("Mongoose Error: " + err);
-});
+  if(mongoose.connection.readyState == "disconnected" || mongoose.connection.readyState == "disconnecting") {
+    console.log("Attempting to connect to database")
+    await mongoose.connect(uri, {
+      useNewUrlParser: true,
+      useUnifiedTopology: true,
+    }).then((res) => {
+      console.log("Connected to MongoDB");
+    }).catch((err) => {
+      console.log("Mongoose Error: " + err);
+    });
+  }
 }
 
 
