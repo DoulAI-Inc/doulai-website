@@ -4,7 +4,10 @@ import { ironOptions } from '@/utils/ironConfig'
 import { checkForUser } from '@/utils/api'
 
 export const getServerSideProps = withIronSessionSsr(async function({req, res}) {
-  let user = await checkForUser(req.session.user.username)
+  let user = null
+  if(req.session.user) {
+   user = await checkForUser(req.session.user.username)
+  }
   console.log("Session User: ", req.session.user)
   return {props: {user: user ? req.session.user : null}}
 }, ironOptions)

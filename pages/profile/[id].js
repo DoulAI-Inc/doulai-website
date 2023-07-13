@@ -8,7 +8,10 @@ import { faCross, faListCheck, faPenNib, faTrash, faXmark } from "@fortawesome/f
 import { useRouter } from "next/router"
 
 export const getServerSideProps = withIronSessionSsr(async function({req, res}) {
-    let user = await checkForUser(req.session.user.username)
+    let user = null
+    if(req.session.user) {
+    user = await checkForUser(req.session.user.username)
+    }
     console.log("User: ", user)
     req.session.user.todos = user.todos
     console.log("Session User: ", req.session.user)
