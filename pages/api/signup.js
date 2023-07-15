@@ -8,7 +8,11 @@ async function handler(req, res) {
     await connectMongo()
     let { username, email, password } = req.body;
     console.log("Info: ", { username, email, password })
-    let data = await createUser(username, email, password);
+    let user = {}
+    user.username = username
+    user.email = email
+    user.password = password
+    let data = await createUser(user);
     if(data.success) {
         console.log("Created User: ", data.user)
         req.session.user = {user_id: data.user.user_id, username: data.user.username, email: data.user.username}

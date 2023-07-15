@@ -28,24 +28,39 @@ const userSchema = new mongoose.Schema({
   salt: String,
   key: String,
   trimester: Number,
-  todos: [String],
+  todos: [
+    {item: String, finished: Boolean}
+  ],
   createdAt: {type: Date, default: Date.now},
   streakStart: Date,
-  streakEnd: Date
+  streakEnd: Date,
+  age: Number, //0-3 that corresponds with the age ranges defined in the survey,
+  country: Number, //Numbers will correspond to countries
+  region: String,
+  incomeBracket: Number, //0-4 that corresponds with the 5 income brackets
+  raceEthnicity: Number, //0-4 correspond with race, 5 option means that there is a personal definition
+  personalRaceDefinition: String,
+  education: Number, //0-6 correspond with an educational title, 7 is a personal definition
+  personalEducationDefinition: String,
+  pregnantyStatus: Number, //0 is pregnant, 1 is have been pregnant, 2 is planning on pregnancy, 3 is none of the above
 })
 
 const User = mongoose.models.User ?? mongoose.model("User", userSchema)
 
-export async function createUser(username, email, password) {
-  let { salt, key } = await encryptPassword(password)
+export async function createUser(user) {
+  if(!user.password || !user.email || !user.username) {
+    console.log("Missing require d fields")
+    return {success: false, error: "MIssing required fields"}
+  }
+  let { salt, key } = await encryptPassword(user.password)
   let user_id = generateRandomId()
   console.log(`Id: ${user_id}`)
   console.log(`Salt: ${salt}\nKey: ${key}`)
   let checkingForUser = await User.findOne(
     {
       $or: [
-        {username},
-        {email}
+        {username: user.username},
+        {email: user.email}
       ]
     }
     )
@@ -57,10 +72,10 @@ export async function createUser(username, email, password) {
     console.log("User already exists")
     return {success: false, error: "User already exists"}
   } 
-  let newUser = User({
-    user_id,
-    username, email, salt, key
-  });
+  user.user_id = user_id
+  user.key = key
+  user.salt = salt
+  let newUser = User(user);
   const saved = await newUser.save()
   console.log("New User: ", saved)
   return {success: true, user: saved};
