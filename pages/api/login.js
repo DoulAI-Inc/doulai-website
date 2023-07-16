@@ -17,7 +17,9 @@ async function handler(req, res) {
     if(data.success) {
         console.log("Logged In User: ", data.user)
         console.log("Logged in!")
-        req.session.user = {user_id: data.user.user_id, username: data.user.username, email: data.user.email}
+        data.user.key = null
+        data.user.salt = null
+        req.session.user = data.user
         console.log("Logged In Session User: ", req.session.user)
         await req.session.save()
         res.send(data)

@@ -28,12 +28,11 @@ export default function Page() {
         if(data.success){
             alert("Successfully created user")
             router.push("/")
-            return
+            return 
         }
               
         //Error code
-        alert("Failed to create user")
-
+        alert(`Failed to create user, encountered error: ${data.error}`)
     }
 
     return (

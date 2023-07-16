@@ -53,7 +53,7 @@ export const getServerSideProps = withIronSessionSsr(async function({req, res}) 
     }
 
     const updateTodos = async (user_id, todos) => {
-      let data = await fetch("/api/todos/add", {
+      let data = await fetch("/api/todos/updates", {
           method: "POST",
           headers: {
               "Content-Type": "application/json"

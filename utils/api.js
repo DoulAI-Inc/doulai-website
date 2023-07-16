@@ -7,7 +7,7 @@ import generateRandomId from "@/utils/generateRandomUserId";
 
 export async function connectMongo() {
   // if(mongoose.connection.readyState == 3 || mongoose.connection.readyState == 0) {
-    console.log("Connection: ", mongoose.connection)
+    // console.log("Connection: ", mongoose.connection)
     console.log("Attempting to connect to database")
     await mongoose.connect(uri, {
       useNewUrlParser: true,
@@ -35,7 +35,7 @@ const userSchema = new mongoose.Schema({
   streakStart: Date,
   streakEnd: Date,
   age: Number, //0-3 that corresponds with the age ranges defined in the survey,
-  country: Number, //Numbers will correspond to countries
+  country: String, //Country codes will correspond to countries
   region: String,
   incomeBracket: Number, //0-4 that corresponds with the 5 income brackets
   raceEthnicity: Number, //0-4 correspond with race, 5 option means that there is a personal definition
@@ -64,7 +64,7 @@ export async function createUser(user) {
       ]
     }
     )
-  if(password.length < 6) {
+  if(user.password.length < 6) {
     console.log("Password is less than 6 characters")
     return {success: false, error: "Password must be more than 6 characters"}
   }
