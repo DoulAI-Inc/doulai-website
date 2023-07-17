@@ -13,7 +13,7 @@ export const getServerSideProps = withIronSessionSsr(async function({req, res}) 
     if(req.session.user) {
     user = await checkForUser(req.session.user.username)
     }
-    console.log("User: ", user)
+    // console.log("User: ", user)
     req.session.user.todos = user.todos
     console.log("Session User: ", req.session.user)
     return {props: {user: user ? req.session.user : null}}

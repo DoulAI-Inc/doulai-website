@@ -42,10 +42,11 @@ const userSchema = new mongoose.Schema({
   personalRaceDefinition: String,
   education: Number, //0-6 correspond with an educational title, 7 is a personal definition
   personalEducationDefinition: String,
-  pregnantyStatus: Number, //0 is pregnant, 1 is have been pregnant, 2 is planning on pregnancy, 3 is none of the above
+  pregnancyStatus: Number, //0 is pregnant, 1 is have been pregnant, 2 is planning on pregnancy, 3 is none of the above
 })
 
-const User = mongoose.models.User ?? mongoose.model("User", userSchema)
+console.log("Models: ", mongoose.models)
+let User = mongoose.models.User ?? new mongoose.model("User", userSchema)
 
 export async function createUser(user) {
   if(!user.password || !user.email || !user.username) {
@@ -102,6 +103,7 @@ export async function checkForUser(usernameOrEmail) {
       {email: usernameOrEmail}
     ]
   })
+  console.log("User that we found: ", user)
   return user
 }
 
@@ -121,4 +123,32 @@ export async function loginUser(usernameOrEmail, password) {
   } else {
     return { success: false, error: "User with that username or email doesn't exist" }
   }
+}
+
+export async function updateDemographics({
+  user_id,
+  age,
+  country,
+  region,
+  incomeBracket,
+  raceEthnicity,
+  personalRaceDefiniton,
+  education,
+  personalEducationDefinition,
+  pregnancyStatus
+}) {
+  let updated = await User.findOneAndUpdate({user_id}, {
+    $set: {
+      age,
+      country,
+      region,
+      incomeBracket,
+      raceEthnicity,
+      personalRaceDefiniton,
+      education,
+      personalEducationDefinition,
+      pregnancyStatus
+    }
+  })
+  console.log("Updated: ", updated)
 }
