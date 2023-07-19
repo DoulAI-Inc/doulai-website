@@ -26,7 +26,7 @@ async function handler(req, res) {
             console.log(`Token: `, token)
             await sendEmail(email, "Confirm your Email with Doul Ai", `
             <h1><strong>Confirm your email with DoulAi</strong></h1>
-            <p>Your link is <a href="${process.env.PUBLIC_URL}/api/verify/${token.token}">${process.env.PUBLIC_URL}/api/verify/${token.token}</a>, this will be valid for an hour</p>
+            <p>Your link is <a href="${process.env.PUBLIC}/api/verify/${token.token}">${process.env.PUBLIC}/api/verify/${token.token}</a>, this will be valid for an hour</p>
             `)
         }
 

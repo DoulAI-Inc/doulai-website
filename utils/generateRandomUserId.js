@@ -8,5 +8,8 @@ export default function generateRandomId() {
 }
 
 export function generateRandomToken(size = 12) {
-  return Crypto.randomBytes(size).toString('base64').slice(0, size)
+  var min = 100000000000; // Minimum 12-digit number
+  var max = 999999999999; // Maximum 12-digit number
+  var randomId = Math.floor(Math.random() * (max - min + 1)) + min;
+  return randomId.toString();
 }

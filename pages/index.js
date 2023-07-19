@@ -63,6 +63,7 @@ export default function Page({ user, query }) {
 
   const verifyEmail = async (email) => {
     console.log("Verifying Email: " + email)
+    console.log("Id sent: " + user._id)
     let data = await fetch("/api/verify", {
       method: "POST",
       headers: {

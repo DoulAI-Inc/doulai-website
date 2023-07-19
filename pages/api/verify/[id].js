@@ -10,7 +10,7 @@ async function handler(req, res) {
     let { id } = req.query
     // console.log(`Id: ${id}`)
     let token = await findToken(id)
-    // console.log("Token: ", token)
+    console.log("Token: ", token)
     let user = await checkForUser(null, token.user_id)
     // console.log("User found for Verification: ", user)
     if(user && (user.user_id == req.session.user.user_id)) {
