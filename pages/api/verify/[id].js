@@ -12,8 +12,9 @@ async function handler(req, res) {
     let token = await findToken(id.toString())
     console.log("Token: ", token)
     let user = await checkForUser(null, token.user_id)
+    console.log("Session User: ", req.session.user)
     // console.log("User found for Verification: ", user)
-    if(user && (user.user_id == req.session.user.user_id)) {
+    if(user) {
         console.log("Verification User and Current User match")
         let updated = await updateUser(user.user_id, user.currentDay, true)
         // console.log("Updated: ", updated)
