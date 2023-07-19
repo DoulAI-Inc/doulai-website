@@ -136,7 +136,7 @@ export default function Page({ user, query }) {
           user ?
           (!user.verified ?        
           <div className="py-2 bg-lightGreen rounded px-4 mt-4 w-min min-w-max mx-auto">
-            <div className="text-primaryGreen font-semibold">You&aposre email is unverified</div>
+            <div className="text-primaryGreen font-semibold">{`You're email is unverified`}</div>
             <button className="bg-primaryGreen mt-2 hover:bg-teal-400 duration-300 transiton ease-in-out px-2 py-1 rounded" onClick={()=>verifyEmail(user.email)}>
               Click Here to Verify
             </button>
