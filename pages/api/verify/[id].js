@@ -8,7 +8,7 @@ async function handler(req, res) {
     await connectMongo()
     // console.log("Why you no work")
     let { id } = req.query
-    // console.log(`Id: ${id}`)
+    console.log(`Id: ${id}`)
     let token = await findToken(id)
     console.log("Token: ", token)
     let user = await checkForUser(null, token.user_id)
