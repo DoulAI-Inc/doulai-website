@@ -2,7 +2,7 @@ import mongoose, { mongo } from "mongoose"
 
 const uri = process.env.MONGO_URI
 import { convertHexToBuffer, deriveKeyFromPassword, encryptPassword } from '@/utils/encryptPassword';
-import generateRandomId from "@/utils/generateRandomUserId";
+import generateRandomId, { generateRandomToken } from "@/utils/generateRandomUserId";
 
 let User, Token
 
@@ -32,20 +32,25 @@ const userSchema = new mongoose.Schema({
 })
 
 const tokenSchema = new mongoose.Schema({
-  userId: {
+  user_id: {
     type: mongoose.Schema.Types.ObjectId,
-    ref: "user",
+    ref: "User",
     required: true,
   },
   token: {
     type: String,
     required: true,
+  },
+  createdAt: {
+    type: Date,
+    default: Date.now,
+    expireAfterSeconds: (60**2) //Expires after 1 hour
   }
 });
 
 export async function connectMongo() {
   // if(mongoose.connection.readyState == 3 || mongoose.connection.readyState == 0) {
-    // console.log("Connection: ", mongoose.connection)
+    console.log("Connection Ready State: ", mongoose.connection.readyState)
     console.log("Attempting to connect to database")
     await mongoose.connect(uri, {
       useNewUrlParser: true,
@@ -59,6 +64,31 @@ export async function connectMongo() {
     Token = mongoose.models.Token || mongoose.model("Token", tokenSchema);
 
   // }
+}
+
+export async function makeTokenFor(user_id) {
+  let generatedToken = generateRandomToken()
+  console.log(`Token: ${generatedToken}`)
+  let newToken = await new Token({
+    user_id,
+    token: generatedToken
+  })
+  let saved = await newToken.save()
+  return {success: true, token: saved}
+}
+
+export async function findToken(token) {
+  let dbToken = await Token.findOne({token})
+  return dbToken
+}
+
+export async function deleteTokenFor(user_id) {
+  try {
+    await Token.deleteOne({user_id: user_id})
+    return {success: true}
+  } catch (error) {
+    return {success: false, error: error}
+  }
 }
 
 export async function createUser(user) {
@@ -109,11 +139,12 @@ export async function updateTodos(user_id, todos) {
   return {success: true, todos, user: updated}
 }
 
-export async function checkForUser(usernameOrEmail) {
+export async function checkForUser(usernameOrEmail, _id) {
   let user = await User.findOne({
     $or: [
       {username: usernameOrEmail},
-      {email: usernameOrEmail}
+      {email: usernameOrEmail},
+      {_id: _id}
     ]
   })
   console.log("User that we found: ", user)
@@ -138,10 +169,11 @@ export async function loginUser(usernameOrEmail, password) {
   }
 }
 
-export async function updateUser(user_id, currentDay = null) {
+export async function updateUser(user_id, currentDay = null, verified = null) {
   let updated = await User.findOneAndUpdate({user_id}, {
     $set: {
-      currentDay
+      currentDay,
+      verified
     }
   })
   return updated

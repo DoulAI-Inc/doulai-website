@@ -51,7 +51,7 @@ export default function Page() {
                 <label htmlFor="" className="text-lg">Username:</label>
                 <input required onChange={e => setUsername(e.target.value)} value={username} type="text" className='border-b-2 bg-inherit outline-none w-1/2' />
                 <label htmlFor="" className="text-lg">Email:</label>
-                <input required onChange={e => setEmail(e.target.value)} value={email} type="text" className='border-b-2 bg-inherit outline-none w-1/2' />
+                <input required onChange={e => setEmail(e.target.value)} value={email} type="email" className='border-b-2 bg-inherit outline-none w-1/2' />
                 <label htmlFor="" className="text-lg">Password:</label>
                 <input required onChange={e => setPassword(e.target.value)} value={password} type="password" className='border-b-2 bg-inherit outline-none w-1/2' />
                 <button onClick={handleSubmit} className={`px-4 py-2 text-white disabled:bg-primaryPink bg-pink-300 hover:bg-pink-400 transtion duration-300 ease-in-out rounded mt-2`}>

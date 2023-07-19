@@ -63,7 +63,24 @@ export default function Page({ user, query }) {
 
   const verifyEmail = async (email) => {
     console.log("Verifying Email: " + email)
-    alert(`Just sent verification email to ${email}`)
+    let data = await fetch("/api/verify", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        userObjectId: user._id,
+        email: user.email
+      })
+    }).then(res => res.json())
+    console.log("Verification Date: ", data)
+    if(data.success) {
+      alert(`Just sent verification email to ${email}`)
+      return
+    } else {
+      alert("Something went wrong...")
+      return
+    }
   }
 
   const handleFormSubmit = async () => {

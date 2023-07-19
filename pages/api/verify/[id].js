@@ -1,29 +1,25 @@
 import { ironOptions } from "@/utils/ironConfig";
-import { loginUser, connectMongo } from "@/utils/api"
+import { checkForUser, connectMongo, findToken, updateUser } from "@/utils/api"
 import { withIronSessionApiRoute } from "iron-session/next"
 
 export default withIronSessionApiRoute(handler, ironOptions)
 
 async function handler(req, res) {
-    console.log("Logging in")
     await connectMongo()
-    console.log("Hi")
-    let { id } = req.query;
-    let data = await loginUser(usernameOrEmail, password);
-    if(!id) {
-        return res.json({success: false, error: "Didn't get any id"})
-    }
-    if(data.success) {
-        console.log("Logged In User: ", data.user)
-        console.log("Logged in!")
-        data.user.key = null
-        data.user.salt = null
-        req.session.user = data.user
-        console.log("Logged In Session User: ", req.session.user)
+    // console.log("Why you no work")
+    let { id } = req.query
+    // console.log(`Id: ${id}`)
+    let token = await findToken(id)
+    // console.log("Token: ", token)
+    let user = await checkForUser(null, token.user_id)
+    // console.log("User found for Verification: ", user)
+    if(user && (user.user_id == req.session.user.user_id)) {
+        console.log("Verification User and Current User match")
+        let updated = await updateUser(user.user_id, user.currentDay, true)
+        // console.log("Updated: ", updated)
+        if(updated.verified) req.session.user.verified = true
         await req.session.save()
-        res.send(data)
-    } else {
-        console.log("Error: ", data.error)
-        res.send(data)
+        res.redirect("/")
+        //This user actually exists
     }
 }
