@@ -9,7 +9,7 @@ async function handler(req, res) {
     // console.log("Why you no work")
     let { id } = req.query
     console.log(`Id: ${id}`)
-    let token = await findToken(id)
+    let token = await findToken(id.toString())
     console.log("Token: ", token)
     let user = await checkForUser(null, token.user_id)
     // console.log("User found for Verification: ", user)
