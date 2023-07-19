@@ -4,6 +4,44 @@ const uri = process.env.MONGO_URI
 import { convertHexToBuffer, deriveKeyFromPassword, encryptPassword } from '@/utils/encryptPassword';
 import generateRandomId from "@/utils/generateRandomUserId";
 
+let User, Token
+
+const userSchema = new mongoose.Schema({
+  user_id: String,
+  username: String,
+  email: String,
+  salt: String,
+  key: String,
+  trimester: Number,
+  todos: [
+    {item: String, finished: Boolean}
+  ],
+  currentDay: Date,
+  lastDayChecked: Date,
+  createdAt: {type: Date, default: Date.now},
+  age: Number, //0-3 that corresponds with the age ranges defined in the survey,
+  country: String, //Country codes will correspond to countries
+  region: String,
+  incomeBracket: Number, //0-4 that corresponds with the 5 income brackets
+  raceEthnicity: Number, //0-4 correspond with race, 5 option means that there is a personal definition
+  personalRaceDefinition: String,
+  education: Number, //0-6 correspond with an educational title, 7 is a personal definition
+  personalEducationDefinition: String,
+  pregnancyStatus: Number, //0 is pregnant, 1 is have been pregnant, 2 is planning on pregnancy, 3 is none of the above
+  verified: {type: Boolean, default: false}
+})
+
+const tokenSchema = new mongoose.Schema({
+  userId: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "user",
+    required: true,
+  },
+  token: {
+    type: String,
+    required: true,
+  }
+});
 
 export async function connectMongo() {
   // if(mongoose.connection.readyState == 3 || mongoose.connection.readyState == 0) {
@@ -17,36 +55,11 @@ export async function connectMongo() {
     }).catch((err) => {
       console.log("Mongoose Error: " + err);
     });
+    User = mongoose.models.User || mongoose.model("User", userSchema)
+    Token = mongoose.models.Token || mongoose.model("Token", tokenSchema);
+
   // }
 }
-
-
-const userSchema = new mongoose.Schema({
-  user_id: String,
-  username: String,
-  email: String,
-  salt: String,
-  key: String,
-  trimester: Number,
-  todos: [
-    {item: String, finished: Boolean}
-  ],
-  createdAt: {type: Date, default: Date.now},
-  streakStart: Date,
-  streakEnd: Date,
-  age: Number, //0-3 that corresponds with the age ranges defined in the survey,
-  country: String, //Country codes will correspond to countries
-  region: String,
-  incomeBracket: Number, //0-4 that corresponds with the 5 income brackets
-  raceEthnicity: Number, //0-4 correspond with race, 5 option means that there is a personal definition
-  personalRaceDefinition: String,
-  education: Number, //0-6 correspond with an educational title, 7 is a personal definition
-  personalEducationDefinition: String,
-  pregnancyStatus: Number, //0 is pregnant, 1 is have been pregnant, 2 is planning on pregnancy, 3 is none of the above
-})
-
-console.log("Models: ", mongoose.models)
-let User = mongoose.models.User ?? new mongoose.model("User", userSchema)
 
 export async function createUser(user) {
   if(!user.password || !user.email || !user.username) {
@@ -91,9 +104,9 @@ export async function updateTodos(user_id, todos) {
   console.log("Updated: ", updated)
   if(!updated) {
     console.log("All is well")
-    return { success: false, error: "Couldn't add new todo"}
+    return { success: false, todos, error: "Couldn't add new todo"}
   }
-  return {success: true, user: updated}
+  return {success: true, todos, user: updated}
 }
 
 export async function checkForUser(usernameOrEmail) {
@@ -125,6 +138,14 @@ export async function loginUser(usernameOrEmail, password) {
   }
 }
 
+export async function updateUser(user_id, currentDay = null) {
+  let updated = await User.findOneAndUpdate({user_id}, {
+    $set: {
+      currentDay
+    }
+  })
+  return updated
+}
 export async function updateDemographics({
   user_id,
   age,
@@ -137,6 +158,8 @@ export async function updateDemographics({
   personalEducationDefinition,
   pregnancyStatus
 }) {
+  let found = await User.findOne({user_id})
+  console.log("Found: ", found)
   let updated = await User.findOneAndUpdate({user_id}, {
     $set: {
       age,
@@ -150,5 +173,5 @@ export async function updateDemographics({
       pregnancyStatus
     }
   })
-  console.log("Updated: ", updated)
+  return updated
 }

@@ -6,8 +6,10 @@ export default function Page() {
   const router = useRouter()
   const [usernameOrEmail, setUsernameOrEmail] = useState("")
   const [password, setPassword] = useState("")
+  const [submitDisabled, setSubmitDisabled] = useState(false)
 
   const handleSubmit = async () => {
+    setSubmitDisabled(true)
     setUsernameOrEmail("")
     setPassword("")
 
@@ -28,7 +30,8 @@ export default function Page() {
     }
 
     //error code
-    alert("Failed to login")
+    alert(`Failed to login, Error: ${data.error}`)
+    setSubmitDisabled(false)
 }
 
   return (
@@ -44,10 +47,10 @@ export default function Page() {
             </div>
             <div className='text-center w-full flex flex-col items-center'>
                 <label htmlFor="" className="text-lg">Username or Email:</label>
-                <input onChange={e => setUsernameOrEmail(e.target.value)} value={usernameOrEmail} type="text" className='border-b-2 bg-inherit outline-none w-1/2' />
+                <input required onChange={e => setUsernameOrEmail(e.target.value)} value={usernameOrEmail} type="text" className='border-b-2 bg-inherit outline-none w-1/2' />
                 <label htmlFor="" className="text-lg">Password:</label>
-                <input onChange={e => setPassword(e.target.value)} value={password} type="password" className='border-b-2 bg-inherit outline-none w-1/2' />
-                <button onClick={handleSubmit} className='px-4 py-2 text-white bg-primaryPink hover:bg-pink-400 transtion duration-300 ease-in-out rounded mt-2'>
+                <input required onChange={e => setPassword(e.target.value)} value={password} type="password" className='border-b-2 bg-inherit outline-none w-1/2' />
+                <button disabled={submitDisabled} onClick={handleSubmit} className='px-4 py-2 text-white disabled:bg-primaryPink bg-pink-300 hover:bg-pink-400 transtion duration-300 ease-in-out rounded mt-2'>
                     Submit
                 </button>
             </div>

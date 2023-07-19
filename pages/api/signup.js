@@ -1,6 +1,7 @@
 import { ironOptions } from "@/utils/ironConfig";
 import { createUser, connectMongo } from "@/utils/api"
 import { withIronSessionApiRoute } from "iron-session/next"
+import { sendEmail } from "@/utils/mailing";
 
 export default withIronSessionApiRoute(handler, ironOptions)
 
@@ -13,6 +14,11 @@ async function handler(req, res) {
     user.email = email
     user.password = password
     let data = await createUser(user);
+    //Will become its own verification route
+    await sendEmail(email, "Confirm your Email with Doul Ai", `
+    <h1><strong>Confirm your email with DoulAi</strong></h1>
+    <p>Your link is <a href="https://youtu.be/dQw4w9WgXcQ">${process.env.PUBLIC_URL}/verify/fkfdad</a></p>
+    `)
     if(data.success) {
         console.log("Created User: ", data.user)
         data.user.key = null

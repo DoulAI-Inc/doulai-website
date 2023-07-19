@@ -2,7 +2,7 @@ import Navbar from "@/components/Navbar";
 import { withIronSessionSsr } from "iron-session/next";
 import { ironOptions } from "@/utils/ironConfig";
 import { checkForUser, connectMongo } from "@/utils/api";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ages,
   countries,
@@ -12,6 +12,8 @@ import {
   raceEthnicities,
 } from "@/utils/demographics";
 import { useRouter } from "next/router";
+import { useSearchParams } from 'next/navigation'
+
 
 export const getServerSideProps = withIronSessionSsr(async function ({
   req,
@@ -32,22 +34,37 @@ export const getServerSideProps = withIronSessionSsr(async function ({
 },
 ironOptions);
 
-export default function Page({ user }) {
-  // console.log("User: ", user);
+export default function Page({ user, query }) {
   const router = useRouter()
+  const searchParams = useSearchParams()
 
-  const [age, setAge] = useState(0);
-  const [country, setCountry] = useState(0);
+  const [age, setAge] = useState(null);
+  const [country, setCountry] = useState(null);
   const [region, setRegion] = useState("");
-  const [incomeBracket, setIncomeBracket] = useState(0);
-  const [raceEthnicity, setRaceEthnicity] = useState(0);
+  const [incomeBracket, setIncomeBracket] = useState(null);
+  const [raceEthnicity, setRaceEthnicity] = useState(null);
   const [personalRaceDefiniton, setPersonalRaceDefiniton] = useState("")
-  const [education, setEducation] = useState(0)
+  const [education, setEducation] = useState(null)
   const [personalEducationDefinition, setPersonalEducationDefinition] = useState("")
-  const [pregnancyStatus, setPregnancyStatus] = useState(0)
+  const [pregnancyStatus, setPregnancyStatus] = useState(null)
   const [username, setUsername] = useState("")
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
+  const [reasonKicked, setReasonKicked] = useState(searchParams.get("reasonKicked"))
+
+
+  console.log("User: ", user);
+
+  // useEffect(() => {
+  //   setTimeout(() => {
+  //     setReasonKicked("")
+  //   }, 3000)
+  // }, [])
+
+  const verifyEmail = async (email) => {
+    console.log("Verifying Email: " + email)
+    alert(`Just sent verification email to ${email}`)
+  }
 
   const handleFormSubmit = async () => {
     if(education != 7) {
@@ -67,33 +84,48 @@ export default function Page({ user }) {
         email,
         age,
         country,
-        region,
+        region: region.trim(),
         incomeBracket,
         raceEthnicity,
-        personalRaceDefiniton,
+        personalRaceDefiniton: personalRaceDefiniton.trim(),
         education,
-        personalEducationDefinition,
+        personalEducationDefinition: personalEducationDefinition.trim(),
         pregnancyStatus
       })
     }).then(res => res.json())
     if(data.success) {
       alert("Successfully updated demographics")
-      router.redirect("/")
+      router.push("/")
       return
     } else {
       alert("Failed to update demographics")
     }
     return false
   }
-  
+
+  console.log("User: ", user)
+  let hasDemographics = false
+  if(user) hasDemographics = Number.isInteger(user.age) && user.country && user.region && Number.isInteger(user.incomeBracket) && Number.isInteger(user.raceEthnicity) && Number.isInteger(user.education) && Number.isInteger(user.pregnancyStatus)
+
   return (
     <div>
       <Navbar user={user}></Navbar>
       <div className="text-center text-white mt-16">
         <div className="text-7xl font-sacramento">DoulAi</div>
-        <div className="text-xl w-1/4 mx-auto text-teal-100">
+        <div className="text-xl font-semibold w-1/4 mx-auto text-teal-100">
           Your comprehensive guide to a healthy pregnancy
         </div>
+        {
+          user ?
+          (!user.verified ?        
+          <div className="py-2 bg-lightGreen rounded px-4 mt-4 w-min min-w-max mx-auto">
+            <div className="text-primaryGreen font-semibold">You're email is unverified</div>
+            <button className="bg-primaryGreen mt-2 hover:bg-teal-400 duration-300 transiton ease-in-out px-2 py-1 rounded" onClick={()=>verifyEmail(user.email)}>
+              Click Here to Verify
+            </button>
+          </div>
+          : <></>) : null
+        }
       </div>
       {user ? (
         <>
@@ -130,13 +162,14 @@ export default function Page({ user }) {
               <label htmlFor="" className="text-xl text-primaryPink ">
                 Age:
               </label>
-              <select
-                className="ml-2 outline-none text-lg bg-transparent border-b-2 border-primaryPink"
+              <select required
+                className="ml-2 outline-none text-lg bg-transparent border-b-2 text-slate-300 border-primaryPink"
                 onChange={(e) => setAge(e.target.value)}
                 value={age}
                 name=""
                 id=""
               >
+                <option selected disabled value>Select Age...</option>
                 {ages.map((age, i) => (
                   <option key={`age${i}`} value={i}>
                     {age}
@@ -148,7 +181,7 @@ export default function Page({ user }) {
             <label htmlFor="" className="text-xl mt-4 text-primaryPink ">
               Country of Residence:
             </label>
-            <select
+            <select required
               className="w-1/3 outline-none text-lg bg-transparent border-b-2 border-primaryPink"
               onChange={(e) => setCountry(e.target.value)}
               value={country}
@@ -179,7 +212,7 @@ export default function Page({ user }) {
             <label htmlFor="" className="text-xl mt-4 text-primaryPink  ">
               Race/Ethnicity:
             </label>
-            <select
+            <select required
               className="w-1/3 outline-none text-lg bg-transparent border-b-2 border-primaryPink"
               onChange={(e) => setRaceEthnicity(e.target.value)}
               value={raceEthnicity}
@@ -229,7 +262,7 @@ export default function Page({ user }) {
             <label htmlFor="" className="text-xl mt-4 text-primaryPink  ">
               Education:
             </label>
-            <select
+            <select required
               className="w-1/3 outline-none text-lg bg-transparent border-b-2 border-primaryPink"
               onChange={(e) => setEducation(e.target.value)}
               value={education}
@@ -262,7 +295,7 @@ export default function Page({ user }) {
             <label htmlFor="" className="text-xl mt-4 text-primaryPink ">
               Pregnancy Status:
             </label>
-            <select
+            <select required
               className="w-1/3 outline-none text-lg bg-transparent border-b-2 border-primaryPink"
               onChange={(e) => setPregnancyStatus(e.target.value)}
               value={pregnancyStatus}
@@ -286,7 +319,7 @@ export default function Page({ user }) {
       </>
       )}
       {
-        user ? (user.age && user.country && user.region && user.incomeBracket && user.raceEthnicity && user.education && user.pregnancyStatus ? <></> :
+        user ? (hasDemographics ? <></> :
           <div
             className={`mt-8 w-5/12 bg-lightGreen mb-10 mx-auto px-10 py-6 text-center rounded font-playfair`}
           >
@@ -308,6 +341,7 @@ export default function Page({ user }) {
                   name=""
                   id=""
                 >
+                  <option selected disabled></option>
                   {ages.map((age, i) => (
                     <option key={`age${i}`} value={i}>
                       {age}
@@ -326,6 +360,7 @@ export default function Page({ user }) {
                 name=""
                 id=""
               >
+                <option selected disabled></option>
                 {countries.map((c, i) => (
                   <option key={`country${i}`} value={c.code}>
                     {c.name}
@@ -339,7 +374,7 @@ export default function Page({ user }) {
               <input
                 required
                 className="ml-2 outline-none text-lg bg-transparent border-b-2 border-primaryPink"
-                onChange={(e) => setRegion(e.target.value)}
+                onChange={(e) => setRegion(e.target.value.replace("  ", " "))}
                 value={region}
                 type="text"
                 name=""
@@ -371,7 +406,7 @@ export default function Page({ user }) {
                 </label>
                 <input
                   className="ml-2 outline-none text-lg bg-transparent border-b-2 border-primaryPink"
-                  onChange={(e) => setPersonalRaceDefiniton(e.target.value)}
+                  onChange={(e) => setPersonalRaceDefiniton(e.target.value.replace("  ", " "))}
                   value={personalRaceDefiniton}
                   type="text"
                   name=""
@@ -421,7 +456,7 @@ export default function Page({ user }) {
                 </label>
                 <input
                   className="ml-2 outline-none text-lg bg-transparent border-b-2 border-primaryPink"
-                  onChange={(e) => setPersonalEducationDefinition(e.target.value)}
+                  onChange={(e) => setPersonalEducationDefinition(e.target.value.replace("  ", " "))}
                   value={personalEducationDefinition}
                   type="text"
                   name=""

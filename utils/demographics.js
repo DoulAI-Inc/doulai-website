@@ -1,6 +1,16 @@
 export const ages = ["16-25", "25-46", "46-65", "65+"]
 // All countries
 // length 252
+
+export const days = [
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday",
+    "Sunday"
+]
 export const countries = [
     {name: "Afghanistan",code: "AF"},
     {name: "Åland Islands",code: "AX"},

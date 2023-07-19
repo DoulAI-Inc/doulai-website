@@ -10,7 +10,12 @@ export default function Navbar({user}) {
                 <Link className="text-white hover:font-semibold transition duration-300 ease-in-out" href={`/about/`}>About</Link>
                 {user ? 
                 <>
-                    <Link className="text-white hover:font-semibold transition duration-300 ease-in-out" href={`/profile/${user.user_id}`}>Profile</Link>
+                {
+                    user.verified ?                     
+                        <Link className="text-white hover:font-semibold transition duration-300 ease-in-out" href={`/profile`}>Profile</Link>
+                        :                    
+                        <></>
+                }
                     <Link className="text-white hover:font-semibold transition duration-300 ease-in-out" href={"/api/logout"}>Logout</Link>                
                 </> : 
                 <>
