@@ -9,7 +9,7 @@ export default function App({ Component, pageProps }) {
 
   const update = async () => {
     console.log("Fetching")
-    let data = await fetch("/api/updateUser")
+    let data = await fetch("/api/updateDailyTodos")
   }
   useEffect(()=> {
     update()

@@ -16,8 +16,8 @@ const userSchema = new mongoose.Schema({
   todos: [
     {item: String, finished: Boolean}
   ],
-  currentDay: Date,
-  lastDayChecked: Date,
+  currentDay: String,
+  lastDayChecked: String,
   createdAt: {type: Date, default: Date.now},
   age: Number, //0-3 that corresponds with the age ranges defined in the survey,
   country: String, //Country codes will correspond to countries
