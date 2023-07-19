@@ -67,6 +67,7 @@ export async function connectMongo() {
 }
 
 export async function makeTokenFor(user_id) {
+  // await Token.deleteMany({user_id: user_id})
   let generatedToken = generateRandomToken()
   console.log(`Token: ${generatedToken}`)
   let newToken = await new Token({

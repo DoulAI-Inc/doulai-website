@@ -27,7 +27,7 @@ export default function Page() {
         }).then(res => res.json())
 
         if(data.success){
-            alert("Successfully created user")
+            alert("Successfully created user and emailed a verification code")
             router.push("/")
             return 
         }
