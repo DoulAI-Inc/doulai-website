@@ -91,8 +91,8 @@ export default function Page({ user }) {
             </form>
         </div>
         <div className="flex flex-col mt-4 w-2/3 space-y-4 mx-auto break-words mb-14">
-          {queriesAndResponses.map(obj => (
-            <div className={`px-4 mt-2 hover:scale-105 transition text-base ease-in-out duration-300 h-1/6 w-2/3 break-words py-4 rounded ${obj.type == "question" ? "text-start mr-auto bg-[#689491]" : "text-start ml-auto bg-[#799187]"}`}>
+          {queriesAndResponses.map((obj, i) => (
+            <div key={`textbox${i}`} className={`px-4 mt-2 hover:scale-105 transition text-base ease-in-out duration-300 h-1/6 w-2/3 break-words py-4 rounded ${obj.type == "question" ? "text-start mr-auto bg-[#689491]" : "text-start ml-auto bg-[#799187]"}`}>
               {obj.text}
             </div>
           ))}
