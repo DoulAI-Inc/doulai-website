@@ -1,0 +1,221 @@
+import { withIronSessionSsr } from "iron-session/next"
+import { ironOptions } from "@/utils/ironConfig"
+import { checkForUser, connectMongo } from "@/utils/api"
+import Navbar from "@/components/Navbar"
+import { useEffect, useState } from "react"
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
+import { faCross, faListCheck, faPenNib, faTrash, faXmark } from "@fortawesome/free-solid-svg-icons"
+import { useRouter } from "next/router"
+import {
+  ages,
+  countries,
+  days,
+  educationLevels,
+  incomeBrackets,
+  pregnancyStatuses,
+  raceEthnicities,
+} from "@/utils/demographics";
+import update from "../api/demographics/update"
+
+export const getServerSideProps = withIronSessionSsr(async function ({
+  req,
+  res,
+}) {
+  await connectMongo();
+  let user = null;
+  // if(user) {
+  //   delete user.key
+  //   delete user.salt
+  //   console.log("User: ", user)
+  //   console.log("Key: " + user.keys)
+  //   req.session.user = user
+  //   await req.session.save()
+  // }
+  console.log("Session User: ", req.session.user);
+  console.log(`Undefined ${req.session.user === undefined}`)
+  if(!req.session.user.verified) {
+    return {
+      redirect: {
+        destination: '/?reasonKicked=You can\'t access your profile until you verify your email',
+        permanent: true,
+      },
+    }
+  }
+  if(!req.session.user || req.session.user === undefined) {
+    return {
+      redirect: {
+        destination: '/',
+        permanent: true,
+      },
+    }
+  } 
+  return { props: { user: req.session.user ?? null } };
+},
+ironOptions);
+
+  export default function Profile({user}) {
+    //Stop reloading when adding/deleting/editing todos and instead handle the payload on window.onbeforeunload (before route changes and etc..)
+    // console.log("User Todos: ", user)
+    const checklist = ["Drink 5 cups of water", "Exercise for 30 minutes", "Go for a walk", "Check in with obgyn"]
+
+    const router = useRouter()
+    const [isAddingTodo, setIsAddingTodo] = useState(false)
+    const [todoValue, setTodoValue] = useState("")
+    const [todos, setTodos] = useState(user.todos ?? [])
+
+    // const completeUpdate = () => {
+    //   alert("goodbye")
+    // }
+
+    // useEffect(()=> {
+    //   // window.onbeforeunload = () => {
+    //   //   console.log("goodbye")
+    //   //   window.alert("goodbye friends")
+    //   // }
+    //   router.events.on("routeChangeStart", completeUpdate)
+    //   return async () => {
+    //     console.log(`User before unload:`, user)
+    //     console.log(`Todos before unload: `, todos)
+    //     await updateTodos(user.user_id, todos)
+    //     router.events.off("routeChangeStart", completeUpdate)}
+    // }, [])
+
+    const markFinished = async (val, finished) => {
+      console.log(`Todo: ${val.item}, finished: ${finished}`)
+      console.log(todos[0] == val)
+      let list = todos.map((todo) => (todo == val) ? {item: todo.item, finished} : todo)
+      console.log("Updated list: ", list)
+      setTodos(list)
+      let data = await updateTodos(user.user_id, list)
+      console.log(data)
+    }
+
+    const deleteTodo = async (val) => {
+      let user_id = user.user_id
+      let list = []
+      let stillRemoving = true
+      for(let i = 0; i < todos.length; i++) {
+        if(todos[i] == val && stillRemoving) {
+          stillRemoving = false
+          continue
+        }
+        list.push(todos[i])
+      }
+      let data = await updateTodos(user_id, list)
+      console.log("Data: ", data)
+      if(data.success) {
+          alert("Deleted todo!")
+          router.reload()
+          return
+      } else {
+          alert("Error: " + data.error)
+      }
+      setTodoValue("")
+      setIsAddingTodo(false)
+    }
+
+    const updateTodos = async (user_id, todos) => {
+      console.log("Updating value")
+      console.log("Todos: ", todos)
+      console.log(JSON.stringify(todos))
+      let data = await fetch("/api/todos/update", {
+          method: "POST",
+          headers: {
+              "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+              user_id,
+              todos
+          })
+      }).then(res => res.json())
+      return data
+    }
+
+    const addTodo = async () => {
+        if(todoValue.trim() == "") {
+            alert("Sorry we didn't receive any todo to add...")
+            setTodoValue("")
+            setIsAddingTodo(false)
+            console.log("Todos: ", todos)
+            return
+        }
+            let user_id = user.user_id
+            let list = todos
+            list.unshift({item: todoValue, finished: false})
+            let data = await updateTodos(user_id, list)
+            console.log("Data: ", data)
+            if(data.success) {
+                alert("Updated todolist!")
+                router.reload()
+                return
+            } else {
+                alert("Error: " + data.error)
+            }
+            setTodoValue("")
+            setIsAddingTodo(false)
+
+    }
+
+    const hasDemographics = Number.isInteger(user.age) && user.country && user.region && Number.isInteger(user.incomeBracket) && Number.isInteger(user.raceEthnicity) && Number.isInteger(user.education) && Number.isInteger(user.pregnancyStatus)
+
+
+    return (
+        <div>
+          <Navbar user={user}></Navbar>
+            <div className={`text-5xl font-bold mx-auto text-white text-center mt-8`}>
+              <span className='font-semibold text-4xl text-teal-100'>Hey</span> {user.username}
+            </div>
+            <div className={`text-xl font-bold mx-auto text-white mt-2 text-center`}>
+              <span className="text-teal-100 font-semibold">Email: </span>{user.email}
+            </div>
+            <div className={`text-xl font-bold mx-auto text-teal-100 text-center`}>
+              {`${days[(new Date()).getDay()]}, ${(new Date()).toLocaleDateString()}`}
+            </div>
+          <div className="w-3/4 flex mx-auto">
+          {
+            hasDemographics ? 
+            <div className="w-1/2 mt-8">
+              <div className="text-start text-white mt-8">
+                <div className={`text-7xl font-sacramento`}>Who are you?</div>
+              </div> 
+              <div className="ml-4">
+                <p className="text-xl text-white font-bold"><span className="text-teal-100 font-normal">Age:</span> {ages[user.age]}</p>
+                <p className="text-xl text-white font-bold"><span className="text-teal-100 font-normal">Country:</span> {user.country}</p>
+                <p className="text-xl text-white font-bold"><span className="text-teal-100 font-normal">Region:</span> {user.region}</p>
+                <p className="text-xl text-white font-bold"><span className="text-teal-100 font-normal">Education:</span> {educationLevels[user.education]}</p>
+                <p className="text-xl text-white font-bold"><span className="text-teal-100 font-normal">Income Bracket:</span> {incomeBrackets[user.incomeBracket]}</p>
+                <p className="text-xl text-white font-bold"><span className="text-teal-100 font-normal">Race/Ethnicity:</span> {raceEthnicities[user.raceEthnicity]}</p>
+    
+              </div>
+            </div>
+            : <></>
+          }
+          {/*To-Do List Stuff */}
+            <div className="text-3xl font-bold h-min pb-4 text-center bg-lightGreen px-4 py-2 rounded min-w-max mt-8 w-1/2 mx-auto">
+                <div className="flex flex-col">
+                  <span className="font-playfair">To-Do List:</span>
+                  <span className="font-playfair text-xl">{(new Date()).now}</span>
+                </div>
+                <div className="flex w-4/5 mx-auto flex-col text-lg text-gray-700 space-y-2 font-semibold">
+                    {todos.map((item, i) => (
+                        <div key={`todo${i}`} className="flex group px-2 py-1">
+                            <input checked={item.finished} onChange={e => markFinished(item, e.target.checked)} type="checkbox" className={`w-3 peer group h-3 my-auto mr-2 appearance-none bg-white checked:bg-gray-200 rounded ring-2 checked:ring-gray-200 ring-primaryPink`} /> 
+                            <span className={`peer-checked:text-gray-300`}>{item.item.trim().charAt(0).toUpperCase() + item.item.trim().slice(1, item.item.length)}</span>
+                            <FontAwesomeIcon onClick={()=>deleteTodo(item)} className="ml-auto cursor-pointer w-4 h-4 my-auto hover:text-red-500 hover:scale-110 transition duration-300 ease-in-out" icon={faXmark}></FontAwesomeIcon>
+                        </div>
+                    ))}
+                    {todos.length == 0 ? <div className="text-gray-400 flex flex-col text-sm"><FontAwesomeIcon className="mt-4 w-8 h-8 mx-auto text-black" icon={faPenNib}></FontAwesomeIcon><span className="text-sm w-3/4 text-center mx-auto mt-2 text-gray-400">Make your first todo today!</span></div> : <></>}
+                    <button disabled={isAddingTodo} onClick={() => setIsAddingTodo(true)} className="px-4 py-2 bg-primaryPink text-white mx-auto text-sm rounded disabled:bg-stone-200 hover:bg-rose-300 transition duration-300 ease-in-out">Make a New Todo</button>
+                    {isAddingTodo ? <div className="mt-6 flex flex-col">          
+                        <input type="text" max={30} className="border-b-2 mx-2 text-base bg-transparent outline-none text-black font-semibold" value={todoValue} onChange={e => setTodoValue(e.target.value)} />          
+                        <div className="flex space-x-2 mx-auto">
+                            <button onClick={addTodo} className="px-4 py-2 mt-2 bg-blue-400 text-white text-sm rounded hover:bg-blue-500 transition duration-300 ease-in-out">Submit</button>
+                            <button onClick={() => setIsAddingTodo(false)} className="px-4 py-2 mt-2 bg-red-400 text-white text-sm rounded hover:bg-rose-500 transition duration-300 ease-in-out">Cancel</button>
+                        </div>
+                    </div>: <></>}
+                </div>
+            </div>
+          </div>
+        </div>
+        )
+  }
