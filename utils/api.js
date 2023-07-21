@@ -16,7 +16,7 @@ const userSchema = new mongoose.Schema({
   todos: [
     {item: String, finished: Boolean}
   ],
-  currentDay: String,
+  currentDay: Date,
   lastDayChecked: String,
   createdAt: {type: Date, default: Date.now},
   age: Number, //0-3 that corresponds with the age ranges defined in the survey,
@@ -67,7 +67,7 @@ export async function connectMongo() {
 }
 
 export async function makeTokenFor(user_id) {
-  // await Token.deleteMany({user_id: user_id})
+  await Token.deleteMany({user_id: user_id})
   let generatedToken = generateRandomToken()
   console.log(`Token: ${generatedToken}`)
   let newToken = await new Token({
@@ -127,7 +127,7 @@ export async function createUser(user) {
 }
 
 export async function updateTodos(user_id, todos) {
-  let updated = await User.updateOne({user_id}, {
+  let updated = await User.findOneAndUpdate({user_id}, {
     $set: {
       todos
     }
@@ -140,6 +140,7 @@ export async function updateTodos(user_id, todos) {
   return {success: true, todos, user: updated}
 }
 
+
 export async function checkForUser(usernameOrEmail, _id) {
   let user = await User.findOne({
     $or: [
@@ -148,7 +149,7 @@ export async function checkForUser(usernameOrEmail, _id) {
       {_id: _id}
     ]
   })
-  console.log("User that we found: ", user)
+  // console.log("User that we found: ", user)
   return user
 }
 

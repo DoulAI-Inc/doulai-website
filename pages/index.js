@@ -20,6 +20,7 @@ export const getServerSideProps = withIronSessionSsr(async function ({
   res,
 }) {
   await connectMongo();
+  console.log("Request Query: ", req.query)
   let user = null;
   // if(user) {
   //   delete user.key
@@ -34,7 +35,7 @@ export const getServerSideProps = withIronSessionSsr(async function ({
 },
 ironOptions);
 
-export default function Page({ user, query }) {
+export default function Page({ user }) {
   const router = useRouter()
   const searchParams = useSearchParams()
 
@@ -55,11 +56,13 @@ export default function Page({ user, query }) {
 
   console.log("User: ", user);
 
-  // useEffect(() => {
-  //   setTimeout(() => {
-  //     setReasonKicked("")
-  //   }, 3000)
-  // }, [])
+  useEffect(() => {
+    let reloadStatus = searchParams.get("reload")
+  
+    if(reloadStatus) {
+      router.push("/")
+    }
+  }, [])
 
   const verifyEmail = async (email) => {
     console.log("Verifying Email: " + email)
