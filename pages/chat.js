@@ -94,11 +94,11 @@ export default function Page({ user }) {
         <div className="flex py-6 w-2/3 mt-4 flex-col-reverse h-[400px] masked-overflow overflow-y-auto px-2 space-y-8 mx-auto break-words">
           {/* Newest additions are first and we want them to appear at the bottom, hence the flex-col-reverse, */}
           {queriesAndResponses.map((obj, i) => (
-            <div className="relative hover:-translate-y-2 transition ease-in-out duration-300">
+            <div key={`boxInstance${i}`} className="relative hover:-translate-y-2 transition ease-in-out duration-300">
                 {
                   obj.type != "question" ? 
                   <div className="absolute top-2 -left-2 z-10 flex">
-                    <Image key={`instance${i}`} src="/femaleDoctor.jpg" className="w-10 h-10 rounded-full" alt="" />
+                    <Image src="/femaleDoctor.jpg" className="w-10 h-10 rounded-full" alt="" />
                     <span className="my-auto ml-2 font-semibold bg-black/25 px-2 rounded">Dr. Folabi</span>
                   </div>
                   : <></>
