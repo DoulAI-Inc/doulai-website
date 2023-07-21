@@ -2,7 +2,7 @@ import Navbar from "@/components/Navbar";
 import { withIronSessionSsr } from "iron-session/next";
 import { ironOptions } from "@/utils/ironConfig";
 import { checkForUser, connectMongo } from "@/utils/api";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ages,
   countries,
@@ -12,6 +12,8 @@ import {
   raceEthnicities,
 } from "@/utils/demographics";
 import { useRouter } from "next/router";
+import Image from "next/image";
+import Aos from "aos";
 
 export const getServerSideProps = withIronSessionSsr(async function ({
   req,
@@ -86,6 +88,9 @@ export default function Page({ user }) {
     return false
   }
 
+  useEffect(()=>{
+    Aos.init()
+  }, [])
   console.log("User: ", user)
   
   return (
@@ -95,6 +100,10 @@ export default function Page({ user }) {
         <div className="text-7xl font-sacramento">DoulAi</div>
         <div className="text-xl w-1/4 mx-auto text-teal-100">
           Your comprehensive guide to a healthy pregnancy
+        </div>
+        {/* <Image src="/doulairemovedbg.png" width={639} height={390} className="h-60 w-auto mx-auto" alt=""/> */}
+        <div data-aos-duration="3000" data-aos="fade-down" className="mt-16 w-1/2 text-center mx-auto text-4xl font-extrabold font-playfair">
+          We are a team of passionate students who wish to revolutionize maternal care by utilizing innovative technology
         </div>
       </div>
     </div>

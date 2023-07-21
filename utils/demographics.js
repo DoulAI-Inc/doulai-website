@@ -11,6 +11,13 @@ export const days = [
     "Saturday",
     "Sunday"
 ]
+
+export const trimesters = [
+    "First Trimester",
+    "Second Trimester", 
+    "Third Trimester"
+]
+
 export const countries = [
     {name: "Afghanistan",code: "AF"},
     {name: "Åland Islands",code: "AX"},

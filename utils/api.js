@@ -13,6 +13,8 @@ const userSchema = new mongoose.Schema({
   salt: String,
   key: String,
   trimester: Number,
+  daysIntoTrimester: Number,
+  deliveryDate: Date,
   todos: [
     {item: String, finished: Boolean}
   ],

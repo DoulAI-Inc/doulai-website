@@ -91,35 +91,46 @@ export default function Page({ user }) {
         <div className="text-base font-semibold w-1/4 mx-auto text-teal-100">
           Your comprehensive guide to a healthy pregnancy
         </div>
-        <div className="flex py-6 w-2/3 mt-4 flex-col-reverse h-[400px] masked-overflow overflow-y-auto px-2 space-y-8 mx-auto break-words">
-          {/* Newest additions are first and we want them to appear at the bottom, hence the flex-col-reverse, */}
-          {queriesAndResponses.map((obj, i) => (
-            <div key={`boxInstance${i}`} className="relative hover:-translate-y-2 transition ease-in-out duration-300">
-                {
-                  obj.type != "question" ? 
-                  <div className="absolute top-2 -left-2 z-10 flex">
-                    <Image src="/femaleDoctor.jpg" className="w-10 h-10 rounded-full" alt="" />
-                    <span className="my-auto ml-2 font-semibold bg-black/25 px-2 rounded">Dr. Folabi</span>
-                  </div>
-                  : <></>
-                }
-              <div key={`textbox${i}`} className={`p-6 mt-6 h-max max-h-max text-sm w-2/3 break-words rounded ${obj.type == "question" ? "text-start ml-auto bg-blue-400" : "text-start mr-auto bg-primaryPink"}`}>
-                {obj.text}
+        {
+          queriesAndResponses.length > 0 ? 
+          <div className="flex py-6 w-2/3 mt-4 flex-col-reverse h-[400px] masked-overflow overflow-y-auto px-2 space-y-8 mx-auto break-words">
+            {/* Newest additions are first and we want them to appear at the bottom, hence the flex-col-reverse, */}
+            {queriesAndResponses.map((obj, i) => (
+              <div key={`boxInstance${i}`} className="relative hover:-translate-y-2 transition ease-in-out duration-300">
+                  {
+                    obj.type != "question" ? 
+                    <div className="absolute top-2 -left-2 z-10 flex">
+                      <Image src="/femaleDoctor.jpg" width={40} height={40} className="w-10 h-10 rounded-full" alt="" />
+                      <span className="my-auto ml-2 font-semibold bg-black/25 px-2 rounded">Dr. Folabi</span>
+                    </div>
+                    : <></>
+                  }
+                <div key={`textbox${i}`} className={`p-6 mt-6 h-max max-h-max text-sm w-2/3 break-words rounded ${obj.type == "question" ? "text-start ml-auto bg-blue-400" : "text-start mr-auto bg-primaryPink"}`}>
+                  {obj.text}
+                </div>
               </div>
-            </div>
-        ))}
-        </div>
+          ))}
+          </div>
+          : <></>
+        }
+        {
+          queriesAndResponses.length == 0 ? <>
+          <p className="text-xl text-teal-100 my-24">
+            Start your conversation now...
+          </p>
+          </>: <></>
+        }
         <div className="text-center py-2 w-full bg-blend-saturation">
           <div className="w-min min-w-max mx-auto mb-4">
             <p className="text-4xl font-sacramento text-white">
-                Ask anything
+                Ask anything:
             </p>
             <form onSubmit={e => {
                 if(!loading) {
                     e.preventDefault()
                     submitQuery()
                 }
-            }} action="" className="space-y-2">
+            }} action="" className="space-y-4">
                 <input onChange={e=>setQuery(e.target.value)} value={query} type="text" className="w-3/4 px-2 py-1 text-white mx-auto appearance-none outline-none border-white bg-transparent border-b-2" />
                 <button disabled={loading} type="submit" className="px-2 text-white flex justify-center disabled:bg-transparent w-1/2 mx-auto py-1 bg-rose-500/25 hover:bg-rose-500/50 transition duration-300 ease-in-out rounded">
                     <FontAwesomeIcon className={`${loading ? "animate-spin" : "hidden"} mr-2 w-3 h-3 my-auto`} icon={faSpinner}></FontAwesomeIcon>
