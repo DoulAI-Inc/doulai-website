@@ -14,6 +14,7 @@ import {
 import { useRouter } from "next/router";
 import { faSpinner } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import Image from "next/image";
 
 import Aos from "aos";
 import 'aos/dist/aos.css';
