@@ -1,0 +1,133 @@
+import Navbar from "@/components/Navbar";
+import { withIronSessionSsr } from "iron-session/next";
+import { ironOptions } from "@/utils/ironConfig";
+import { checkForUser, connectMongo } from "@/utils/api";
+import { useEffect, useState } from "react";
+import {
+  ages,
+  countries,
+  educationLevels,
+  incomeBrackets,
+  pregnancyStatuses,
+  raceEthnicities,
+} from "@/utils/demographics";
+import { useRouter } from "next/router";
+import { faSpinner } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+
+import Aos from "aos";
+import 'aos/dist/aos.css';
+
+
+
+export const getServerSideProps = withIronSessionSsr(async function ({
+  req,
+  res,
+}) {
+  await connectMongo();
+  let user = null;
+  // if(user) {
+  //   delete user.key
+  //   delete user.salt
+  //   console.log("User: ", user)
+  //   console.log("Key: " + user.keys)
+  //   req.session.user = user
+  //   await req.session.save()
+  // }
+  if(!req.session.user || req.session.user === undefined || !req.session.user.verified) {
+    return {
+      redirect: {
+        destination: '/',
+        permanent: true,
+      },
+    }
+  } 
+  console.log("Session User: ", req.session.user);
+  return { props: { user: req.session.user ?? null } };
+},
+ironOptions);
+
+export default function Page({ user }) {
+  const router = useRouter()
+
+  const [query, setQuery] = useState("")
+  const [loading, setLoading] = useState(false)
+  const [queriesAndResponses, setQueriesAndResponses] = useState([])
+  const [isOpen, setIsOpen] = useState(true)
+
+  useEffect(()=>{
+    Aos.init()
+  }, [])
+
+  const submitQuery = async () => {
+    setQuery("")
+    console.log("Query: ", query)
+    let additions = []
+    additions.unshift({text: query, type: "question"})
+    setLoading(true)
+    let data = await fetch('/api/chatbot', {
+        method: "POST",
+        headers: {
+            "Content-Type" : "application/josn"
+        },
+        body: JSON.stringify({
+            query
+        })
+    }).then(res => res.json())
+    setLoading(false)
+    let response = data.response
+    additions.unshift({text: response, type: "response"})
+    setQueriesAndResponses([...additions, ...queriesAndResponses])
+  }
+
+  console.log("User: ", user);
+
+  return (
+    <div>
+      <Navbar user={user}></Navbar>
+      <div className="text-center text-white mt-4">
+        <div className="text-3xl font-sacramento">DoulAi</div>
+        <div className="text-base font-semibold w-1/4 mx-auto text-teal-100">
+          Your comprehensive guide to a healthy pregnancy
+        </div>
+        <div className="flex py-6 w-2/3 mt-4 flex-col-reverse h-[400px] masked-overflow overflow-y-auto px-2 space-y-8 mx-auto break-words">
+          {/* Newest additions are first and we want them to appear at the bottom, hence the flex-col-reverse, */}
+          {queriesAndResponses.map((obj, i) => (
+            <div className="relative hover:-translate-y-2 transition ease-in-out duration-300">
+                {
+                  obj.type != "question" ? 
+                  <div className="absolute top-2 -left-2 z-10 flex">
+                    <img src="/femaleDoctor.jpg" className="w-10 h-10 rounded-full" alt="" />
+                    <span className="my-auto ml-2 font-semibold bg-black/25 px-2 rounded">Dr. Folabi</span>
+                  </div>
+                  : <></>
+                }
+              <div key={`textbox${i}`} className={`p-6 mt-6 h-max max-h-max text-sm w-2/3 break-words rounded ${obj.type == "question" ? "text-start ml-auto bg-blue-400" : "text-start mr-auto bg-primaryPink"}`}>
+                {obj.text}
+              </div>
+            </div>
+        ))}
+        </div>
+        <div className="text-center py-2 w-full bg-blend-saturation">
+          <div className="w-min min-w-max mx-auto mb-4">
+            <p className="text-4xl font-sacramento text-white">
+                Ask anything
+            </p>
+            <form onSubmit={e => {
+                if(!loading) {
+                    e.preventDefault()
+                    submitQuery()
+                }
+            }} action="" className="space-y-2">
+                <input onChange={e=>setQuery(e.target.value)} value={query} type="text" className="w-3/4 px-2 py-1 text-white mx-auto appearance-none outline-none border-white bg-transparent border-b-2" />
+                <button disabled={loading} type="submit" className="px-2 text-white flex justify-center disabled:bg-transparent w-1/2 mx-auto py-1 bg-rose-500/25 hover:bg-rose-500/50 transition duration-300 ease-in-out rounded">
+                    <FontAwesomeIcon className={`${loading ? "animate-spin" : "hidden"} mr-2 w-3 h-3 my-auto`} icon={faSpinner}></FontAwesomeIcon>
+                    {loading ? "Thinking..." : "Send"}
+                </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
