@@ -1,7 +1,7 @@
 // import { useRouter } from "next/router";
 import { withIronSessionSsr } from "iron-session/next";
 import { ironOptions } from "@/utils/ironConfig";
-import { checkForUser, connectMongo, findToken, updateUser } from "@/utils/api";
+import { checkForUser, connectMongo, deleteTokenFor, findToken, updateUser } from "@/utils/api";
 import obtainSessionUser from "@/utils/obtainSessionUser";
 
 export const getServerSideProps = withIronSessionSsr(async function ({
