@@ -31,6 +31,7 @@ export const getServerSideProps = withIronSessionSsr(async function ({
         let updated = await updateUser(user.user_id, user.currentDay, true)
         console.log("Updated: ", updated)
         if(updated.verified) req.session.user.verified = true
+        await deleteTokenFor(user.user_id)
         req.session.user = obtainSessionUser(updated)
         await req.session.save()
         //This user actually exists
