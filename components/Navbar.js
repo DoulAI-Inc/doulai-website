@@ -11,7 +11,9 @@ export default function Navbar({user}) {
                 {user ? 
                 <>
                 {
-                    user.verified ?      <><Link className="text-white hover:font-semibold transition duration-300 ease-in-out" href={`/chatbot`}>Chatbot</Link>              
+                    user.verified ?      
+                    <>
+                    <Link className="text-white hover:font-semibold transition duration-300 ease-in-out" href={`/chat`}>Chat with Doula</Link>              
                     <Link className="text-white hover:font-semibold transition duration-300 ease-in-out" href={`/profile`}>Profile</Link>
                     </> 
                         :                    

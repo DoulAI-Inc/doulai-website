@@ -38,7 +38,8 @@ export const getServerSideProps = withIronSessionSsr(async function ({
     }
 
     return { redirect: {
-        destination: "/?reload=true"
+        destination: "/?reload=true",
+        permanent: true,
     } };
   },
   ironOptions);

@@ -41,7 +41,7 @@ export const getServerSideProps = withIronSessionSsr(async function ({
       },
     }
   }
-  if(!req.session.user || req.session.user === undefined) {
+  if(!req.session.user || req.session.user === undefined || !req.session.user.verified) {
     return {
       redirect: {
         destination: '/',
@@ -158,7 +158,11 @@ ironOptions);
 
     const hasDemographics = Number.isInteger(user.age) && user.country && user.region && Number.isInteger(user.incomeBracket) && Number.isInteger(user.raceEthnicity) && Number.isInteger(user.education) && Number.isInteger(user.pregnancyStatus)
 
+    const [correspondingCountry, setCorrespondingCountry] = useState("")
 
+    useEffect(()=>{
+      setCorrespondingCountry((countries.filter(c => c.code == user.country))[0].name)
+    }, [user.country])
     return (
         <div>
           <Navbar user={user}></Navbar>
@@ -180,7 +184,7 @@ ironOptions);
               </div> 
               <div className="ml-4">
                 <p className="text-xl text-white font-bold"><span className="text-teal-100 font-normal">Age:</span> {ages[user.age]}</p>
-                <p className="text-xl text-white font-bold"><span className="text-teal-100 font-normal">Country:</span> {user.country}</p>
+                <p className="text-xl text-white font-bold"><span className="text-teal-100 font-normal">Country:</span> {correspondingCountry}</p>
                 <p className="text-xl text-white font-bold"><span className="text-teal-100 font-normal">Region:</span> {user.region}</p>
                 <p className="text-xl text-white font-bold"><span className="text-teal-100 font-normal">Education:</span> {educationLevels[user.education]}</p>
                 <p className="text-xl text-white font-bold"><span className="text-teal-100 font-normal">Income Bracket:</span> {incomeBrackets[user.incomeBracket]}</p>

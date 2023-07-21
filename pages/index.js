@@ -21,7 +21,6 @@ export const getServerSideProps = withIronSessionSsr(async function ({
 }) {
   await connectMongo();
   console.log("Request Query: ", req.query)
-  let user = null;
   // if(user) {
   //   delete user.key
   //   delete user.salt

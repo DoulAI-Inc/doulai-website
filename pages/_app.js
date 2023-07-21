@@ -9,8 +9,10 @@ export default function App({ Component, pageProps }) {
 
   const update = async () => {
     console.log("Fetching")
-    let data = await fetch("/api/updates")
+    let data = await fetch("/api/updates").then(res => res.json())
+    console.log(data)
   }
+
   useEffect(()=> {
     update()
     intervalRef = setInterval(update, 30000)
