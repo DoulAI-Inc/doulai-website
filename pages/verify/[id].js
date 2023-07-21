@@ -6,6 +6,8 @@ import obtainSessionUser from "@/utils/obtainSessionUser";
 import { useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 import { useRouter } from "next/router";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faSpinner } from "@fortawesome/free-solid-svg-icons";
 
 export const getServerSideProps = withIronSessionSsr(async function ({
     req,
@@ -59,7 +61,10 @@ export const getServerSideProps = withIronSessionSsr(async function ({
 
     return (
         <>
-        hi
+          <div className="mt-16 flex flex-col space-y-10 w-min min-w-max mx-auto">
+            <FontAwesomeIcon className={`animate-spin w-20 h-20 mx-auto text-white`} icon={faSpinner}></FontAwesomeIcon>
+            <p className="text-7xl text-white animate-bounce font-sacramento text-center">Verifying...</p>
+          </div>
         </>
     )
 }
