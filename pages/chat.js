@@ -97,7 +97,7 @@ export default function Page({ user }) {
                 {
                   obj.type != "question" ? 
                   <div className="absolute top-2 -left-2 z-10 flex">
-                    <img src="/femaleDoctor.jpg" className="w-10 h-10 rounded-full" alt="" />
+                    <img key={`instance${i}`} src="/femaleDoctor.jpg" className="w-10 h-10 rounded-full" alt="" />
                     <span className="my-auto ml-2 font-semibold bg-black/25 px-2 rounded">Dr. Folabi</span>
                   </div>
                   : <></>
