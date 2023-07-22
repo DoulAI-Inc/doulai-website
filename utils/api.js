@@ -178,6 +178,8 @@ export async function updateUserDay(user_id, currentDay = null) {
     $set: {
       currentDay
     }
+  }, {
+    new: true
   })
   return updated
 }
@@ -187,6 +189,8 @@ export async function updateUserVerification(user_id, verified = null) {
     $set: {
       verified
     }
+  }, {
+    new: true
   })
   return updated
 }
@@ -217,6 +221,8 @@ export async function updateDemographics({
       personalEducationDefinition,
       pregnancyStatus
     }
+  }, {
+    new: true
   })
   return updated
 }

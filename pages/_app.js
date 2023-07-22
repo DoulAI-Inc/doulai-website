@@ -17,7 +17,7 @@ export default function App({ Component, pageProps }) {
   }
 
   useEffect(()=> {
-    intervalRef = setInterval(update, 5000)
+    intervalRef = setInterval(update, 30000)
     return () => clearInterval(intervalRef.current)
   }, [])
 

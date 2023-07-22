@@ -14,25 +14,31 @@ export const getServerSideProps = withIronSessionSsr(async function ({
   res,
 }) {
   await connectMongo();
-  if(req.session.user) {
-    const user = await checkForUser(req.session.user.username)
-    console.log("User: ", user)
-    // if(user) {
-    //   delete user.key
-    //   delete user.salt
-    //   console.log("User: ", user)
-    //   console.log("Key: " + user.keys)
-    //   req.session.user = user
-    //   await req.session.save()
-    // }
-    req.session.user = obtainSessionUser(user)
-  }
+  // if(req.session.user) {
+  //   const user = await checkForUser(req.session.user.username)
+  //   // console.log("User: ", user)
+  //   // if(user) {
+  //   //   delete user.key
+  //   //   delete user.salt
+  //   //   console.log("User: ", user)
+  //   //   console.log("Key: " + user.keys)
+  //   //   req.session.user = user
+  //   //   await req.session.save()
+  //   // }
+  //   req.session.user = obtainSessionUser(user)
+  //   await req.session.save()
+  // }
   console.log("Session User: ", req.session.user);
   return { props: { user: req.session.user ? JSON.parse(JSON.stringify(req.session.user)) : null } };
 },
 ironOptions);
 
 export default function Page({ user }) {
+  useEffect(()=> {
+    console.log("User: ", user)
+    console.log("What up dawg")
+  }, [])
+
   const router = useRouter()
   const searchParams = useSearchParams()
 
@@ -121,9 +127,8 @@ export default function Page({ user }) {
     return false
   }
 
-  // console.log("User: ", user)
-  let hasDemographics = false
-  if(user) hasDemographics = Number.isInteger(user.age) && user.country && user.region && Number.isInteger(user.incomeBracket) && Number.isInteger(user.raceEthnicity) && Number.isInteger(user.education) && Number.isInteger(user.pregnancyStatus)
+  let hasAllDemographics = false
+  if(user) hasAllDemographics = Number.isInteger(user.trimester) && Number.isInteger(user.daysIntoTrimester) && Number.isInteger(user.age) && user.country && user.region && Number.isInteger(user.incomeBracket) && Number.isInteger(user.raceEthnicity) && Number.isInteger(user.education) && Number.isInteger(user.pregnancyStatus)
 
   return (
     <div>
@@ -153,15 +158,14 @@ export default function Page({ user }) {
             <span className="text-3xl font-semibold text-teal-100">Hey</span>{" "}
             {user.username}
           </div>
+          {!hasAllDemographics ? <DemographicsForm handleFormSubmit={handleFormSubmit} user={user} includeSignup={false}/>
+ : <></>}
         </>
-      ) : (<>
-        <DemographicsForm handleFormSubmit={handleFormSubmit} includeSignup={true}/>
+      ) : (
+      <>
+      <DemographicsForm handleFormSubmit={handleFormSubmit} includeSignup={true}/>
       </>
       )}
-      {
-        user ? (hasDemographics ? <></> :
-          <DemographicsForm handleFormSubmit={handleFormSubmit} includeSignup={false}/>) : <></>
-      }
     </div>
   );
 }

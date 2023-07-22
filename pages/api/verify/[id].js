@@ -15,16 +15,17 @@ async function handler(req, res) {
     let user = await checkForUser(null, token.user_id)
     console.log("Session User: ", req.session.user)
     // console.log("User found for Verification: ", user)
-    if(user) {
+    // if(user) {
         let updated = await updateUserVerification(user.user_id, true)
-        console.log("Updated: ", updated)
+        // console.log("Updated: ", updated)
         if(updated.verified) req.session.user.verified = true
         await deleteTokenFor(user.user_id)
         req.session.user = obtainSessionUser(updated)
+        console.log("Obtained User: ", obtainSessionUser(updated))
         await req.session.save()
         console.log("Session: ", req.session.user)
-        return res.json({success:true})
+        res.send({success:true})
         //This user actually exists
-    }
+    // }
 
 }

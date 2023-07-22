@@ -1,4 +1,4 @@
-import { useState } from "react";
+import React, { useState } from "react";
 import {
   ages,
   countries,
@@ -7,8 +7,9 @@ import {
   pregnancyStatuses,
   raceEthnicities,
 } from "@/utils/demographics";
+import ReactDatePicker from "react-datepicker";
 
-export default function DemographicsForm({includeSignup, handleFormSubmit}) {
+export default function DemographicsForm({includeSignup, handleFormSubmit, user}) {
 
     //Demographics Data
     const [age, setAge] = useState(0);
@@ -23,10 +24,12 @@ export default function DemographicsForm({includeSignup, handleFormSubmit}) {
     const [username, setUsername] = useState("")
     const [email, setEmail] = useState("")
     const [password, setPassword] = useState("")
-    const [trimester, setTrimester] = useState("")
+    const [trimester, setTrimester] = useState(0)
     const [daysIntoTrimester, setDaysIntoTrimester] = useState("")
+    const [deliveryDate, setDeliveryDate] = useState("")
 
     return (
+      <>
         <div
             className={`mt-8 w-5/12 bg-lightGreen mb-10 mx-auto px-10 py-6 text-center rounded font-playfair`}
           >
@@ -48,7 +51,7 @@ export default function DemographicsForm({includeSignup, handleFormSubmit}) {
           <p className="text-xl font-bold mt-8">
             Demographics:
           </p>
-              <div className="flex">
+          {!includeSignup || !Number.isInteger(user.age) ? <div className="flex">
                 <label htmlFor="" className="text-xl text-primaryPink ">
                   Age:
                 </label>
@@ -66,7 +69,8 @@ export default function DemographicsForm({includeSignup, handleFormSubmit}) {
                     </option>
                   ))}
                 </select>
-              </div>
+              </div> : <></>}
+              
 
               <label htmlFor="" className="text-xl mt-4 text-primaryPink ">
                 Country of Residence:
@@ -231,7 +235,9 @@ export default function DemographicsForm({includeSignup, handleFormSubmit}) {
                 <label htmlFor="" className="text-xl mt-4 text-primaryPink  ">
                   Delivery Date:
                 </label>
-                </> : <></>
+                <ReactDatePicker></ReactDatePicker>
+                </>
+                 : <></>
               }
               <button type="submit" className={`px-4 py-2 text-white bg-primaryPink hover:bg-pink-400 transtion duration-300 ease-in-out rounded mt-2`}>
                     Submit
@@ -241,6 +247,7 @@ export default function DemographicsForm({includeSignup, handleFormSubmit}) {
                 </button> */}
             </form>
           </div>
+      </>
     )
 
 }

@@ -23,8 +23,6 @@ async function handler(req, res) {
         console.log("updated: ", updated)
         if(updated) curr = updated
     } else {
-        let updated = await updateUserDay(curr.user_id, curr.currentDay)
-        console.log("updated: ", updated)
         console.log("Already has a current day")
     }
     userDate = curr.currentDay
