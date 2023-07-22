@@ -28,7 +28,7 @@ export const getServerSideProps = withIronSessionSsr(async function ({
     req.session.user = obtainSessionUser(user)
   }
   console.log("Session User: ", req.session.user);
-  return { props: { user: JSON.parse(JSON.stringify(req.session.user)) ?? null } };
+  return { props: { user: req.session.user ? JSON.parse(JSON.stringify(req.session.user)) : null } };
 },
 ironOptions);
 
