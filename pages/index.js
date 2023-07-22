@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/router";
 import { useSearchParams } from 'next/navigation'
 import DemographicsForm from "@/components/DemographicsForm";
+import obtainSessionUser from "@/utils/obtainSessionUser";
 
 
 export const getServerSideProps = withIronSessionSsr(async function ({
@@ -13,22 +14,21 @@ export const getServerSideProps = withIronSessionSsr(async function ({
   res,
 }) {
   await connectMongo();
-  console.log("Request Query: ", req.query)
-  // if(req.session.user) {
-  //   const user = await checkForUser(req.session.user.username)
-  //   console.log("User: ", req.session.jser)
-  //   // if(user) {
-  //   //   delete user.key
-  //   //   delete user.salt
-  //   //   console.log("User: ", user)
-  //   //   console.log("Key: " + user.keys)
-  //   //   req.session.user = user
-  //   //   await req.session.save()
-  //   // }
-  //   req.session.user = user
-  // }
+  if(req.session.user) {
+    const user = await checkForUser(req.session.user.username)
+    console.log("User: ", user)
+    // if(user) {
+    //   delete user.key
+    //   delete user.salt
+    //   console.log("User: ", user)
+    //   console.log("Key: " + user.keys)
+    //   req.session.user = user
+    //   await req.session.save()
+    // }
+    req.session.user = obtainSessionUser(user)
+  }
   console.log("Session User: ", req.session.user);
-  return { props: { user: req.session.user ?? null } };
+  return { props: { user: JSON.parse(JSON.stringify(req.session.user)) ?? null } };
 },
 ironOptions);
 
@@ -39,7 +39,7 @@ export default function Page({ user }) {
   const [reasonKicked, setReasonKicked] = useState(searchParams.get("reasonKicked"))
 
 
-  console.log("User: ", user);
+  // console.log("User: ", user);
 
   useEffect(() => {
     let reloadStatus = searchParams.get("reload")
@@ -121,7 +121,7 @@ export default function Page({ user }) {
     return false
   }
 
-  console.log("User: ", user)
+  // console.log("User: ", user)
   let hasDemographics = false
   if(user) hasDemographics = Number.isInteger(user.age) && user.country && user.region && Number.isInteger(user.incomeBracket) && Number.isInteger(user.raceEthnicity) && Number.isInteger(user.education) && Number.isInteger(user.pregnancyStatus)
 

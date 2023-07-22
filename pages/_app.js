@@ -1,22 +1,24 @@
 import '@/styles/globals.css'
 import { Inter } from 'next/font/google'
+import { useRouter } from 'next/router'
 import { useEffect, useRef } from 'react'
 
 const inter = Inter({ subsets: ['latin'] })
 
 export default function App({ Component, pageProps }) {
   let intervalRef
+  const router = useRouter()
 
   const update = async () => {
     console.log("Fetching")
     let data = await fetch("/api/updates").then(res => res.json())
     console.log(data)
+    router.push("/")
   }
 
   useEffect(()=> {
-    update()
-    intervalRef = setInterval(update, 30000)
-    return () => clearInterval(intervalRef)
+    intervalRef = setInterval(update, 5000)
+    return () => clearInterval(intervalRef.current)
   }, [])
 
   return (

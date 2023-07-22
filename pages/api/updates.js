@@ -1,5 +1,5 @@
 import { ironOptions } from "@/utils/ironConfig";
-import { loginUser, connectMongo, updateUser, updateTodos, checkForUser } from "@/utils/api"
+import { loginUser, connectMongo, updateUser, updateTodos, checkForUser, updateUserDay } from "@/utils/api"
 import { withIronSessionApiRoute } from "iron-session/next"
 import { sendEmail } from "@/utils/mailing";
 import { finished } from "nodemailer/lib/xoauth2";
@@ -19,10 +19,12 @@ async function handler(req, res) {
         console.log("No current day or no date stored")
         let newDate = (new Date())
         console.log("Date Created: ", newDate)
-        let updated = await updateUser(curr.user_id, newDate, curr.verified)
-        console.log("updated day: ", updated.currentDay)
+        let updated = await updateUserDay(curr.user_id, newDate)
+        console.log("updated: ", updated)
         if(updated) curr = updated
     } else {
+        let updated = await updateUserDay(curr.user_id, curr.currentDay)
+        console.log("updated: ", updated)
         console.log("Already has a current day")
     }
     userDate = curr.currentDay
@@ -38,6 +40,7 @@ async function handler(req, res) {
         })
         await updateTodos(curr.user_id, todos)
         }
+        return res.json({success: true, reload: true})
     } else {
         console.log("Is the same day!")
     }
@@ -46,5 +49,6 @@ async function handler(req, res) {
     // console.log("Curr: ", curr)
     req.session.user = obtainSessionUser(curr)
     await req.session.save()
-    return res.json({success: true})
+    console.log("Session User Now: ", req.session.user)
+    return res.send({success: true})
 }

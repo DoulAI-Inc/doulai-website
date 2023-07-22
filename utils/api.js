@@ -173,15 +173,24 @@ export async function loginUser(usernameOrEmail, password) {
   }
 }
 
-export async function updateUser(user_id, currentDay = null, verified = null) {
+export async function updateUserDay(user_id, currentDay = null) {
   let updated = await User.findOneAndUpdate({user_id}, {
     $set: {
-      currentDay,
+      currentDay
+    }
+  })
+  return updated
+}
+
+export async function updateUserVerification(user_id, verified = null) {
+  let updated = await User.findOneAndUpdate({user_id}, {
+    $set: {
       verified
     }
   })
   return updated
 }
+
 export async function updateDemographics({
   user_id,
   age,

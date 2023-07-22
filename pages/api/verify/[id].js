@@ -1,5 +1,5 @@
 import { ironOptions } from "@/utils/ironConfig";
-import { checkForUser, connectMongo, deleteTokenFor, findToken, updateUser } from "@/utils/api"
+import { checkForUser, connectMongo, deleteTokenFor, findToken, updateUser, updateUserVerification } from "@/utils/api"
 import { withIronSessionApiRoute } from "iron-session/next"
 import obtainSessionUser from "@/utils/obtainSessionUser";
 
@@ -16,14 +16,15 @@ async function handler(req, res) {
     console.log("Session User: ", req.session.user)
     // console.log("User found for Verification: ", user)
     if(user) {
-        let updated = await updateUser(user.user_id, user.currentDay, true)
+        let updated = await updateUserVerification(user.user_id, true)
         console.log("Updated: ", updated)
         if(updated.verified) req.session.user.verified = true
         await deleteTokenFor(user.user_id)
         req.session.user = obtainSessionUser(updated)
         await req.session.save()
+        console.log("Session: ", req.session.user)
+        return res.json({success:true})
         //This user actually exists
     }
-    return res.send({success:true})
 
 }
