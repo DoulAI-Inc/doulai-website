@@ -128,7 +128,12 @@ export default function Page({ user }) {
   }
 
   let hasAllDemographics = false
-  if(user) hasAllDemographics = Number.isInteger(user.trimester) && Number.isInteger(user.daysIntoTrimester) && Number.isInteger(user.age) && user.country && user.region && Number.isInteger(user.incomeBracket) && Number.isInteger(user.raceEthnicity) && Number.isInteger(user.education) && Number.isInteger(user.pregnancyStatus)
+  if(user) {
+    hasAllDemographics = Number.isInteger(user.age) && user.country && user.region && Number.isInteger(user.incomeBracket) && Number.isInteger(user.raceEthnicity) && Number.isInteger(user.education) && Number.isInteger(user.pregnancyStatus)
+    if(user.pregnancyStatus == 1 || user.pregnancyStatus == 2) {
+      hasAllDemographics = Number.isInteger(user.trimester) && Number.isInteger(user.daysIntoTrimester)
+    }
+  }
 
   return (
     <div>
@@ -163,7 +168,7 @@ export default function Page({ user }) {
         </>
       ) : (
       <>
-      <DemographicsForm handleFormSubmit={handleFormSubmit} includeSignup={true}/>
+      <DemographicsForm handleFormSubmit={handleFormSubmit} includeSignup={true} user={null}/>
       </>
       )}
     </div>

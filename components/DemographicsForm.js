@@ -6,6 +6,7 @@ import {
   incomeBrackets,
   pregnancyStatuses,
   raceEthnicities,
+  trimesters,
 } from "@/utils/demographics";
 import ReactDatePicker from "react-datepicker";
 
@@ -51,7 +52,7 @@ export default function DemographicsForm({includeSignup, handleFormSubmit, user}
           <p className="text-xl font-bold mt-8">
             Demographics:
           </p>
-          {!includeSignup || !Number.isInteger(user.age) ? <div className="flex">
+          {!user || !Number.isInteger(user.age) ? <div className="flex">
                 <label htmlFor="" className="text-xl text-primaryPink ">
                   Age:
                 </label>
@@ -71,7 +72,7 @@ export default function DemographicsForm({includeSignup, handleFormSubmit, user}
                 </select>
               </div> : <></>}
               
-
+              {!user || !user.country ? <>
               <label htmlFor="" className="text-xl mt-4 text-primaryPink ">
                 Country of Residence:
               </label>
@@ -89,7 +90,9 @@ export default function DemographicsForm({includeSignup, handleFormSubmit, user}
                   </option>
                 ))}
               </select>
+              </> : <></>}
 
+              {!user || !user.region ? <>
               <label htmlFor="" className="text-xl mt-4 text-primaryPink  ">
                 Region/State:
               </label>
@@ -103,7 +106,10 @@ export default function DemographicsForm({includeSignup, handleFormSubmit, user}
                 placeholder="New York, Ontario..."
                 id=""
               />
+              </> : <>
+              </>}
 
+              {!user || !Number.isInteger(user.raceEthnicity) ? <>
               <label htmlFor="" className="text-xl mt-4 text-primaryPink  ">
                 Race/Ethnicity:
               </label>
@@ -135,8 +141,9 @@ export default function DemographicsForm({includeSignup, handleFormSubmit, user}
                   placeholder="How do you identify?"
                   id=""
                 />
-              </> : <></>}
+              </> : <></>}</> : <></>}
 
+              {!user || !Number.isInteger(user.incomeBracket) ? <>
               <label htmlFor="" className="text-xl mt-4 text-primaryPink  ">
                 Income Bracket:
               </label>
@@ -153,7 +160,9 @@ export default function DemographicsForm({includeSignup, handleFormSubmit, user}
                   </option>
                 ))}
               </select>
+              </> : <></>}
 
+              {!user || !Number.isInteger(user.education) ? <>
               <label htmlFor="" className="text-xl mt-4 text-primaryPink  ">
                 Education:
               </label>
@@ -186,7 +195,9 @@ export default function DemographicsForm({includeSignup, handleFormSubmit, user}
                   id=""
                 />
               </> : <></>}
+              </> : <></>}
 
+              {!user || Number.isInteger(user.pregnancyStatus) ? <>
               <label htmlFor="" className="text-xl mt-4 text-primaryPink ">
                 Pregnancy Status:
               </label>
@@ -210,16 +221,19 @@ export default function DemographicsForm({includeSignup, handleFormSubmit, user}
                 <label htmlFor="" className="text-xl mt-4 text-primaryPink  ">
                   Trimester:
                 </label>
-                <input
-                  required
-                  className="ml-2 outline-none text-lg bg-transparent border-b-2 border-primaryPink"
-                  onChange={(e) => setTrimester(e.target.value.replace("  ", " "))}
-                  value={trimester}
-                  type="text"
-                  name=""
-                  placeholder="New York, Ontario..."
-                  id=""
-                />
+              <select
+                className="w-1/3 outline-none text-lg bg-transparent border-b-2 border-primaryPink"
+                onChange={(e) => setTrimester(e.target.value)}
+                value={trimester}
+                name=""
+                id=""
+              >
+                {trimesters.map((stat, i) => (
+                  <option key={`tri${i}`} value={i}>
+                    {stat}
+                  </option>
+                ))}
+              </select>
                 <label htmlFor="" className="text-xl mt-4 text-primaryPink  ">
                   Days into Trimester:
                 </label>
@@ -227,9 +241,8 @@ export default function DemographicsForm({includeSignup, handleFormSubmit, user}
                   className="ml-2 outline-none text-lg bg-transparent border-b-2 border-primaryPink"
                   onChange={(e) => setDaysIntoTrimester(e.target.value.replace("  ", " "))}
                   value={daysIntoTrimester}
-                  type="text"
+                  type="number" min={0}
                   name=""
-                  placeholder="Your level of education.."
                   id=""
                 />
                 <label htmlFor="" className="text-xl mt-4 text-primaryPink  ">
@@ -238,7 +251,8 @@ export default function DemographicsForm({includeSignup, handleFormSubmit, user}
                 <ReactDatePicker></ReactDatePicker>
                 </>
                  : <></>
-              }
+              }</> : <></>}
+
               <button type="submit" className={`px-4 py-2 text-white bg-primaryPink hover:bg-pink-400 transtion duration-300 ease-in-out rounded mt-2`}>
                     Submit
               </button>

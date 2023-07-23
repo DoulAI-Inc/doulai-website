@@ -6,18 +6,19 @@ import { useEffect, useRef } from 'react'
 const inter = Inter({ subsets: ['latin'] })
 
 export default function App({ Component, pageProps }) {
-  let intervalRef
+  let intervalRef = useRef()
   const router = useRouter()
 
   const update = async () => {
     console.log("Fetching")
     let data = await fetch("/api/updates").then(res => res.json())
     console.log(data)
-    router.push("/")
+    // router.reload()
   }
 
   useEffect(()=> {
-    intervalRef = setInterval(update, 30000)
+    update()
+    intervalRef.current = setInterval(update, 30000)
     return () => clearInterval(intervalRef.current)
   }, [])
 

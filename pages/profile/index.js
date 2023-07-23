@@ -16,6 +16,7 @@ import {
   raceEthnicities,
 } from "@/utils/demographics";
 import update from "../api/demographics/update"
+import DisplayStat from "@/components/DisplayStat"
 
 export const getServerSideProps = withIronSessionSsr(async function ({
   req,
@@ -31,7 +32,7 @@ export const getServerSideProps = withIronSessionSsr(async function ({
   //   req.session.user = user
   //   await req.session.save()
   // }
-  console.log("Session User: ", req.session.user);
+  console.log("Session User in Profile View: ", req.session.user);
   console.log(`Undefined ${req.session.user === undefined}`)
   if(!req.session.user.verified) {
     return {
@@ -183,12 +184,24 @@ ironOptions);
                 <div className={`text-7xl font-sacramento`}>Who are you?</div>
               </div> 
               <div className="ml-4">
-                <p className="text-xl text-white font-bold"><span className="text-teal-100 font-normal">Age:</span> {ages[user.age]}</p>
-                <p className="text-xl text-white font-bold"><span className="text-teal-100 font-normal">Country:</span> {correspondingCountry}</p>
-                <p className="text-xl text-white font-bold"><span className="text-teal-100 font-normal">Region:</span> {user.region}</p>
-                <p className="text-xl text-white font-bold"><span className="text-teal-100 font-normal">Education:</span> {educationLevels[user.education]}</p>
-                <p className="text-xl text-white font-bold"><span className="text-teal-100 font-normal">Income Bracket:</span> {incomeBrackets[user.incomeBracket]}</p>
-                <p className="text-xl text-white font-bold"><span className="text-teal-100 font-normal">Race/Ethnicity:</span> {raceEthnicities[user.raceEthnicity]}</p>
+                {Number.isInteger(user.age) ? 
+                <DisplayStat title={"Age Range:"} stat={ages[user.age]}></DisplayStat>
+                                : <></>}
+                {user.country ?  
+                <DisplayStat title="Country:" stat={(countries.filter(c => c.code == user.country))[0].name}></DisplayStat>
+                : <></>}
+                {user.region ? 
+                  <DisplayStat title="Region:" stat={user.region}></DisplayStat>
+                : <></>}
+                {user.education ? <>
+                  <DisplayStat title="Education:" stat={educationLevels[user.education]}></DisplayStat>
+                </> : <></>}
+                {user.incomeBracket ? <>
+                  <DisplayStat title="Income Bracket:" stat={incomeBrackets[user.incomeBracket]}></DisplayStat>
+                </> : <></>}
+                {user.raceEthnicity ? <>
+                <DisplayStat title="Race/Ethnicity:" stat={raceEthnicities[user.raceEthnicity]}></DisplayStat>
+                </> : <></>}
     
               </div>
             </div>

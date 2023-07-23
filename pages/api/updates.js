@@ -27,10 +27,12 @@ async function handler(req, res) {
     }
     userDate = curr.currentDay
     console.log("Current Day: " + curr.currentDay)
-    console.log(`User Date: ${userDate}, Computer Date ${(new Date())}`)
+    let computerDate = (new Date())
+    console.log(`User Date: ${userDate}, Computer Date ${computerDate}`)
     let sameDay = (new Date()).getDay() == (new Date(userDate)).getDay()
     if(!sameDay) {
         console.log("Different days")
+        let updated = await updateUserDay(curr.user_id, computerDate)
         if(curr.todos) {
         let todos = curr.todos
         todos = todos.map((todo) => {
