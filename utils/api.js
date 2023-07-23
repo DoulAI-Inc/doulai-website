@@ -205,21 +205,27 @@ export async function updateDemographics({
   personalRaceDefiniton,
   education,
   personalEducationDefinition,
-  pregnancyStatus
+  pregnancyStatus,
+  trimester,
+  daysIntoTrimester,
+  deliveryDate
 }) {
   let found = await User.findOne({user_id})
   console.log("Found: ", found)
   let updated = await User.findOneAndUpdate({user_id}, {
     $set: {
-      age,
-      country,
-      region,
-      incomeBracket,
-      raceEthnicity,
-      personalRaceDefiniton,
-      education,
-      personalEducationDefinition,
-      pregnancyStatus
+      age: age ?? found.age,
+      country: country ?? found.country,
+      region: region ?? found.region,
+      incomeBracket: incomeBracket ?? found.incomeBracket,
+      raceEthnicity: raceEthnicity ?? found.raceEthnicity,
+      personalRaceDefiniton: personalRaceDefiniton ?? found.personalRaceDefinition,
+      education: education ?? found.education,
+      personalEducationDefinition: personalEducationDefinition ?? found.personalEducationDefinition,
+      pregnancyStatus: pregnancyStatus ?? found.pregnancyStatus,
+      trimester: trimester ?? found.trimester,
+      daysIntoTrimester: daysIntoTrimester ?? found.daysIntoTrimester,
+      deliveryDate: deliveryDate ?? found.deliveryDate
     }
   }, {
     new: true

@@ -14,20 +14,20 @@ export const getServerSideProps = withIronSessionSsr(async function ({
   res,
 }) {
   await connectMongo();
-  // if(req.session.user) {
-  //   const user = await checkForUser(req.session.user.username)
-  //   // console.log("User: ", user)
-  //   // if(user) {
-  //   //   delete user.key
-  //   //   delete user.salt
-  //   //   console.log("User: ", user)
-  //   //   console.log("Key: " + user.keys)
-  //   //   req.session.user = user
-  //   //   await req.session.save()
-  //   // }
-  //   req.session.user = obtainSessionUser(user)
-  //   await req.session.save()
-  // }
+  if(req.session.user) {
+    const user = await checkForUser(req.session.user.username)
+    console.log("User from MongoDb at index: ", user)
+    // if(user) {
+    //   delete user.key
+    //   delete user.salt
+    //   console.log("User: ", user)
+    //   console.log("Key: " + user.keys)
+    //   req.session.user = user
+    //   await req.session.save()
+    // }
+    req.session.user = obtainSessionUser(user)
+    await req.session.save()
+  }
   console.log("Session User: ", req.session.user);
   return { props: { user: req.session.user ? JSON.parse(JSON.stringify(req.session.user)) : null } };
 },

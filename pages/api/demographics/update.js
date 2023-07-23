@@ -10,15 +10,6 @@ async function handler(req, res) {
       username, 
       email, 
       password,
-        age,
-        country,
-        region,
-        incomeBracket,
-        raceEthnicity,
-        personalRaceDefiniton,
-        education,
-        personalEducationDefinition,
-        pregnancyStatus
       } = req.body
       console.log(req.body)
 
@@ -48,20 +39,11 @@ async function handler(req, res) {
         return res.json({success: false, error: "Missing required fields"})
       } else {
         //logged in user
+        let updates = req.body
+        updates.user_id = req.session.user.user_id
         console.log("User is already logged in")
         console.log("Session: ", req.session.user)
-        let updated = await updateDemographics({
-            user_id: req.session.user.user_id,
-            age,
-            country,
-            region,
-            incomeBracket,
-            raceEthnicity,
-            personalRaceDefiniton,
-            education,
-            personalEducationDefinition,
-            pregnancyStatus
-          })
+        let updated = await updateDemographics(updates)
           console.log("Updated: ", updated)
           updated.key = null
           updated.salt = null

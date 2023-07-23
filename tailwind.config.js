@@ -17,6 +17,7 @@ module.exports = {
         "secondaryPink": "#f7d9d7",
         "lightPink": "#fae7e3",
         "primaryGreen": "#9bccd5",
+        "lightTeal": "#b7e3eb",
         "darkGreen": "#6ba7b3",
         "secondaryGreen": "#c3deb6",
         "lightGreen": "#faf9f0",

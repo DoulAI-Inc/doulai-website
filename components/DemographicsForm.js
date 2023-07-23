@@ -29,6 +29,8 @@ export default function DemographicsForm({includeSignup, handleFormSubmit, user}
     const [daysIntoTrimester, setDaysIntoTrimester] = useState("")
     const [deliveryDate, setDeliveryDate] = useState("")
 
+    console.log("User Passed to Form: ", user)
+
     return (
       <>
         <div
@@ -49,10 +51,7 @@ export default function DemographicsForm({includeSignup, handleFormSubmit, user}
           <label htmlFor="" className="text-lg">Password:</label>
           <input required onChange={e => setPassword(e.target.value)} value={password} type="password" className='border-b-2 border-primaryPink bg-inherit outline-none w-1/3' />
             </>: <></>}
-          <p className="text-xl font-bold mt-8">
-            Demographics:
-          </p>
-          {!user || !Number.isInteger(user.age) ? <div className="flex">
+          {!user || !Number.isInteger(user.age) ? <div className="flex mt-4">
                 <label htmlFor="" className="text-xl text-primaryPink ">
                   Age:
                 </label>
@@ -93,6 +92,11 @@ export default function DemographicsForm({includeSignup, handleFormSubmit, user}
               </> : <></>}
 
               {!user || !user.region ? <>
+              {user.country && user ? <>
+              <label htmlFor="" className="text-base text-primaryPink font-sans">
+                {(countries.filter(c => c.code == user.country))[0].name}
+              </label>
+              </> : <></>}
               <label htmlFor="" className="text-xl mt-4 text-primaryPink  ">
                 Region/State:
               </label>
@@ -197,7 +201,7 @@ export default function DemographicsForm({includeSignup, handleFormSubmit, user}
               </> : <></>}
               </> : <></>}
 
-              {!user || Number.isInteger(user.pregnancyStatus) ? <>
+              {!user || !Number.isInteger(user.pregnancyStatus) ? <>
               <label htmlFor="" className="text-xl mt-4 text-primaryPink ">
                 Pregnancy Status:
               </label>

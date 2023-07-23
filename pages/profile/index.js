@@ -64,22 +64,57 @@ ironOptions);
     const [todoValue, setTodoValue] = useState("")
     const [todos, setTodos] = useState(user.todos ?? [])
 
-    // const completeUpdate = () => {
-    //   alert("goodbye")
-    // }
-
-    // useEffect(()=> {
-    //   // window.onbeforeunload = () => {
-    //   //   console.log("goodbye")
-    //   //   window.alert("goodbye friends")
-    //   // }
-    //   router.events.on("routeChangeStart", completeUpdate)
-    //   return async () => {
-    //     console.log(`User before unload:`, user)
-    //     console.log(`Todos before unload: `, todos)
-    //     await updateTodos(user.user_id, todos)
-    //     router.events.off("routeChangeStart", completeUpdate)}
-    // }, [])
+    const handleFormSubmit = async ({age = null, country = null, region = null, incomeBracket = null, raceEthnicity = null, personalRaceDefiniton = null, education = null, personalEducationDefinition = null, pregnancyStatus = null, email = null, username = null, password = null, trimester = null, daysIntoTrimester = null}) => {
+      console.log({
+        trimester,
+        daysIntoTrimester,
+        username,
+        password,
+        email,
+        age,
+        country,
+        region: region ? region.trim() : "",
+        incomeBracket,
+        raceEthnicity,
+        personalRaceDefiniton: personalRaceDefiniton ? personalRaceDefiniton.trim() : "",
+        education,
+        personalEducationDefinition: personalEducationDefinition ? personalEducationDefinition.trim() : "",
+        pregnancyStatus,
+        trimester,
+        daysIntoTrimester
+      })
+      let data = await fetch("/api/demographics/update", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          trimester,
+          daysIntoTrimester,
+          username,
+          password,
+          email,
+          age,
+          country,
+          region: region ? region.trim() : "",
+          incomeBracket,
+          raceEthnicity,
+          personalRaceDefiniton: personalRaceDefiniton ? personalRaceDefiniton.trim() : "",
+          education,
+          personalEducationDefinition: personalEducationDefinition ? personalEducationDefinition.trim() : "",
+          pregnancyStatus,
+          trimester,
+          daysIntoTrimester
+        })
+      }).then(res => res.json())
+      if(data.success) {
+        alert("Successfully updated demographics")
+        return
+      } else {
+        alert("Failed to update demographics")
+      }
+      return false
+    }
 
     const markFinished = async (val, finished) => {
       console.log(`Todo: ${val.item}, finished: ${finished}`)
@@ -176,37 +211,38 @@ ironOptions);
             <div className={`text-xl font-bold mx-auto text-teal-100 text-center`}>
               {`${days[(new Date()).getDay()]}, ${(new Date()).toLocaleDateString()}`}
             </div>
-          <div className="w-3/4 flex mx-auto">
-          {
-            hasDemographics ? 
+          <div className="w-3/4 gap-4 flex mx-auto">
             <div className="w-1/2 mt-8">
               <div className="text-start text-white mt-8">
                 <div className={`text-7xl font-sacramento`}>Who are you?</div>
               </div> 
               <div className="ml-4">
                 {Number.isInteger(user.age) ? 
-                <DisplayStat title={"Age Range:"} stat={ages[user.age]}></DisplayStat>
+                <DisplayStat updating={"age"} edit={handleFormSubmit} options={ages} selection={true} title={"Age Range:"} stat={user.age}></DisplayStat>
                                 : <></>}
                 {user.country ?  
-                <DisplayStat title="Country:" stat={(countries.filter(c => c.code == user.country))[0].name}></DisplayStat>
+                <DisplayStat updating={"country"} edit={handleFormSubmit} type={"country"} options={countries} selection={true} title="Country:" stat={user.country}></DisplayStat>
                 : <></>}
                 {user.region ? 
-                  <DisplayStat title="Region:" stat={user.region}></DisplayStat>
+                  <DisplayStat updating={"region"} edit={handleFormSubmit} type={"text"} title="Region:" stat={user.region}></DisplayStat>
                 : <></>}
-                {user.education ? <>
-                  <DisplayStat title="Education:" stat={educationLevels[user.education]}></DisplayStat>
+                {Number.isInteger(user.education) ? <>
+                {/* Can have personal */}
+                  <DisplayStat personalTrigger={7} personalDefinition={"Educat"} updating={user.personalEducationDefinition} edit={handleFormSubmit} options={educationLevels} selection={true} title="Education:" stat={user.education}></DisplayStat>
                 </> : <></>}
-                {user.incomeBracket ? <>
-                  <DisplayStat title="Income Bracket:" stat={incomeBrackets[user.incomeBracket]}></DisplayStat>
+                {Number.isInteger(user.incomeBracket) ? <>
+                  <DisplayStat updating={"incomeBracket"} edit={handleFormSubmit} options={incomeBrackets} selection={true} title="Income Bracket:" stat={user.incomeBracket}></DisplayStat>
                 </> : <></>}
-                {user.raceEthnicity ? <>
-                <DisplayStat title="Race/Ethnicity:" stat={raceEthnicities[user.raceEthnicity]}></DisplayStat>
+                {Number.isInteger(user.raceEthnicity) ? <>
+                {/* Can have personal */}
+                <DisplayStat personalTrigger={5} personalDefinition={user.personalRaceDefiniton} updating={"raceEthnicity"} edit={handleFormSubmit} options={raceEthnicities} selection={true} title="Race/Ethnicity:" stat={user.raceEthnicity}></DisplayStat>
+                </> : <></>}
+                {Number.isInteger(user.pregnancyStatus) ? <>
+                <DisplayStat updating={"pregnancyStats"} edit={handleFormSubmit} options={pregnancyStatuses} selection={true} title="Pregnancy Status:" stat={user.pregnancyStatus}></DisplayStat>
                 </> : <></>}
     
               </div>
             </div>
-            : <></>
-          }
           {/*To-Do List Stuff */}
             <div className="text-3xl font-bold h-min pb-4 text-center bg-lightGreen px-4 py-2 rounded min-w-max mt-8 w-1/2 mx-auto">
                 <div className="flex flex-col">
