@@ -1,0 +1,116 @@
+import { faCheck, faPencil, faX, faXmark } from "@fortawesome/free-solid-svg-icons"
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
+import { useState } from "react"
+
+export default function DisplayStat({title, updating, type, stat, personalTitle, personalDefinition, personalTrigger, edit, selection, options}) {
+    
+    const formatStat = (stat) => {
+        return !selection ? stat : (type == "country" ? options.filter(c => c.code == stat)[0].name : options[stat])
+    }
+    
+    const [isEditing, setIsEditing] = useState(false)
+    const [pureValue, setPureValue] = useState(stat)
+    const [statistic, setStatistic] = useState(formatStat(stat))
+    const [definition, setDefinition] = useState(personalDefinition)
+    
+    
+    console.log(`${title}: ${statistic}`)
+    return (
+        <div className="px-2">
+        {
+            isEditing ? 
+        <>
+            <form className="flex flex-col w-full" onSubmit={e => {
+                e.preventDefault()
+                edit()
+            }}>
+                <div className="flex">
+                <label className="text-teal-100 text-xl mr-2 font-normal">{title}</label>
+                {
+                    selection ? 
+                    <>
+                    <select
+                      className={`outline-none text-white font-bold text-xl bg-transparent border-b-2 border-white w-1/3`}
+                      onChange={(e) => {
+                        setPureValue(e.target.value)
+                        setStatistic(formatStat(e.target.value))
+                    }}
+                      value={pureValue}
+                    >
+                      {type != "country" ? 
+                      <>
+                      {options.map((option, i) => (
+                        <option key={`option${i}`} className="text-black" value={i}>
+                          {option}
+                        </option>
+                      ))}
+                      </> : 
+                      <>
+                      {options.map((c, i) => (
+                        <option key={`option${i}`} className="text-black" value={c.code}>
+                          {c.name}
+                        </option>
+                      ))}
+                      </>}
+                    </select>
+                    </> : 
+                    <>
+                        <input type={type} className="appearance-none outline-none text-xl bg-transparent text-white font-bold border-b-2 border-white w-1/3" value={statistic} onChange={(e) => {
+                        setPureValue(e.target.value)
+                        setStatistic(formatStat(e.target.value))
+                    }} />
+                    </>
+                }
+                </div>
+                <div className="flex mt-2 ml-0">
+                {
+                    selection && pureValue == personalTrigger ?
+                    <>
+                        <input required min={0} placeholder="What's your defintion...?" onChange={(e)=>setDefinition(e.target.value)} className="outline-none appearance-none placeholder:text-lightTeal bg-transparent border-white text-white border-b-2" type="text" value={definition} />
+                    </> : 
+                    <>
+                    </>
+                }
+                <FontAwesomeIcon onClick={
+                    () => {
+                        setIsEditing(false)
+                        let obj = {}
+                        obj[updating] = pureValue
+                        if(personalTrigger) {
+                            switch(updating) {
+                                case "raceEthnicity":
+                                    obj["personalRaceDefinition"] = definition
+                                    break;
+                                case "education":
+                                    obj["personalEducationDefinition"] = education
+                                    break;
+                            }
+                        }
+                        console.log(obj)
+                        edit(obj)
+                    }
+                } className="w-4 h-auto text-green-200 hover:text-green-400 cursor-pointer px-2 py-1 bg-white rounded-full transition duration-300 ease-in-out my-auto ml-2" icon={faCheck}></FontAwesomeIcon>
+
+                </div>
+            </form>
+        </> : 
+        <>
+        <div className="flex w-3/4">
+            <div className="text-xl text-white flex font-bold">
+                <span>
+                <span className="text-teal-100 mr-2 font-normal">{title}</span>{statistic} and Value: { Number.parseInt(pureValue) == personalTrigger }</span>
+                { pureValue == personalTrigger ? 
+                <span>
+                <span className="text-teal-100 mr-2 font-normal">{personalTitle}</span>{personalDefinition}</span> : <></> }
+                <button onClick={() => setIsEditing(true)}>
+                <FontAwesomeIcon className="w-4 h-auto text-lightTeal cursor-pointer hover:text-white transition duration-300 ease-in-out my-auto ml-2" icon={faPencil}></FontAwesomeIcon>
+                </button>
+            </div>
+            
+        
+    </div>
+    </>
+        }
+    </div>
+    )
+}
