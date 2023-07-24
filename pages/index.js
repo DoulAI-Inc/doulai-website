@@ -128,7 +128,7 @@ export default function Page({ user }) {
   }
 
   let hasAllDemographics = false
-  if(user) {
+  if(user && typeof user !== 'undefined') {
     hasAllDemographics = Number.isInteger(user.age) && user.country && user.region && Number.isInteger(user.incomeBracket) && Number.isInteger(user.raceEthnicity) && Number.isInteger(user.education) && Number.isInteger(user.pregnancyStatus)
     if(user.pregnancyStatus == 1 || user.pregnancyStatus == 2) {
       hasAllDemographics = Number.isInteger(user.trimester) && Number.isInteger(user.daysIntoTrimester)
