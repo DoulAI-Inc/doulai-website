@@ -95,17 +95,17 @@ export default function DisplayStat({title, updating, type, stat, personalTitle,
             </form>
         </> : 
         <>
-        <div className="flex w-3/4">
+        <div className="flex flex-col w-3/4">
             <div className="text-xl text-white flex font-bold">
                 <span>
-                <span className="text-teal-100 mr-2 font-normal">{title}</span>{statistic} and Value: { Number.parseInt(pureValue) == personalTrigger }</span>
-                { pureValue == personalTrigger ? 
-                <span>
-                <span className="text-teal-100 mr-2 font-normal">{personalTitle}</span>{personalDefinition}</span> : <></> }
+                <span className="text-teal-100 mr-2 font-normal">{title}</span>{statistic}</span>
                 <button onClick={() => setIsEditing(true)}>
                 <FontAwesomeIcon className="w-4 h-auto text-lightTeal cursor-pointer hover:text-white transition duration-300 ease-in-out my-auto ml-2" icon={faPencil}></FontAwesomeIcon>
                 </button>
             </div>
+                { pureValue == personalTrigger ? 
+                <span>
+                <span className="text-teal-100 mr-2 font-normal">{personalTitle}</span>{personalDefinition}</span> : <></> }
             
         
     </div>
