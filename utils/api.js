@@ -196,19 +196,19 @@ export async function updateUserVerification(user_id, verified = null) {
 }
 
 export async function updateDemographics({
-  user_id,
-  age,
-  country,
-  region,
-  incomeBracket,
-  raceEthnicity,
-  personalRaceDefiniton,
-  education,
-  personalEducationDefinition,
-  pregnancyStatus,
-  trimester,
-  daysIntoTrimester,
-  deliveryDate
+  user_id = null,
+  age = null,
+  country = null,
+  region = null,
+  incomeBracket = null,
+  raceEthnicity = null,
+  personalRaceDefiniton = null,
+  education = null,
+  personalEducationDefinition = null,
+  pregnancyStatus = null,
+  trimester = null,
+  daysIntoTrimester = null,
+  deliveryDate = null
 }) {
   let found = await User.findOne({user_id})
   console.log("Found: ", found)
