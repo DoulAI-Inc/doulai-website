@@ -192,7 +192,8 @@ ironOptions);
 
     }
 
-    const hasDemographics = Number.isInteger(user.age) && user.country && user.region && Number.isInteger(user.incomeBracket) && Number.isInteger(user.raceEthnicity) && Number.isInteger(user.education) && Number.isInteger(user.pregnancyStatus)
+    console.log(user.country ? "has country" : "has no country")
+
 
     const [correspondingCountry, setCorrespondingCountry] = useState("")
 
