@@ -217,7 +217,7 @@ ironOptions);
               <div className="text-start text-white mt-8">
                 <div className={`text-7xl font-sacramento`}>Who are you?</div>
               </div> 
-              <div className="ml-4">
+              <div className="ml-4 mt-4">
                 {Number.isInteger(user.age) ? 
                 <DisplayStat type={"number"} updating={"age"} edit={handleFormSubmit} options={ages} selection={true} title={"Age Range:"} stat={user.age}></DisplayStat>
                                 : <></>}

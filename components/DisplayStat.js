@@ -30,7 +30,39 @@ export default function DisplayStat({title, updating, type, stat, personalTitle,
         <>
             <form className="flex flex-col w-full" onSubmit={e => {
                 e.preventDefault()
-                edit()
+                setIsEditing(false)
+                let obj = {}
+                switch(type) {
+                    case "number":
+                        console.log("Its a number")
+                        obj[updating] = Number.parseInt(pureValue)
+                        break;
+                    case "text": 
+                        console.log("Its text")
+                        obj[updating] = pureValue.trim()
+                        break;
+                    case "date":
+                        console.log("Its a date")
+                        obj[updating] = pureValue
+                        break;
+                    default:
+                        console.log("Its default case")
+                        obj[updating] = pureValue 
+                        break;
+                }
+                if(personalTrigger) {
+                    switch(updating) {
+                        case "raceEthnicity":
+                            obj["personalRaceDefinition"] = definition
+                            break;
+                        case "education":
+                            obj["personalEducationDefinition"] = definition
+                            break;
+                    }
+                }
+                console.log("Updating: ", updating)
+                console.log(obj)
+                edit(obj)
             }}>
                 <div className="flex">
                 <label className="text-teal-100 text-xl mr-2 font-normal">{title}</label>
@@ -38,7 +70,7 @@ export default function DisplayStat({title, updating, type, stat, personalTitle,
                     selection ? 
                     <>
                     <select
-                      className={`outline-none text-white font-bold text-xl bg-transparent border-b-2 border-white w-2/3`}
+                      className={`outline-none text-white font-bold text-xl bg-transparent border-b-2 border-white w-1/4`}
                       onChange={(e) => {
                         setPureValue(e.target.value)
                         setStatistic(formatStat(e.target.value))
@@ -63,20 +95,10 @@ export default function DisplayStat({title, updating, type, stat, personalTitle,
                     </select>
                     </> : 
                     <>
-                        <input type={type} className="appearance-none outline-none text-xl bg-transparent text-white font-bold border-b-2 border-white w-2/3" value={statistic} onChange={(e) => {
+                        <input type={type} className="appearance-none outline-none text-xl bg-transparent text-white font-bold border-b-2 border-white w-1/2" value={statistic} onChange={(e) => {
                         setPureValue(e.target.value)
                         setStatistic(formatStat(e.target.value))
                     }} />
-                    </>
-                }
-                </div>
-                <div className="flex mt-2 ml-0">
-                {
-                    selection && pureValue == personalTrigger ?
-                    <>
-                        <input required min={0} placeholder="What's your defintion...?" onChange={(e)=>setDefinition(e.target.value)} className="outline-none appearance-none placeholder:text-lightTeal bg-transparent border-white text-white border-b-2" type="text" value={definition} />
-                    </> : 
-                    <>
                     </>
                 }
                 <FontAwesomeIcon onClick={
@@ -85,15 +107,19 @@ export default function DisplayStat({title, updating, type, stat, personalTitle,
                         let obj = {}
                         switch(type) {
                             case "number":
+                                console.log("Its a number")
                                 obj[updating] = Number.parseInt(pureValue)
                                 break;
                             case "text": 
+                                console.log("Its text")
                                 obj[updating] = pureValue.trim()
                                 break;
                             case "date":
+                                console.log("Its a date")
                                 obj[updating] = pureValue
                                 break;
                             default:
+                                console.log("Its default case")
                                 obj[updating] = pureValue 
                                 break;
                         }
@@ -111,7 +137,19 @@ export default function DisplayStat({title, updating, type, stat, personalTitle,
                         console.log(obj)
                         edit(obj)
                     }
-                } className="w-4 h-auto text-green-200 hover:text-green-400 cursor-pointer px-2 py-1 bg-white rounded-full transition duration-300 ease-in-out my-auto ml-2" icon={faCheck}></FontAwesomeIcon>
+                } className="w-4 h-auto text-green-200 hover:text-green-400 cursor-pointer px-2 py-1 bg-white rounded-full transition duration-300 ease-in-out my-auto ml-2" icon={faCheck}>
+                    
+                </FontAwesomeIcon>
+                </div>
+                <div className="flex mt-2 ml-0">
+                {
+                    selection && pureValue == personalTrigger ?
+                    <>
+                        <input required min={0} placeholder="What's your defintion...?" onChange={(e)=>setDefinition(e.target.value)} className="outline-none appearance-none placeholder:text-lightTeal bg-transparent border-white text-white border-b-2" type="text" value={definition} />
+                    </> : 
+                    <>
+                    </>
+                }
 
                 </div>
             </form>

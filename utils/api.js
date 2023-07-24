@@ -51,6 +51,7 @@ const tokenSchema = new mongoose.Schema({
 });
 
 export async function connectMongo() {
+  console.log("Connection State: " + mongoose.connection.readyState)
   if(mongoose.connection.readyState == 3 || mongoose.connection.readyState == 0) {
     console.log("Connection Ready State: ", mongoose.connection.readyState)
     console.log("Attempting to connect to database")
@@ -62,6 +63,9 @@ export async function connectMongo() {
     }).catch((err) => {
       console.log("Mongoose Error: " + err);
     });
+    User = mongoose.models.User || mongoose.model("User", userSchema)
+    Token = mongoose.models.Token || mongoose.model("Token", tokenSchema);
+  } else {
     User = mongoose.models.User || mongoose.model("User", userSchema)
     Token = mongoose.models.Token || mongoose.model("Token", tokenSchema);
   }
