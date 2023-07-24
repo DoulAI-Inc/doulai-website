@@ -88,23 +88,22 @@ ironOptions);
         headers: {
           "Content-Type": "application/json"
         },
+        
         body: JSON.stringify({
-          trimester,
-          daysIntoTrimester,
+          trimester: Number.parseInt(trimester),
+          daysIntoTrimester: Number.parseInt(daysIntoTrimester),
           username,
           password,
           email,
-          age,
+          age: Number.parseInt(age),
           country,
           region: region ? region.trim() : "",
-          incomeBracket,
-          raceEthnicity,
+          incomeBracket: Number.parseInt(incomeBracket),
+          raceEthnicity: Number.parseInt(raceEthnicity),
           personalRaceDefiniton: personalRaceDefiniton ? personalRaceDefiniton.trim() : "",
-          education,
+          education: Number.parseInt(education),
           personalEducationDefinition: personalEducationDefinition ? personalEducationDefinition.trim() : "",
-          pregnancyStatus,
-          trimester,
-          daysIntoTrimester
+          pregnancyStatus: Number.parseInt(pregnancyStatus)
         })
       }).then(res => res.json())
       if(data.success) {
