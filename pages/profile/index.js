@@ -229,14 +229,14 @@ ironOptions);
                 : <></>}
                 {Number.isInteger(user.education) ? <>
                 {/* Can have personal */}
-                  <DisplayStat updating={"education"} personalTrigger={7} personalDefinition={"Educat"} edit={handleFormSubmit} options={educationLevels} selection={true} title="Education:" stat={user.education}></DisplayStat>
+                  <DisplayStat updating={"education"} personalTrigger={7} personalDefinition={user.personalEducationDefinition ?? ""} edit={handleFormSubmit} options={educationLevels} selection={true} title="Education:" stat={user.education}></DisplayStat>
                 </> : <></>}
                 {Number.isInteger(user.incomeBracket) ? <>
                   <DisplayStat updating={"incomeBracket"} edit={handleFormSubmit} options={incomeBrackets} selection={true} title="Income Bracket:" stat={user.incomeBracket}></DisplayStat>
                 </> : <></>}
                 {Number.isInteger(user.raceEthnicity) ? <>
                 {/* Can have personal */}
-                <DisplayStat personalTrigger={5} personalDefinition={user.personalRaceDefiniton} updating={"raceEthnicity"} edit={handleFormSubmit} options={raceEthnicities} selection={true} title="Race/Ethnicity:" stat={user.raceEthnicity}></DisplayStat>
+                <DisplayStat personalTrigger={5} personalDefinition={user.personalRaceDefiniton ?? ""} updating={"raceEthnicity"} edit={handleFormSubmit} options={raceEthnicities} selection={true} title="Race/Ethnicity:" stat={user.raceEthnicity}></DisplayStat>
                 </> : <></>}
                 {Number.isInteger(user.pregnancyStatus) ? <>
                 <DisplayStat updating={"pregnancyStats"} edit={handleFormSubmit} options={pregnancyStatuses} selection={true} title="Pregnancy Status:" stat={user.pregnancyStatus}></DisplayStat>
