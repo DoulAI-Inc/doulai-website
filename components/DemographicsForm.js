@@ -33,6 +33,9 @@ export default function DemographicsForm({includeSignup, handleFormSubmit, user}
 
     return (
       <>
+      {
+        user ?
+        <>
         <div
             className={`mt-8 w-5/12 bg-lightGreen mb-10 mx-auto px-10 py-6 text-center rounded font-playfair`}
           >
@@ -51,7 +54,7 @@ export default function DemographicsForm({includeSignup, handleFormSubmit, user}
           <label htmlFor="" className="text-lg">Password:</label>
           <input required onChange={e => setPassword(e.target.value)} value={password} type="password" className='border-b-2 border-primaryPink bg-inherit outline-none w-1/3' />
             </>: <></>}
-          {!user || !Number.isInteger(user.age) ? <div className="flex mt-4">
+          {!Number.isInteger(user.age) ? <div className="flex mt-4">
                 <label htmlFor="" className="text-xl text-primaryPink ">
                   Age:
                 </label>
@@ -71,7 +74,7 @@ export default function DemographicsForm({includeSignup, handleFormSubmit, user}
                 </select>
               </div> : <></>}
               
-              {!user || !user.country ? <>
+              {!user.country ? <>
               <label htmlFor="" className="text-xl mt-4 text-primaryPink ">
                 Country of Residence:
               </label>
@@ -91,8 +94,8 @@ export default function DemographicsForm({includeSignup, handleFormSubmit, user}
               </select>
               </> : <></>}
 
-              {!user || !user.region ? <>
-              {user.country && user ? <>
+              {!user.region ? <>
+              {user.country ? <>
               <label htmlFor="" className="text-base text-primaryPink font-sans">
                 {(countries.filter(c => c.code == user.country))[0].name}
               </label>
@@ -113,7 +116,7 @@ export default function DemographicsForm({includeSignup, handleFormSubmit, user}
               </> : <>
               </>}
 
-              {!user || !Number.isInteger(user.raceEthnicity) ? <>
+              {!Number.isInteger(user.raceEthnicity) ? <>
               <label htmlFor="" className="text-xl mt-4 text-primaryPink  ">
                 Race/Ethnicity:
               </label>
@@ -147,7 +150,7 @@ export default function DemographicsForm({includeSignup, handleFormSubmit, user}
                 />
               </> : <></>}</> : <></>}
 
-              {!user || !Number.isInteger(user.incomeBracket) ? <>
+              {!Number.isInteger(user.incomeBracket) ? <>
               <label htmlFor="" className="text-xl mt-4 text-primaryPink  ">
                 Income Bracket:
               </label>
@@ -166,7 +169,7 @@ export default function DemographicsForm({includeSignup, handleFormSubmit, user}
               </select>
               </> : <></>}
 
-              {!user || !Number.isInteger(user.education) ? <>
+              {!Number.isInteger(user.education) ? <>
               <label htmlFor="" className="text-xl mt-4 text-primaryPink  ">
                 Education:
               </label>
@@ -201,7 +204,7 @@ export default function DemographicsForm({includeSignup, handleFormSubmit, user}
               </> : <></>}
               </> : <></>}
 
-              {!user || !Number.isInteger(user.pregnancyStatus) ? <>
+              {!Number.isInteger(user.pregnancyStatus) ? <>
               <label htmlFor="" className="text-xl mt-4 text-primaryPink ">
                 Pregnancy Status:
               </label>
@@ -265,6 +268,218 @@ export default function DemographicsForm({includeSignup, handleFormSubmit, user}
                 </button> */}
             </form>
           </div>
+        </> : 
+        <>
+        <div
+            className={`mt-8 w-5/12 bg-lightGreen mb-10 mx-auto px-10 py-6 text-center rounded font-playfair`}
+          >
+            <div className="text-2xl mx-auto font-extrabold">
+              Quick Questionnaire:
+            </div>
+            <form onSubmit={(e) => {
+              e.preventDefault()
+              handleFormSubmit({age, email, username, password, country, region, incomeBracket, raceEthnicity, personalRaceDefiniton, education, personalEducationDefinition, pregnancyStatus, username, password, trimester, daysIntoTrimester})
+            }} className="text-center w-full flex flex-col items-center overflow-y-auto">
+          <label htmlFor="" className="text-lg">Username:</label>
+          <input required onChange={e => setUsername(e.target.value)} value={username} type="text" className='border-b-2 border-primaryPink bg-inherit outline-none w-1/3' />
+          <label htmlFor="" className="text-lg">Email:</label>
+          <input required onChange={e => setEmail(e.target.value)} value={email} type="text" className='border-b-2 border-primaryPink bg-inherit outline-none w-1/3' />
+          <label htmlFor="" className="text-lg">Password:</label>
+          <input required onChange={e => setPassword(e.target.value)} value={password} type="password" className='border-b-2 border-primaryPink bg-inherit outline-none w-1/3' />
+                <label htmlFor="" className="text-xl text-primaryPink ">
+                  Age:
+                </label>
+                <select
+                  className="ml-2 outline-none text-lg bg-transparent border-b-2 border-primaryPink"
+                  onChange={(e) => setAge(e.target.value)}
+                  value={age}
+                  name=""
+                  id=""
+                >
+                  <option selected disabled></option>
+                  {ages.map((age, i) => (
+                    <option key={`age${i}`} value={i}>
+                      {age}
+                    </option>
+                  ))}
+                </select>
+              
+              <label htmlFor="" className="text-xl mt-4 text-primaryPink ">
+                Country of Residence:
+              </label>
+              <select
+                className="w-1/3 outline-none text-lg bg-transparent border-b-2 border-primaryPink"
+                onChange={(e) => setCountry(e.target.value)}
+                value={country}
+                name=""
+                id=""
+              >
+                <option selected disabled></option>
+                {countries.map((c, i) => (
+                  <option key={`country${i}`} value={c.code}>
+                    {c.name}
+                  </option>
+                ))}
+              </select>
+
+              <label htmlFor="" className="text-xl mt-4 text-primaryPink  ">
+                Region/State:
+              </label>
+              <input
+                required
+                className="ml-2 outline-none text-lg bg-transparent border-b-2 border-primaryPink"
+                onChange={(e) => setRegion(e.target.value.replace("  ", " "))}
+                value={region}
+                type="text"
+                name=""
+                placeholder="New York, Ontario..."
+                id=""
+              />
+
+              <label htmlFor="" className="text-xl mt-4 text-primaryPink  ">
+                Race/Ethnicity:
+              </label>
+              <select
+                className="w-1/3 outline-none text-lg bg-transparent border-b-2 border-primaryPink"
+                onChange={(e) => setRaceEthnicity(e.target.value)}
+                value={raceEthnicity}
+                name=""
+                id=""
+              >
+                {raceEthnicities.map((identifier, i) => (
+                  <option key={`identity${i}`} value={i}>
+                    {identifier}
+                  </option>
+                ))}
+              </select>
+
+              { raceEthnicity == 5 ? 
+              <>
+                <label htmlFor="" className="text-xl mt-2 text-primaryPink ">
+                  Race/Ethnicity Definition:
+                </label>
+                <input
+                  className="ml-2 outline-none text-lg bg-transparent border-b-2 border-primaryPink"
+                  onChange={(e) => setPersonalRaceDefiniton(e.target.value.replace("  ", " "))}
+                  value={personalRaceDefiniton}
+                  type="text"
+                  name=""
+                  placeholder="How do you identify?"
+                  id=""/>
+              </> : <></>}
+
+              <label htmlFor="" className="text-xl mt-4 text-primaryPink  ">
+                Income Bracket:
+              </label>
+              <select
+                className="w-1/3 outline-none text-lg bg-transparent border-b-2 border-primaryPink"
+                onChange={(e) => setIncomeBracket(e.target.value)}
+                value={incomeBracket}
+                name=""
+                id=""
+              >
+                {incomeBrackets.map((bracket, i) => (
+                  <option key={`bracket${i}`} value={i}>
+                    {bracket}
+                  </option>
+                ))}
+              </select>
+
+              <label htmlFor="" className="text-xl mt-4 text-primaryPink  ">
+                Education:
+              </label>
+              <select
+                className="w-1/3 outline-none text-lg bg-transparent border-b-2 border-primaryPink"
+                onChange={(e) => setEducation(e.target.value)}
+                value={education}
+                name=""
+                id=""
+              >
+                {educationLevels.map((identifier, i) => (
+                  <option key={`education${i}`} value={i}>
+                    {identifier}
+                  </option>
+                ))}
+              </select>
+
+              {education == 7 ? 
+              <>
+                <label htmlFor="" className="text-xl mt-2 text-primaryPink  ">
+                  Education Definition:
+                </label>
+                <input
+                  className="ml-2 outline-none text-lg bg-transparent border-b-2 border-primaryPink"
+                  onChange={(e) => setPersonalEducationDefinition(e.target.value.replace("  ", " "))}
+                  value={personalEducationDefinition}
+                  type="text"
+                  name=""
+                  placeholder="Your level of education.."
+                  id=""
+                />
+              </> : <></>}
+
+              <label htmlFor="" className="text-xl mt-4 text-primaryPink ">
+                Pregnancy Status:
+              </label>
+              <select
+                className="w-1/3 outline-none text-lg bg-transparent border-b-2 border-primaryPink"
+                onChange={(e) => setPregnancyStatus(e.target.value)}
+                value={pregnancyStatus}
+                name=""
+                id=""
+              >
+                {pregnancyStatuses.map((stat, i) => (
+                  <option key={`stat${i}`} value={i}>
+                    {stat}
+                  </option>
+                ))}
+              </select>
+
+              {
+                pregnancyStatus == 0 ?
+                <>
+                <label htmlFor="" className="text-xl mt-4 text-primaryPink  ">
+                  Trimester:
+                </label>
+              <select
+                className="w-1/3 outline-none text-lg bg-transparent border-b-2 border-primaryPink"
+                onChange={(e) => setTrimester(e.target.value)}
+                value={trimester}
+                name=""
+                id=""
+              >
+                {trimesters.map((stat, i) => (
+                  <option key={`tri${i}`} value={i}>
+                    {stat}
+                  </option>
+                ))}
+              </select>
+                <label htmlFor="" className="text-xl mt-4 text-primaryPink  ">
+                  Days into Trimester:
+                </label>
+                <input
+                  className="ml-2 outline-none text-lg bg-transparent border-b-2 border-primaryPink"
+                  onChange={(e) => setDaysIntoTrimester(e.target.value.replace("  ", " "))}
+                  value={daysIntoTrimester}
+                  type="number" min={0}
+                  name=""
+                  id=""
+                />
+                <label htmlFor="" className="text-xl mt-4 text-primaryPink  ">
+                  Delivery Date:
+                </label>
+                <ReactDatePicker></ReactDatePicker>
+                </>
+                 : <></>
+              }
+
+              <button type="submit" className={`px-4 py-2 text-white bg-primaryPink hover:bg-pink-400 transtion duration-300 ease-in-out rounded mt-2`}>
+                    Submit
+              </button>
+            </form>
+          </div>
+        </>
+      }
       </>
     )
 
