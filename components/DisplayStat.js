@@ -30,7 +30,7 @@ export default function DisplayStat({title, updating, type, stat, personalTitle,
                     selection ? 
                     <>
                     <select
-                      className={`outline-none text-white font-bold text-xl bg-transparent border-b-2 border-white w-1/3`}
+                      className={`outline-none text-white font-bold text-xl bg-transparent border-b-2 border-white w-2/3`}
                       onChange={(e) => {
                         setPureValue(e.target.value)
                         setStatistic(formatStat(e.target.value))
@@ -55,7 +55,7 @@ export default function DisplayStat({title, updating, type, stat, personalTitle,
                     </select>
                     </> : 
                     <>
-                        <input type={type} className="appearance-none outline-none text-xl bg-transparent text-white font-bold border-b-2 border-white w-1/3" value={statistic} onChange={(e) => {
+                        <input type={type} className="appearance-none outline-none text-xl bg-transparent text-white font-bold border-b-2 border-white w-2/3" value={statistic} onChange={(e) => {
                         setPureValue(e.target.value)
                         setStatistic(formatStat(e.target.value))
                     }} />
@@ -104,8 +104,7 @@ export default function DisplayStat({title, updating, type, stat, personalTitle,
                 </button>
             </div>
                 { pureValue == personalTrigger ? 
-                <span>
-                <span className="text-teal-100 mr-2 font-normal">{personalTitle}</span>{personalDefinition}</span> : <></> }
+                <span className="text-white text-xl font-bold">{personalDefinition}</span> : <></> }
             
         
     </div>
