@@ -219,27 +219,27 @@ ironOptions);
               </div> 
               <div className="ml-4">
                 {Number.isInteger(user.age) ? 
-                <DisplayStat updating={"age"} edit={handleFormSubmit} options={ages} selection={true} title={"Age Range:"} stat={user.age}></DisplayStat>
+                <DisplayStat type={"number"} updating={"age"} edit={handleFormSubmit} options={ages} selection={true} title={"Age Range:"} stat={user.age}></DisplayStat>
                                 : <></>}
                 {user.country ?  
-                <DisplayStat updating={"country"} edit={handleFormSubmit} type={"country"} options={countries} selection={true} title="Country:" stat={user.country}></DisplayStat>
+                <DisplayStat updating={"country"} edit={handleFormSubmit} type={"text"} options={countries} selection={true} title="Country:" stat={user.country}></DisplayStat>
                 : <></>}
                 {user.region ? 
                   <DisplayStat updating={"region"} edit={handleFormSubmit} type={"text"} title="Region:" stat={user.region}></DisplayStat>
                 : <></>}
                 {Number.isInteger(user.education) ? <>
                 {/* Can have personal */}
-                  <DisplayStat updating={"education"} personalTrigger={7} personalDefinition={user.personalEducationDefinition ?? ""} edit={handleFormSubmit} options={educationLevels} selection={true} title="Education:" stat={user.education}></DisplayStat>
+                  <DisplayStat type={"number"} updating={"education"} personalTrigger={7} personalDefinition={user.personalEducationDefinition ?? ""} edit={handleFormSubmit} options={educationLevels} selection={true} title="Education:" stat={user.education}></DisplayStat>
                 </> : <></>}
                 {Number.isInteger(user.incomeBracket) ? <>
-                  <DisplayStat updating={"incomeBracket"} edit={handleFormSubmit} options={incomeBrackets} selection={true} title="Income Bracket:" stat={user.incomeBracket}></DisplayStat>
+                  <DisplayStat type={"number"} updating={"incomeBracket"} edit={handleFormSubmit} options={incomeBrackets} selection={true} title="Income Bracket:" stat={user.incomeBracket}></DisplayStat>
                 </> : <></>}
                 {Number.isInteger(user.raceEthnicity) ? <>
                 {/* Can have personal */}
-                <DisplayStat personalTrigger={5} personalDefinition={user.personalRaceDefiniton ?? ""} updating={"raceEthnicity"} edit={handleFormSubmit} options={raceEthnicities} selection={true} title="Race/Ethnicity:" stat={user.raceEthnicity}></DisplayStat>
+                <DisplayStat type={"number"} personalTrigger={5} personalDefinition={user.personalRaceDefiniton ?? ""} updating={"raceEthnicity"} edit={handleFormSubmit} options={raceEthnicities} selection={true} title="Race/Ethnicity:" stat={user.raceEthnicity}></DisplayStat>
                 </> : <></>}
                 {Number.isInteger(user.pregnancyStatus) ? <>
-                <DisplayStat updating={"pregnancyStats"} edit={handleFormSubmit} options={pregnancyStatuses} selection={true} title="Pregnancy Status:" stat={user.pregnancyStatus}></DisplayStat>
+                <DisplayStat type={"number"} updating={"pregnancyStats"} edit={handleFormSubmit} options={pregnancyStatuses} selection={true} title="Pregnancy Status:" stat={user.pregnancyStatus}></DisplayStat>
                 </> : <></>}
     
               </div>

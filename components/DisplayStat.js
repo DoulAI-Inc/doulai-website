@@ -7,7 +7,7 @@ export default function DisplayStat({title, updating, type, stat, personalTitle,
     const formatStat = (stat) => {
         if(!selection) {
             return stat 
-         } else if (type == "country") {
+         } else if (updating == "country") {
             let countryFound =  options.filter(c => c.code == stat)[0] 
             return countryFound ? countryFound.name : "No Country Found"
          } else { 
@@ -45,7 +45,7 @@ export default function DisplayStat({title, updating, type, stat, personalTitle,
                     }}
                       value={pureValue}
                     >
-                      {type != "country" ? 
+                      {updating != "country" ? 
                       <>
                       {options.map((option, i) => (
                         <option key={`option${i}`} className="text-black" value={i}>
@@ -92,6 +92,9 @@ export default function DisplayStat({title, updating, type, stat, personalTitle,
                                 break;
                             case "date":
                                 obj[updating] = pureValue
+                                break;
+                            default:
+                                obj[updating] = pureValue 
                                 break;
                         }
                         if(personalTrigger) {
