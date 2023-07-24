@@ -5,7 +5,15 @@ import { useState } from "react"
 export default function DisplayStat({title, updating, type, stat, personalTitle, personalDefinition, personalTrigger, edit, selection, options}) {
     
     const formatStat = (stat) => {
-        return !selection ? stat : (type == "country" ? options.filter(c => c.code == stat)[0].name : options[stat])
+        if(!selection) {
+            return stat 
+         } else if (type == "country") {
+            let countryFound =  options.filter(c => c.code == stat)[0] 
+            return countryFound ? countryFound.name : "No Country Found"
+         } else { 
+            return options[stat]
+        }
+
     }
     
     const [isEditing, setIsEditing] = useState(false)
