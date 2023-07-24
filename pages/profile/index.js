@@ -229,7 +229,7 @@ ironOptions);
                 : <></>}
                 {Number.isInteger(user.education) ? <>
                 {/* Can have personal */}
-                  <DisplayStat personalTrigger={7} personalDefinition={"Educat"} updating={user.personalEducationDefinition} edit={handleFormSubmit} options={educationLevels} selection={true} title="Education:" stat={user.education}></DisplayStat>
+                  <DisplayStat updating={"education"} personalTrigger={7} personalDefinition={"Educat"} edit={handleFormSubmit} options={educationLevels} selection={true} title="Education:" stat={user.education}></DisplayStat>
                 </> : <></>}
                 {Number.isInteger(user.incomeBracket) ? <>
                   <DisplayStat updating={"incomeBracket"} edit={handleFormSubmit} options={incomeBrackets} selection={true} title="Income Bracket:" stat={user.incomeBracket}></DisplayStat>
