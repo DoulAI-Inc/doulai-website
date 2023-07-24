@@ -90,20 +90,20 @@ ironOptions);
         },
         
         body: JSON.stringify({
-          trimester: Number.parseInt(trimester),
-          daysIntoTrimester: Number.parseInt(daysIntoTrimester),
+          trimester,
+          daysIntoTrimester,
           username,
           password,
           email,
-          age: Number.parseInt(age),
+          age,
           country,
-          region: region ? region.trim() : "",
-          incomeBracket: Number.parseInt(incomeBracket),
-          raceEthnicity: Number.parseInt(raceEthnicity),
-          personalRaceDefiniton: personalRaceDefiniton ? personalRaceDefiniton.trim() : "",
-          education: Number.parseInt(education),
-          personalEducationDefinition: personalEducationDefinition ? personalEducationDefinition.trim() : "",
-          pregnancyStatus: Number.parseInt(pregnancyStatus)
+          region,
+          incomeBracket,
+          raceEthnicity,
+          personalRaceDefiniton,
+          education,
+          personalEducationDefinition,
+          pregnancyStatus
         })
       }).then(res => res.json())
       if(data.success) {

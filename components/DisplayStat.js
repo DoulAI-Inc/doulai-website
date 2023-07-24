@@ -75,7 +75,17 @@ export default function DisplayStat({title, updating, type, stat, personalTitle,
                     () => {
                         setIsEditing(false)
                         let obj = {}
-                        obj[updating] = pureValue
+                        switch(type) {
+                            case "number":
+                                obj[updating] = Number.parseInt(pureValue)
+                                break;
+                            case "text": 
+                                obj[updating] = pureValue.trim()
+                                break;
+                            case "date":
+                                obj[updating] = pureValue
+                                break;
+                        }
                         if(personalTrigger) {
                             switch(updating) {
                                 case "raceEthnicity":
