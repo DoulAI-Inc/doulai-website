@@ -51,7 +51,7 @@ const tokenSchema = new mongoose.Schema({
 });
 
 export async function connectMongo() {
-  // if(mongoose.connection.readyState == 3 || mongoose.connection.readyState == 0) {
+  if(mongoose.connection.readyState == 3 || mongoose.connection.readyState == 0) {
     console.log("Connection Ready State: ", mongoose.connection.readyState)
     console.log("Attempting to connect to database")
     await mongoose.connect(uri, {
@@ -64,9 +64,9 @@ export async function connectMongo() {
     });
     User = mongoose.models.User || mongoose.model("User", userSchema)
     Token = mongoose.models.Token || mongoose.model("Token", tokenSchema);
-
-  // }
+  }
 }
+
 
 export async function makeTokenFor(user_id) {
   await Token.deleteMany({user_id: user_id})
