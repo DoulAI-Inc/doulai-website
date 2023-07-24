@@ -82,10 +82,11 @@ export default function DisplayStat({title, updating, type, stat, personalTitle,
                                     obj["personalRaceDefinition"] = definition
                                     break;
                                 case "education":
-                                    obj["personalEducationDefinition"] = education
+                                    obj["personalEducationDefinition"] = definition
                                     break;
                             }
                         }
+                        console.log("Updating: ", updating)
                         console.log(obj)
                         edit(obj)
                     }
