@@ -56,7 +56,7 @@ ironOptions);
 
   export default function Profile({user}) {
     //Stop reloading when adding/deleting/editing todos and instead handle the payload on window.onbeforeunload (before route changes and etc..)
-    // console.log("User Todos: ", user)
+    console.log("User: ", user)
     const checklist = ["Drink 5 cups of water", "Exercise for 30 minutes", "Go for a walk", "Check in with obgyn"]
 
     const router = useRouter()
