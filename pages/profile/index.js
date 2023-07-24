@@ -197,9 +197,10 @@ ironOptions);
 
     const [correspondingCountry, setCorrespondingCountry] = useState("")
 
-    useEffect(()=>{
-      setCorrespondingCountry((countries.filter(c => c.code == user.country))[0].name)
-    }, [user.country])
+    // useEffect(()=>{
+    //   if(user.country) setCorrespondingCountry((countries.filter(c => c.code == user.country))[0].name)
+
+    // }, [user.country])
     return (
         <div>
           <Navbar user={user}></Navbar>
