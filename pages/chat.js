@@ -1,7 +1,7 @@
 import Navbar from "@/components/Navbar";
 import { withIronSessionSsr } from "iron-session/next";
 import { ironOptions } from "@/utils/ironConfig";
-import { checkForUser, connectMongo } from "@/utils/api";
+import { checkForUser, connectMongo, getGptHistory } from "@/utils/api";
 import { useEffect, useState } from "react";
 import {
   ages,
@@ -25,8 +25,6 @@ export const getServerSideProps = withIronSessionSsr(async function ({
   req,
   res,
 }) {
-  await connectMongo();
-  let user = null;
   // if(user) {
   //   delete user.key
   //   delete user.salt
@@ -43,12 +41,18 @@ export const getServerSideProps = withIronSessionSsr(async function ({
       },
     }
   } 
+  
+  await connectMongo();
+  let user = await checkForUser(req.session.user.username);
+  console.log("Session User in CHatbot: ", user)
+  let gptHistory = await getGptHistory(user._id)
+
   console.log("Session User: ", req.session.user);
-  return { props: { user: req.session.user ?? null } };
+  return { props: { gptHistory: JSON.parse(JSON.stringify(gptHistory)), user: req.session.user ?? null } };
 },
 ironOptions);
 
-export default function Page({ user }) {
+export default function Page({ user, gptHistory }) {
   const router = useRouter()
 
   const [query, setQuery] = useState("")
@@ -57,6 +61,7 @@ export default function Page({ user }) {
   const [isOpen, setIsOpen] = useState(true)
 
   useEffect(()=>{
+    console.log("History: ", gptHistory)
     Aos.init()
   }, [])
 
@@ -69,7 +74,7 @@ export default function Page({ user }) {
     let data = await fetch('/api/chatbot', {
         method: "POST",
         headers: {
-            "Content-Type" : "application/josn"
+            "Content-Type" : "application/json"
         },
         body: JSON.stringify({
             query

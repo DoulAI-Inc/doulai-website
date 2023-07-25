@@ -4,7 +4,23 @@ const uri = process.env.MONGO_URI
 import { convertHexToBuffer, deriveKeyFromPassword, encryptPassword } from '@/utils/encryptPassword';
 import generateRandomId, { generateRandomToken } from "@/utils/generateRandomUserId";
 
-let User, Token
+let User, Token, GptHistory
+
+const gptHistorySchema = new mongoose.Schema({
+  user_id: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "User",
+    required: true,
+  },
+  sections: [
+    {
+      name: String,
+      content: [
+        {role: String, content: String}
+      ]
+    }
+  ]
+})
 
 const userSchema = new mongoose.Schema({
   user_id: String,
@@ -64,14 +80,52 @@ export async function connectMongo() {
       console.log("Mongoose Error: " + err);
     });
     User = mongoose.models.User || mongoose.model("User", userSchema)
-    Token = mongoose.models.Token || mongoose.model("Token", tokenSchema);
+    Token = mongoose.models.Token || mongoose.model("Token", tokenSchema)
+    GptHistory = mongoose.models.GptHistory || mongoose.model("GptHistory", gptHistorySchema)
   } else {
     User = mongoose.models.User || mongoose.model("User", userSchema)
-    Token = mongoose.models.Token || mongoose.model("Token", tokenSchema);
+    Token = mongoose.models.Token || mongoose.model("Token", tokenSchema)
+    GptHistory = mongoose.models.GptHistory || mongoose.model("GptHistory", gptHistorySchema)
   }
 }
 
+export async function getGptHistory(user_id) {
+  let gptHistory = await GptHistory.findOneAndUpdate({user_id})
+  return gptHistory
+}
+export async function createGptHistory(user_id, name, content) {
+  let currentSections = [{
+    name: name ?? "Default",
+    content: content ?? []
+  }]
+  let gptHistory = await GptHistory({
+    user_id: user_id,
+    sections: currentSections
+  })
+  await gptHistory.save()
+}
 
+export async function addToGptHistorySection(user_id, section, name = null, content) {
+  let found = await GptHistory.findOne({user_id})
+  console.log(found)
+  if(!found) {
+    console.log("Making new one")
+    createGptHistory(user_id, name, content)
+  } else {
+    let currentSections = found.sections ? found.sections : [{
+      name: "Default"
+    }]
+    currentSections[section].name = name ? name : currentSections[section].name
+    currentSections[section].content = content
+    let updated = await GptHistory.findOneAndUpdate({user_id}, {
+      $set: {
+        sections: currentSections
+      }
+    }, {
+      new: true
+    })
+  }
+}
 export async function makeTokenFor(user_id) {
   await Token.deleteMany({user_id: user_id})
   let generatedToken = generateRandomToken()
@@ -137,6 +191,8 @@ export async function updateTodos(user_id, todos) {
     $set: {
       todos
     }
+  }, {
+    new: true
   })
   console.log("Updated: ", updated)
   if(!updated) {

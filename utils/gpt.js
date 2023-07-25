@@ -6,7 +6,6 @@ const configuration = new Configuration({
 
 const openai = new OpenAIApi(configuration)
 
-export const openAiBot = new OpenaiBot()
 export class OpenaiBot {
     
     constructor() {
@@ -38,3 +37,5 @@ export class OpenaiBot {
         return reply
     }
 }
+
+export const openAiBot = new OpenaiBot()
