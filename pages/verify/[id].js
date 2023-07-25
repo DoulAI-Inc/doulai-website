@@ -62,7 +62,7 @@ export const getServerSideProps = withIronSessionSsr(async function ({
     return (
         <>
           <div className="mt-16 flex flex-col space-y-10 w-min min-w-max mx-auto">
-            <FontAwesomeIcon className={`animate-spin w-20 h-20 mx-auto text-white`} icon={faSpinner}></FontAwesomeIcon>
+            <FontAwesomeIcon className={`animate-spin w-20 h-20 mx-auto text-lightTeal`} icon={faSpinner}></FontAwesomeIcon>
             <p className="text-7xl text-white animate-bounce font-sacramento text-center">Verifying...</p>
           </div>
         </>

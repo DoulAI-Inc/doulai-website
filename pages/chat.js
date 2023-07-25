@@ -59,9 +59,25 @@ export default function Page({ user, gptHistory }) {
   const [loading, setLoading] = useState(false)
   const [queriesAndResponses, setQueriesAndResponses] = useState([])
   const [isOpen, setIsOpen] = useState(true)
+  const [loadingPast, setLoadingPast] = useState(false)
 
   useEffect(()=>{
-    console.log("History: ", gptHistory)
+    if(gptHistory) {
+      setQueriesAndResponses([])
+      setLoadingPast(true)
+      setTimeout(()=>{
+        console.log("History: ", gptHistory)
+        let sectionContent = gptHistory.sections[0].content
+        let reversed = []
+        console.log("Section Content Length: " + sectionContent.length)
+        for(let i = 0; i < sectionContent.length; i++) {
+          reversed[i] = sectionContent[sectionContent.length - 1 - i]
+        }
+        console.log("History Section: ", reversed)
+        setQueriesAndResponses(reversed)
+        setLoadingPast(false)
+      }, 2500)
+    }
     Aos.init()
   }, [])
 
@@ -69,7 +85,7 @@ export default function Page({ user, gptHistory }) {
     setQuery("")
     console.log("Query: ", query)
     let additions = []
-    additions.unshift({text: query, type: "question"})
+    additions.unshift({content: query, role: "user"})
     setLoading(true)
     let data = await fetch('/api/chatbot', {
         method: "POST",
@@ -82,7 +98,7 @@ export default function Page({ user, gptHistory }) {
     }).then(res => res.json())
     setLoading(false)
     let response = data.response
-    additions.unshift({text: response, type: "response"})
+    additions.unshift({content: response, role: "assistant"})
     setQueriesAndResponses([...additions, ...queriesAndResponses])
   }
 
@@ -101,29 +117,48 @@ export default function Page({ user, gptHistory }) {
           <div className="flex py-6 w-2/3 mt-4 flex-col-reverse h-[400px] masked-overflow overflow-y-auto px-2 space-y-8 mx-auto break-words">
             {/* Newest additions are first and we want them to appear at the bottom, hence the flex-col-reverse, */}
             {queriesAndResponses.map((obj, i) => (
-              <div key={`boxInstance${i}`} className="relative hover:-translate-y-2 transition ease-in-out duration-300">
-                  {
-                    obj.type != "question" ? 
-                    <div className="absolute top-2 -left-2 z-10 flex">
-                      <Image src="/femaleDoctor.jpg" width={40} height={40} className="w-10 h-10 rounded-full" alt="" />
-                      <span className="my-auto ml-2 font-semibold bg-black/25 px-2 rounded">Dr. Folabi</span>
+              <>
+                {
+                  obj.role != "system" ?
+                  <div key={`boxInstance${i}`} className="relative hover:-translate-y-2 transition ease-in-out duration-300">
+                      {
+                        obj.role == "assistant" ? 
+                        <div className="absolute top-2 -left-2 z-10 flex">
+                          <Image src="/femaleDoctor.jpg" width={40} height={40} className="w-10 h-10 rounded-full" alt="" />
+                          <span className="my-auto ml-2 font-semibold bg-black/25 px-2 rounded">Dr. Folabi</span>
+                        </div>
+                        : <></>
+                      }
+                    <div key={`textbox${i}`} className={`p-6 mt-6 h-max max-h-max text-sm w-2/3 break-words rounded ${obj.role == "user" ? "text-start ml-auto bg-blue-400" : "text-start mr-auto bg-primaryPink"}`}>
+                      {obj.content}
                     </div>
-                    : <></>
-                  }
-                <div key={`textbox${i}`} className={`p-6 mt-6 h-max max-h-max text-sm w-2/3 break-words rounded ${obj.type == "question" ? "text-start ml-auto bg-blue-400" : "text-start mr-auto bg-primaryPink"}`}>
-                  {obj.text}
-                </div>
-              </div>
+                  </div>
+                  : 
+                  <></>
+                }
+              </>
           ))}
           </div>
           : <></>
         }
         {
-          queriesAndResponses.length == 0 ? <>
-          <p className="text-xl text-teal-100 my-24">
-            Start your conversation now...
-          </p>
-          </>: <></>
+          loadingPast ? 
+          <>
+          <div className="my-24 flex flex-col space-y-10 w-min min-w-max mx-auto">
+            <FontAwesomeIcon className={`animate-spin w-8 h-8 mx-auto text-lightTeal`} icon={faSpinner}></FontAwesomeIcon>
+            <p className="text-3xl text-white animate-bounce font-sacramento text-center">Loading Past Messages...</p>
+          </div>
+          </>
+          :
+          <>
+          {
+            queriesAndResponses.length == 0 ? <>
+            <p className="text-xl text-teal-100 my-24">
+              Start your conversation now...
+            </p>
+            </>: <></>
+          }
+          </>
         }
         <div className="text-center py-2 w-full bg-blend-saturation">
           <div className="w-min min-w-max mx-auto mb-4">
