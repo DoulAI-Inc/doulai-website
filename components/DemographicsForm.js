@@ -14,7 +14,7 @@ import Spinner from "./Spinner";
 export default function DemographicsForm({includeSignup, handleFormSubmit, user}) {
 
     const [loading, setLoading] = useState(false)
-    const [disabled, setDisabled] = useState(false)
+    const [isDisabled, setIsDisabled] = useState(false)
 
     //Demographics Data
     const [age, setAge] = useState(0);
@@ -37,11 +37,11 @@ export default function DemographicsForm({includeSignup, handleFormSubmit, user}
 
     const handleSubmit = async (e) => {
       setLoading(true)
-      setDisabled(true)
+      setIsDisabled(true)
       e.preventDefault()
       await handleFormSubmit({age, email, username, password, country, region, incomeBracket, raceEthnicity, personalRaceDefiniton, education, personalEducationDefinition, pregnancyStatus, username, password, trimester, daysIntoTrimester})
       setLoading(false)
-      setDisabled(false)
+      setIsDisabled(false)
     }
 
     return (
@@ -60,7 +60,7 @@ export default function DemographicsForm({includeSignup, handleFormSubmit, user}
           <label htmlFor="" className="text-lg">Username:</label>
           <input required onChange={e => setUsername(e.target.value)} value={username} type="text" className='border-b-2 border-primaryPink bg-inherit outline-none w-1/3' />
           <label htmlFor="" className="text-lg">Email:</label>
-          <input type="email" required onChange={e => setEmail(e.target.value)} value={email} type="text" className='border-b-2 border-primaryPink bg-inherit outline-none w-1/3' />
+          <input type="email" required onChange={e => setEmail(e.target.value)} value={email} className='border-b-2 border-primaryPink bg-inherit outline-none w-1/3' />
           <label htmlFor="" className="text-lg">Password:</label>
           <input required onChange={e => setPassword(e.target.value)} value={password} type="password" className='border-b-2 border-primaryPink bg-inherit outline-none w-1/3' />
             </>: <></>}
@@ -270,7 +270,7 @@ export default function DemographicsForm({includeSignup, handleFormSubmit, user}
                  : <></>
               }</> : <></>}
 
-              <button disabled={disabled} type="submit" className={`px-4 py-2 text-white bg-primaryPink hover:bg-pink-400 transtion duration-300 ease-in-out rounded mt-2`}>
+              <button disabled={isDisabled} type="submit" className={`px-4 py-2 text-white bg-primaryPink hover:bg-pink-400 transtion duration-300 ease-in-out rounded mt-2`}>
                     Submit
               </button>
               {/* <button onClick={handleSubmit} className={`px-4 py-2 text-white bg-primaryPink hover:bg-pink-400 transtion duration-300 ease-in-out rounded mt-2`}>
@@ -480,7 +480,7 @@ export default function DemographicsForm({includeSignup, handleFormSubmit, user}
                  : <></>
               }
 
-              <button disabled={disabled} type="submit" className={`px-4 py-2 text-white disabled:bg-primaryPink bg-pink-300 hover:bg-pink-400 transtion duration-300 ease-in-out rounded mt-2`}>
+              <button disabled={isDisabled} type="submit" className={`px-4 py-2 text-white disabled:bg-primaryPink bg-pink-300 hover:bg-pink-400 transtion duration-300 ease-in-out rounded mt-2`}>
               {!loading ? "Submit" : <>
                     <div className='text-white mr-2 flex my-auto w-4 h-4'>
                         <Spinner></Spinner>
