@@ -4,7 +4,7 @@ const uri = process.env.MONGO_URI
 import { convertHexToBuffer, deriveKeyFromPassword, encryptPassword } from '@/utils/encryptPassword';
 import generateRandomId, { generateRandomToken } from "@/utils/generateRandomUserId";
 
-let User, Token, GptHistory
+let User, Token, GptHistory, ResetToken
 
 const gptHistorySchema = new mongoose.Schema({
   user_id: {
@@ -66,6 +66,23 @@ const tokenSchema = new mongoose.Schema({
   }
 });
 
+const resetTokenSchema = new mongoose.Schema({
+  user_id: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "User",
+    required: true,
+  },
+  token: {
+    type: String,
+    required: true,
+  },
+  createdAt: {
+    type: Date,
+    default: Date.now,
+    expireAfterSeconds: (60**2) //Expires after 1 hour
+  }
+});
+
 export async function connectMongo() {
   console.log("Connection State: " + mongoose.connection.readyState)
   if(mongoose.connection.readyState == 3 || mongoose.connection.readyState == 0) {
@@ -82,10 +99,12 @@ export async function connectMongo() {
     User = mongoose.models.User || mongoose.model("User", userSchema)
     Token = mongoose.models.Token || mongoose.model("Token", tokenSchema)
     GptHistory = mongoose.models.GptHistory || mongoose.model("GptHistory", gptHistorySchema)
+    ResetToken = mongoose.models.ResetToken || mongoose.model("ResetToken", resetTokenSchema)
   } else {
     User = mongoose.models.User || mongoose.model("User", userSchema)
     Token = mongoose.models.Token || mongoose.model("Token", tokenSchema)
     GptHistory = mongoose.models.GptHistory || mongoose.model("GptHistory", gptHistorySchema)
+    ResetToken = mongoose.models.ResetToken || mongoose.model("ResetToken", resetTokenSchema)
   }
 }
 
@@ -97,6 +116,7 @@ export async function getGptHistory(user_id) {
 export async function deleteGptHistory(user_id) {
   await GptHistory.deleteOne({user_id})
 }
+
 export async function createGptHistory(user_id, name, content) {
   let currentSections = [{
     name: name ?? "Default",
@@ -130,6 +150,7 @@ export async function addToGptHistorySection(user_id, section, name = null, cont
     })
   }
 }
+
 export async function makeTokenFor(user_id) {
   await Token.deleteMany({user_id: user_id})
   let generatedToken = generateRandomToken()
@@ -140,6 +161,32 @@ export async function makeTokenFor(user_id) {
   })
   let saved = await newToken.save()
   return {success: true, token: saved}
+}
+
+export async function makeResetTokenFor(user_id) {
+  await ResetToken.deleteMany({user_id: user_id})
+  let generatedToken = generateRandomToken()
+  console.log(`Reset Token: ${generatedToken}`)
+  let newToken = await new ResetToken({
+    user_id,
+    token: generatedToken
+  })
+  let saved = await newToken.save()
+  return {success: true, token: saved}
+}
+
+export async function findResetToken(token) {
+  let dbToken = await ResetToken.findOne({toke})
+  return dbToken
+}
+
+export async function deleteTokenFor(user_id) {
+  try {
+    await ResetToken.deleteOne({user_id: user_id})
+    return {success: true}
+  } catch (error) {
+    return {success: false, error: error}
+  }
 }
 
 export async function findToken(token) {
