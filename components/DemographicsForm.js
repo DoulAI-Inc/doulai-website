@@ -27,7 +27,7 @@ export default function DemographicsForm({includeSignup, handleFormSubmit, user}
     const [password, setPassword] = useState("")
     const [trimester, setTrimester] = useState(0)
     const [daysIntoTrimester, setDaysIntoTrimester] = useState("")
-    const [deliveryDate, setDeliveryDate] = useState("")
+    // const [deliveryDate, setDeliveryDate] = useState("")
 
     console.log("User Passed to Form: ", user)
 
@@ -252,10 +252,10 @@ export default function DemographicsForm({includeSignup, handleFormSubmit, user}
                   name=""
                   id=""
                 />
-                <label htmlFor="" className="text-xl mt-4 text-primaryPink  ">
+                {/* <label htmlFor="" className="text-xl mt-4 text-primaryPink  ">
                   Delivery Date:
                 </label>
-                <ReactDatePicker></ReactDatePicker>
+                <ReactDatePicker></ReactDatePicker> */}
                 </>
                  : <></>
               }</> : <></>}
@@ -465,10 +465,10 @@ export default function DemographicsForm({includeSignup, handleFormSubmit, user}
                   name=""
                   id=""
                 />
-                <label htmlFor="" className="text-xl mt-4 text-primaryPink  ">
+                {/* <label htmlFor="" className="text-xl mt-4 text-primaryPink  ">
                   Delivery Date:
                 </label>
-                <ReactDatePicker></ReactDatePicker>
+                <ReactDatePicker></ReactDatePicker> */}
                 </>
                  : <></>
               }

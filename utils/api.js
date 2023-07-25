@@ -93,6 +93,10 @@ export async function getGptHistory(user_id) {
   let gptHistory = await GptHistory.findOne({user_id})
   return gptHistory
 }
+
+export async function deleteGptHistory(user_id) {
+  await GptHistory.deleteOne({user_id})
+}
 export async function createGptHistory(user_id, name, content) {
   let currentSections = [{
     name: name ?? "Default",
