@@ -21,6 +21,10 @@ export class OpenaiBot {
         to-do lists if a user (mother) asks. You are named DoulAi.`}]
     }
 
+    setMessages(messages) {
+        this.messages = messages
+    }
+    
     async question(query) {
         let chat
         if (query) {

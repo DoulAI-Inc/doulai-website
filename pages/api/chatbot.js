@@ -1,5 +1,5 @@
 import { ironOptions } from "@/utils/ironConfig";
-import { loginUser, connectMongo, addToGptHistorySection, checkForUser } from "@/utils/api"
+import { loginUser, connectMongo, addToGptHistorySection, checkForUser, getGptHistory } from "@/utils/api"
 import { withIronSessionApiRoute } from "iron-session/next"
 import { sendEmail } from "@/utils/mailing";
 import { OpenaiBot, openAiBot } from "@/utils/gpt";
@@ -15,14 +15,20 @@ async function handler(req, res) {
 
     console.log(req.body)
     let { query, sectionName } = req.body
-    console.log(query)
+    console.log(query)    
+    let user = await checkForUser(req.session.user.username)
+
+    let currentQuestions = await getGptHistory(user._id)
+    let sectionContent = currentQuestions.sections[0].content
+    sectionContent = sectionContent.map(s => {return {role: s.role, content: s.content}})
+    console.log("Section Content: ", sectionContent)
+    openAiBot.setMessages(sectionContent)
     let response = await openAiBot.question(query)
 
     //We have user and assistant roles
-    let user = await checkForUser(req.session.user.username)
     let messagesToSave = openAiBot.messages.slice(0, 50)
     console.log("Messages: ", messagesToSave) //obtains the 50 responses we'll be saving
-    addToGptHistorySection(user._id, 0, null, messagesToSave)
+    await addToGptHistorySection(user._id, 0, null, messagesToSave)
     //Need to add some error handling
     return res.json({success: true, response})
 }

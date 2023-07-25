@@ -90,7 +90,7 @@ export async function connectMongo() {
 }
 
 export async function getGptHistory(user_id) {
-  let gptHistory = await GptHistory.findOneAndUpdate({user_id})
+  let gptHistory = await GptHistory.findOne({user_id})
   return gptHistory
 }
 export async function createGptHistory(user_id, name, content) {
