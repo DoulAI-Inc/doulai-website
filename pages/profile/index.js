@@ -214,9 +214,12 @@ ironOptions);
             </div>
           <div className="w-3/4 gap-4 flex mx-auto">
             <div className="w-1/2 mt-8">
-              <div className="text-start text-white mt-8">
-                <div className={`text-7xl font-sacramento`}>Who are you?</div>
-              </div> 
+              {
+                Number.isInteger(user.age) || user.country || user.region || Number.isInteger(user.education) || Number.isInteger(user.incomeBracket) || Number.isInteger(user.raceEthnicity) || Number.isInteger(user.pregnancyStatus) ?
+                <div className="text-start text-white mt-8">
+                  <div className={`text-7xl font-sacramento`}>Who are you?</div>
+                </div> : <></>
+              }
               <div className="ml-4 mt-4">
                 {Number.isInteger(user.age) ? 
                 <DisplayStat type={"number"} updating={"age"} edit={handleFormSubmit} options={ages} selection={true} title={"Age Range:"} stat={user.age}></DisplayStat>

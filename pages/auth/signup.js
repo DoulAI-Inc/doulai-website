@@ -1,15 +1,18 @@
 import Navbar from '@/components/Navbar'
 import { useState } from 'react'
 import { useRouter } from 'next/router'
+import Spinner from '@/components/Spinner'
   
 export default function Page() {
     const router = useRouter()
     const [username, setUsername] = useState("")
     const [email, setEmail] = useState("")
     const [password, setPassword] = useState("")
-    const [loading, setLoading] = useState(true)
+    const [loading, setLoading] = useState(false)
+    const [submitDisabled, setSubmitDisabled] = useState(false)
 
     const handleSubmit = async () => {
+        setLoading(true)
         setUsername("")
         setEmail("")
         setPassword("")
@@ -34,6 +37,7 @@ export default function Page() {
               
         //Error code
         alert(`Failed to create user, encountered error: ${data.error}`)
+        setLoading(false)
     }
 
     return (
@@ -51,11 +55,16 @@ export default function Page() {
                 <label htmlFor="" className="text-lg">Username:</label>
                 <input required onChange={e => setUsername(e.target.value)} value={username} type="text" className='border-b-2 bg-inherit outline-none w-1/2' />
                 <label htmlFor="" className="text-lg">Email:</label>
-                <input required onChange={e => setEmail(e.target.value)} value={email} type="email" className='border-b-2 bg-inherit outline-none w-1/2' />
+                <input type="email" required onChange={e => setEmail(e.target.value)} value={email} type="email" className='border-b-2 bg-inherit outline-none w-1/2' />
                 <label htmlFor="" className="text-lg">Password:</label>
                 <input required onChange={e => setPassword(e.target.value)} value={password} type="password" className='border-b-2 bg-inherit outline-none w-1/2' />
-                <button onClick={handleSubmit} className={`px-4 py-2 text-white disabled:bg-primaryPink bg-pink-300 hover:bg-pink-400 transtion duration-300 ease-in-out rounded mt-2`}>
-                    Submit
+                <button disabled={submitDisabled} onClick={handleSubmit} className={`px-4 py-2 flex text-white disabled:bg-primaryPink bg-pink-300 hover:bg-pink-400 transtion duration-300 ease-in-out rounded mt-2`}>
+                    {!loading ? "Submit" : <>
+                    <div className='text-white mr-2 flex my-auto w-4 h-4'>
+                        <Spinner></Spinner>
+                    </div>
+                    Loading...
+                    </>}
                 </button>
             </div>
         </div>
