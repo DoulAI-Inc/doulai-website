@@ -180,7 +180,7 @@ export async function findResetToken(token) {
   return dbToken
 }
 
-export async function deleteTokenFor(user_id) {
+export async function deleteResetTokenFor(user_id) {
   try {
     await ResetToken.deleteOne({user_id: user_id})
     return {success: true}
