@@ -20,7 +20,7 @@ async function handler(req, res) {
 
     let pastQuestions = await getGptHistory(user._id)
     if(pastQuestions) {
-        let sectionContent = currentQuestions.sections[0].content
+        let sectionContent = pastQuestions.sections[0].content
         sectionContent = sectionContent.map(s => {return {role: s.role, content: s.content}})
         console.log("Section Content: ", sectionContent)
         openAiBot.setMessages(sectionContent)

@@ -11,6 +11,9 @@ async function handler(req, res) {
     let { id } = req.query
     console.log(`Id: ${id}`)
     let token = await findToken(id)
+    if(!token) {
+        return res.send({success: false})
+    }
     console.log("Token: ", token)
     let user = await checkForUser(null, token.user_id)
     console.log("Session User: ", req.session.user)
@@ -24,8 +27,9 @@ async function handler(req, res) {
         console.log("Obtained User: ", obtainSessionUser(updated))
         await req.session.save()
         console.log("Session: ", req.session.user)
-        res.send({success:true})
+        return res.send({success:true})
         //This user actually exists
     }
+    return res.send({success: false})
 
 }

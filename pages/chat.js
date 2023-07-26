@@ -95,6 +95,23 @@ export default function Page({ sessions, user, gptHistory, issue }) {
         })
       })
     }
+    
+    const leaveBrowserFunc = async (e) => {
+      e.preventDefault()
+      e.returnValue = ""
+      await fetch("/api/sessions/set", {
+        method: "POST",
+        headers: {
+          "Content-Type" : "application/json"
+        },
+        body: JSON.stringify({
+          user_id: user.user_id,
+          sessions: sessions - 1
+        })
+      })
+      return
+    }
+
     if(issue == 0) {
       setErrorMessage("You can only have the chatbot open in one window at a time")
       setTimeout(() => {
@@ -118,22 +135,8 @@ export default function Page({ sessions, user, gptHistory, issue }) {
           setLoadingPast(false)
         }, 2500)
       }
-  
-      window.onbeforeunload = async (e) => {
-        e.preventDefault()
-        e.returnValue = ""
-        await fetch("/api/sessions/set", {
-          method: "POST",
-          headers: {
-            "Content-Type" : "application/json"
-          },
-          body: JSON.stringify({
-            user_id: user.user_id,
-            sessions: sessions - 1
-          })
-        })
-        return
-      };
+      
+      window.onbeforeunload = leaveBrowserFunc
   
       router.events.on("routeChangeStart", leaveFunc)
       setRouterEvent = true
@@ -143,6 +146,7 @@ export default function Page({ sessions, user, gptHistory, issue }) {
 
     return () => {
       if(setRouterEvent) router.events.off('routeChangeStart', leaveFunc);
+      window.removeEventListener("beforeunload", leaveBrowserFunc)
     }
   }, [])
 

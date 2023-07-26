@@ -10,6 +10,8 @@ async function handler(req, res) {
     //TODO: Add messsage history unique to user
     //TODO: Add separate tabs like with ChatGPT
     await connectMongo()
+
+    let { username } = req.body
     
     let user = await checkForUser(req.session.user.username)
     await deleteGptHistory(user._id)

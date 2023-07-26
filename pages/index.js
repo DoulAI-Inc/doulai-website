@@ -167,6 +167,9 @@ export default function Page({ user }) {
             <span className="text-3xl font-semibold text-teal-100">Hey</span>{" "}
             {user.username}
           </div>
+            <div className={`text-xl font-bold mx-auto text-white mt-2 text-center`}>
+              <span className="text-teal-100 font-semibold">Email: </span>{user.email}
+            </div>
           {!hasAllDemographics ? <DemographicsForm handleFormSubmit={handleFormSubmit} user={user} includeSignup={false}/>
  : <></>}
         </>

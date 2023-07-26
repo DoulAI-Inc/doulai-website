@@ -200,6 +200,12 @@ ironOptions);
     //   if(user.country) setCorrespondingCountry((countries.filter(c => c.code == user.country))[0].name)
 
     // }, [user.country])
+
+    let hasAllDemographics = false
+=   hasOneDemogrpahic = Number.isInteger(user.age) || user.country || user.region || Number.isInteger(user.incomeBracket) || Number.isInteger(user.raceEthnicity) || Number.isInteger(user.education) || Number.isInteger(user.pregnancyStatus)
+    
+
+
     return (
         <div>
           <Navbar user={user}></Navbar>
@@ -213,40 +219,44 @@ ironOptions);
               {`${days[(new Date()).getDay()]}, ${(new Date()).toLocaleDateString()}`}
             </div>
           <div className="w-3/4 gap-4 flex mx-auto">
-            <div className="w-1/2 mt-8">
-              {
-                Number.isInteger(user.age) || user.country || user.region || Number.isInteger(user.education) || Number.isInteger(user.incomeBracket) || Number.isInteger(user.raceEthnicity) || Number.isInteger(user.pregnancyStatus) ?
-                <div className="text-start text-white mt-8">
-                  <div className={`text-7xl font-sacramento`}>Who are you?</div>
-                </div> : <></>
-              }
-              <div className="ml-4 mt-4">
-                {Number.isInteger(user.age) ? 
-                <DisplayStat type={"number"} updating={"age"} edit={handleFormSubmit} options={ages} selection={true} title={"Age Range:"} stat={user.age}></DisplayStat>
-                                : <></>}
-                {user.country ?  
-                <DisplayStat updating={"country"} edit={handleFormSubmit} type={"text"} options={countries} selection={true} title="Country:" stat={user.country}></DisplayStat>
-                : <></>}
-                {user.region ? 
-                  <DisplayStat updating={"region"} edit={handleFormSubmit} type={"text"} title="Region:" stat={user.region}></DisplayStat>
-                : <></>}
-                {Number.isInteger(user.education) ? <>
-                {/* Can have personal */}
-                  <DisplayStat type={"number"} updating={"education"} personalTrigger={7} personalDefinition={user.personalEducationDefinition ?? ""} edit={handleFormSubmit} options={educationLevels} selection={true} title="Education:" stat={user.education}></DisplayStat>
-                </> : <></>}
-                {Number.isInteger(user.incomeBracket) ? <>
-                  <DisplayStat type={"number"} updating={"incomeBracket"} edit={handleFormSubmit} options={incomeBrackets} selection={true} title="Income Bracket:" stat={user.incomeBracket}></DisplayStat>
-                </> : <></>}
-                {Number.isInteger(user.raceEthnicity) ? <>
-                {/* Can have personal */}
-                <DisplayStat type={"number"} personalTrigger={5} personalDefinition={user.personalRaceDefiniton ?? ""} updating={"raceEthnicity"} edit={handleFormSubmit} options={raceEthnicities} selection={true} title="Race/Ethnicity:" stat={user.raceEthnicity}></DisplayStat>
-                </> : <></>}
-                {Number.isInteger(user.pregnancyStatus) ? <>
-                <DisplayStat type={"number"} updating={"pregnancyStats"} edit={handleFormSubmit} options={pregnancyStatuses} selection={true} title="Pregnancy Status:" stat={user.pregnancyStatus}></DisplayStat>
-                </> : <></>}
-    
-              </div>
-            </div>
+            {
+              hasOneDemogrpahic ?
+              <div className="w-1/2 mt-8">
+                {
+                  Number.isInteger(user.age) || user.country || user.region || Number.isInteger(user.education) || Number.isInteger(user.incomeBracket) || Number.isInteger(user.raceEthnicity) || Number.isInteger(user.pregnancyStatus) ?
+                  <div className="text-start text-white mt-8">
+                    <div className={`text-7xl font-sacramento`}>Who are you?</div>
+                  </div> : <></>
+                }
+                <div className="ml-4 mt-4">
+                  {Number.isInteger(user.age) ? 
+                  <DisplayStat type={"number"} updating={"age"} edit={handleFormSubmit} options={ages} selection={true} title={"Age Range:"} stat={user.age}></DisplayStat>
+                                  : <></>}
+                  {user.country ?  
+                  <DisplayStat updating={"country"} edit={handleFormSubmit} type={"text"} options={countries} selection={true} title="Country:" stat={user.country}></DisplayStat>
+                  : <></>}
+                  {user.region ? 
+                    <DisplayStat updating={"region"} edit={handleFormSubmit} type={"text"} title="Region:" stat={user.region}></DisplayStat>
+                  : <></>}
+                  {Number.isInteger(user.education) ? <>
+                  {/* Can have personal */}
+                    <DisplayStat type={"number"} updating={"education"} personalTrigger={7} personalDefinition={user.personalEducationDefinition ?? ""} edit={handleFormSubmit} options={educationLevels} selection={true} title="Education:" stat={user.education}></DisplayStat>
+                  </> : <></>}
+                  {Number.isInteger(user.incomeBracket) ? <>
+                    <DisplayStat type={"number"} updating={"incomeBracket"} edit={handleFormSubmit} options={incomeBrackets} selection={true} title="Income Bracket:" stat={user.incomeBracket}></DisplayStat>
+                  </> : <></>}
+                  {Number.isInteger(user.raceEthnicity) ? <>
+                  {/* Can have personal */}
+                  <DisplayStat type={"number"} personalTrigger={5} personalDefinition={user.personalRaceDefiniton ?? ""} updating={"raceEthnicity"} edit={handleFormSubmit} options={raceEthnicities} selection={true} title="Race/Ethnicity:" stat={user.raceEthnicity}></DisplayStat>
+                  </> : <></>}
+                  {Number.isInteger(user.pregnancyStatus) ? <>
+                  <DisplayStat type={"number"} updating={"pregnancyStats"} edit={handleFormSubmit} options={pregnancyStatuses} selection={true} title="Pregnancy Status:" stat={user.pregnancyStatus}></DisplayStat>
+                  </> : <></>}
+      
+                </div>
+              </div> : 
+              <></>
+            }
           {/*To-Do List Stuff */}
             <div className="text-3xl font-bold h-min pb-4 text-center bg-lightGreen px-4 py-2 rounded min-w-max mt-8 w-1/2 mx-auto">
                 <div className="flex flex-col">

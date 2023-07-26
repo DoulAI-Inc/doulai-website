@@ -9,28 +9,31 @@ import { useRouter } from "next/router";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faSpinner } from "@fortawesome/free-solid-svg-icons";
 
-export const getServerSideProps = withIronSessionSsr(async function ({
-    req,
-    res,
-  }) {
-    const urlParts = req.url.split("/")
-    console.log(urlParts)
-    const id = urlParts[2]
+// export const getServerSideProps = withIronSessionSsr(async function ({
+//     req,
+//     res,
+//   }) {
+//     const urlParts = req.url.split("/")
+//     console.log(urlParts)
+//     const id = urlParts[2]
 
-    return { props: {id: id}};
-  },
-  ironOptions);
+//     return { props: {id: id}};
+//   },
+//   ironOptions);
   
-  export default function Page({id}) {
+  export default function Page() {
     const router = useRouter()
 
     useEffect(()=>{
       async function verify() {
-        console.log("Id: ", id)
-        let data = await fetch("/api/verify/" + id).then(res => res.json())
+        console.log("Id: ", router.query.id)
+        let data = await fetch("/api/verify/" + router.query.id).then(res => res.json())
         console.log("Date: ",)
         if(data.success) {
           router.push("/?reload=true")
+        } else {
+          alert("Sorry this may be a wrong or expired code")
+          router.push("/")
         }
       }
       verify()
