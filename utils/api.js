@@ -83,7 +83,7 @@ const resetTokenSchema = new mongoose.Schema({
   createdAt: {
     type: Date,
     default: Date.now,
-    expireAfterSeconds: (60**2) //Expires after 1 hour
+    expireAfterSeconds: (60**2) * 2 //Expires after 2 hours
   }
 });
 
@@ -110,6 +110,17 @@ export async function connectMongo() {
     GptHistory = mongoose.models.GptHistory || mongoose.model("GptHistory", gptHistorySchema)
     ResetToken = mongoose.models.ResetToken || mongoose.model("ResetToken", resetTokenSchema)
   }
+}
+
+export async function changePasswordOf(_id, password) {
+  let { salt, key } = await encryptPassword(password)
+  let updated = User.findOneAndUpdate({_id}, {
+    salt,
+    key,
+  }, {
+    new: true
+  })
+  return updated
 }
 
 export async function getUserAiSessions(user_id) {
@@ -200,7 +211,7 @@ export async function makeResetTokenFor(user_id) {
 }
 
 export async function findResetToken(token) {
-  let dbToken = await ResetToken.findOne({toke})
+  let dbToken = await ResetToken.findOne({token})
   return dbToken
 }
 

@@ -87,7 +87,7 @@ export default function Page({ user }) {
       trimester,
       daysIntoTrimester,
       username,
-      password,
+      password: password.replace(" ", ""),
       email,
       age,
       country,
@@ -171,7 +171,7 @@ export default function Page({ user }) {
               <span className="text-teal-100 font-semibold">Email: </span>{user.email}
             </div>
           {!hasAllDemographics ? <DemographicsForm handleFormSubmit={handleFormSubmit} user={user} includeSignup={false}/>
- : <></>}
+          : <></>}
         </>
       ) : (
       <>

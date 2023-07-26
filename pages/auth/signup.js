@@ -25,7 +25,7 @@ export default function Page() {
             body: JSON.stringify({
                 username,
                 email,
-                password
+                password: password.replace(" ", "")
             })
         }).then(res => res.json())
 

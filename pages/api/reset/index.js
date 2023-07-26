@@ -1,5 +1,5 @@
 import { ironOptions } from "@/utils/ironConfig";
-import { loginUser, connectMongo, makeTokenFor, makeResetTokenFor } from "@/utils/api"
+import { loginUser, connectMongo, makeTokenFor, makeResetTokenFor, checkForUser } from "@/utils/api"
 import { withIronSessionApiRoute } from "iron-session/next"
 import { sendEmail } from "@/utils/mailing";
 
@@ -7,9 +7,10 @@ export default withIronSessionApiRoute(handler, ironOptions)
 
 async function handler(req, res) {
     await connectMongo()
-    let { userObjectId, email } = req.body
-    if(!userObjectId) return res.json({success: false, error: "Didn't pass in any user object id"})
-    let verification = await makeResetTokenFor( userObjectId )
+    let { email } = req.body
+    let user = await checkForUser(email)
+    if(!user) return res.json({success: false, error: "Account doesn't exist"})
+    let verification = await makeResetTokenFor( user._id )
 
     if(verification.success) {
         let token = verification.token

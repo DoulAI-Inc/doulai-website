@@ -8,28 +8,34 @@ import { useSearchParams } from "next/navigation";
 import { useRouter } from "next/router";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faSpinner } from "@fortawesome/free-solid-svg-icons";
+import Spinner from "@/components/Spinner";
 
-// export const getServerSideProps = withIronSessionSsr(async function ({
-//     req,
-//     res,
-//   }) {
-//     const urlParts = req.url.split("/")
-//     console.log(urlParts)
-//     const id = urlParts[2]
+export const getServerSideProps = withIronSessionSsr(async function ({
+    req,
+    res,
+  }) {
+    const urlParts = req.url.split("/")
+    console.log(urlParts)
+    const id = urlParts[2]
 
-//     return { props: {id: id}};
-//   },
-//   ironOptions);
+    return { props: {id: id}};
+  },
+  ironOptions);
   
-  export default function Page() {
+  export default function Page({id}) {
     const router = useRouter()
-    const [isLoading, setIsLoading] = useState(true)
+    const [isLoading, setIsLoading] = useState(false)
+    const [submitDisabled, setSubmitDisabled] = useState(false)
+    const [loading, setLoading] = useState(false)
+    const [confirmed, setConfirmed] = useState("")
+    const [password, setPassword] = useState("")
+    const [match, setMatch] = useState(false)
     const [user, setUser] = useState({})
 
     useEffect(()=>{
       async function verify() {
-        console.log("Id: ", router.query.id)
-        let data = await fetch("/api/verify/" + router.query.id).then(res => res.json())
+        console.log("Id: ", id)
+        let data = await fetch("/api/reset/" + id).then(res => res.json())
         console.log("Date: ",)
         if(data.success) {
             setIsLoading(false)
@@ -42,6 +48,34 @@ import { faSpinner } from "@fortawesome/free-solid-svg-icons";
       verify()
     }, [])
 
+    const handleSubmit = async () => {
+        setSubmitDisabled(true)
+        setLoading(true)
+
+        console.log("Id that we send: ", id)
+        let data = await fetch("/api/forgotPassword", {
+            method: "POST",
+            headers: {
+                "Content-Type" : "application/json"
+            },
+            body: JSON.stringify({
+                link: id,
+                password: password.replace(" ", "")
+            })
+        }).then(res => res.json())
+        
+        if(data.success) {
+            alert("Successfully reset password! Sending you back to login!")
+            router.push("/auth/login")
+        } else {
+            alert("Sorry this may be a wrong or expired code")
+            router.push("/")
+        }
+
+        setSubmitDisabled(false)
+        setLoading(false)
+    }
+
     return (
         <>
         {
@@ -51,6 +85,45 @@ import { faSpinner } from "@fortawesome/free-solid-svg-icons";
                 <p className="text-7xl text-white animate-bounce font-sacramento text-center">Checking for Reset Code...</p>
             </div> : 
             <>
+            <div
+              className={`text-4xl mt-48 font-bold mx-auto text-white text-center`}
+            >
+              <span className="text-3xl font-semibold text-teal-100">Hey</span>{" "}
+              {user.username}
+            </div>
+              <div className={`text-xl font-bold mx-auto text-white mt-2 text-center`}>
+                <span className="text-teal-100 font-semibold">Email: </span>{user.email}
+              </div>
+            <div className={`mt-2 w-5/12 bg-lightGreen mx-auto px-10 py-6 text-center rounded font-playfair`}>
+            <div className="text-2xl mx-auto font-bold">
+            Reset Your Password
+            </div>
+            <form onSubmit={(e) => {
+              e.preventDefault()
+              handleSubmit()
+            }} className='text-center w-full flex flex-col items-center'>
+                <label htmlFor="" className="text-lg">Password:</label>
+                <input required onChange={e => setPassword(e.target.value)} value={password} type="text" className='border-b-2 bg-inherit outline-none w-1/2' />
+                <label htmlFor="" className="text-lg">Confirm Password:</label>
+                <input required onChange={e => setConfirmed(e.target.value)} value={confirmed} type="text" className='border-b-2 bg-inherit outline-none w-1/2' />
+                {
+                    confirmed.length > 0 && password.length > 0 ?
+                    <>
+                                        <p className={`text-sm mt-2 font-semibold font-sans ${confirmed == password ? "text-green-400" : "text-rose-400"}`}>{confirmed == password ? "Passwords Match ✓" : "Passwords Don't Match"}</p>
+                                        <p className={`text-sm mt-2 font-semibold font-sans ${confirmed.length >= 6 && password.length >= 6 ? "text-green-400" : "text-rose-400"}`}>{confirmed.length >= 6 && password.length >= 6 ? "" : "Passwords must be more than 6 characters"}</p>
+                    </>
+                    : <></>
+                }
+                <button disabled={submitDisabled || !(confirmed == password) || !(confirmed.length >= 6 && password.length >= 6)} type='submit' className='px-4 flex py-2 text-white disabled:bg-primaryPink bg-pink-300 hover:bg-pink-400 transtion duration-300 ease-in-out rounded mt-2'>
+                {!loading ? "Submit" : <>
+                    <div className='text-white mr-2 flex my-auto w-4 h-4'>
+                        <Spinner></Spinner>
+                    </div>
+                    Loading...
+                    </>}
+                </button>
+            </form>
+        </div>
             </>
         }
         </>
