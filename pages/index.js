@@ -2,9 +2,9 @@ import Navbar from "@/components/Navbar";
 import { withIronSessionSsr } from "iron-session/next";
 import { ironOptions } from "@/utils/ironConfig";
 import { checkForUser, connectMongo } from "@/utils/api";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/router";
-import { useSearchParams } from 'next/navigation'
+import { redirect, useSearchParams } from 'next/navigation'
 import DemographicsForm from "@/components/DemographicsForm";
 import obtainSessionUser from "@/utils/obtainSessionUser";
 
@@ -25,8 +25,10 @@ export const getServerSideProps = withIronSessionSsr(async function ({
     //   req.session.user = user
     //   await req.session.save()
     // }
-    req.session.user = obtainSessionUser(user)
-    await req.session.save()
+    if(user) {
+      req.session.user = obtainSessionUser(user)
+      await req.session.save()
+    }
   }
   console.log("Session User: ", req.session.user);
   return { props: { user: req.session.user ? JSON.parse(JSON.stringify(req.session.user)) : null } };
@@ -42,17 +44,19 @@ export default function Page({ user }) {
   const router = useRouter()
   const searchParams = useSearchParams()
 
-  const [reasonKicked, setReasonKicked] = useState(searchParams.get("reasonKicked"))
+  const [errorMessage, setErrorMessage] = useState(searchParams.get("message"))
+  const timeoutRef = useRef()
 
 
   // console.log("User: ", user);
 
   useEffect(() => {
-    let reloadStatus = searchParams.get("reload")
-  
-    if(reloadStatus) {
+
+    timeoutRef.current = setTimeout(()=>{
+      setErrorMessage(null)
       router.push("/")
-    }
+    }, 2000)
+    return () => clearTimeout(timeoutRef.current)
   }, [])
 
   const verifyEmail = async (email) => {

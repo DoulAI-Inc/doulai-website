@@ -1,7 +1,7 @@
 import Navbar from "@/components/Navbar";
 import { withIronSessionSsr } from "iron-session/next";
 import { ironOptions } from "@/utils/ironConfig";
-import { checkForUser, connectMongo, getGptHistory } from "@/utils/api";
+import { checkForUser, connectMongo, getGptHistory, getUserAiSessions, setAiSessions } from "@/utils/api";
 import { useEffect, useState } from "react";
 import {
   ages,
@@ -18,6 +18,7 @@ import Image from "next/image";
 
 import Aos from "aos";
 import 'aos/dist/aos.css';
+import Spinner from "@/components/Spinner";
 
 
 
@@ -25,6 +26,8 @@ export const getServerSideProps = withIronSessionSsr(async function ({
   req,
   res,
 }) {
+  await connectMongo()
+
   // if(user) {
   //   delete user.key
   //   delete user.salt
@@ -42,17 +45,30 @@ export const getServerSideProps = withIronSessionSsr(async function ({
     }
   } 
   
+  let sessions = await getUserAiSessions(req.session.user.user_id)
+  console.log("GPT Sessions: ", sessions)
+
+  if(sessions > 0) {
+    return { props: { issue: 0 }}  
+  }
+
+  sessions++
+
+  console.log("GPT Sessions Now: ", sessions)
+
+  await setAiSessions(req.session.user.user_id, sessions)
+
   await connectMongo();
   let user = await checkForUser(req.session.user.username);
-  console.log("Session User in CHatbot: ", user)
+  console.log("Session User in Chatbot: ", user)
   let gptHistory = await getGptHistory(user._id)
 
-  console.log("Session User: ", req.session.user);
-  return { props: { gptHistory: JSON.parse(JSON.stringify(gptHistory)), user: req.session.user ?? null } };
+  // console.log("Session User: ", req.session.user);
+  return { props: { sessions: sessions ?? 0, gptHistory: JSON.parse(JSON.stringify(gptHistory)), user: req.session.user ?? null } };
 },
 ironOptions);
 
-export default function Page({ user, gptHistory }) {
+export default function Page({ sessions, user, gptHistory, issue }) {
   const router = useRouter()
 
   const [query, setQuery] = useState("")
@@ -60,25 +76,74 @@ export default function Page({ user, gptHistory }) {
   const [queriesAndResponses, setQueriesAndResponses] = useState([])
   const [isOpen, setIsOpen] = useState(true)
   const [loadingPast, setLoadingPast] = useState(false)
+  const [errorMessage, setErrorMessage] = useState()
+
+  
 
   useEffect(()=>{
-    if(gptHistory) {
-      setQueriesAndResponses([])
-      setLoadingPast(true)
-      setTimeout(()=>{
-        console.log("History: ", gptHistory)
-        let sectionContent = gptHistory.sections[0].content
-        let reversed = []
-        console.log("Section Content Length: " + sectionContent.length)
-        for(let i = 0; i < sectionContent.length; i++) {
-          reversed[i] = sectionContent[sectionContent.length - 1 - i]
-        }
-        console.log("History Section: ", reversed)
-        setQueriesAndResponses(reversed)
-        setLoadingPast(false)
-      }, 2500)
+    let setRouterEvent = false
+    console.log("Session Count: ", sessions)
+    const leaveFunc = async (e) => {
+      await fetch("/api/sessions/set", {
+        method: "POST",
+        headers: {
+          "Content-Type" : "application/json"
+        },
+        body: JSON.stringify({
+          user_id: user.user_id,
+          sessions: sessions - 1
+        })
+      })
     }
-    Aos.init()
+    if(issue == 0) {
+      setErrorMessage("You can only have the chatbot open in one window at a time")
+      setTimeout(() => {
+        router.push("/")
+      }, 1500)
+    } else {
+      console.log("User: ", user)
+      if(gptHistory) {
+        setQueriesAndResponses([])
+        setLoadingPast(true)
+        setTimeout(()=>{
+          console.log("History: ", gptHistory)
+          let sectionContent = gptHistory.sections[0].content
+          let reversed = []
+          console.log("Section Content Length: " + sectionContent.length)
+          for(let i = 0; i < sectionContent.length; i++) {
+            reversed[i] = sectionContent[sectionContent.length - 1 - i]
+          }
+          console.log("History Section: ", reversed)
+          setQueriesAndResponses(reversed)
+          setLoadingPast(false)
+        }, 2500)
+      }
+  
+      window.onbeforeunload = async (e) => {
+        e.preventDefault()
+        e.returnValue = ""
+        await fetch("/api/sessions/set", {
+          method: "POST",
+          headers: {
+            "Content-Type" : "application/json"
+          },
+          body: JSON.stringify({
+            user_id: user.user_id,
+            sessions: sessions - 1
+          })
+        })
+        return
+      };
+  
+      router.events.on("routeChangeStart", leaveFunc)
+      setRouterEvent = true
+  
+      Aos.init()
+    }
+
+    return () => {
+      if(setRouterEvent) router.events.off('routeChangeStart', leaveFunc);
+    }
   }, [])
 
   const submitQuery = async () => {
@@ -105,6 +170,14 @@ export default function Page({ user, gptHistory }) {
   console.log("User: ", user);
 
   return (
+    <div>
+    {
+      errorMessage ?
+      <div className="px-4 flex text-xl py-2 mt-36 font-semibold bg-white text-rose-300 w-min min-w-max mx-auto rounded">
+        <div className="text-rose-200 mr-4 w-8 h-8 my-auto">
+          <Spinner></Spinner>
+        </div> {errorMessage}
+      </div> : 
     <div>
       <Navbar user={user}></Navbar>
       <div className="text-center text-white mt-4">
@@ -180,6 +253,8 @@ export default function Page({ user, gptHistory }) {
           </div>
         </div>
       </div>
+    </div>
+    }
     </div>
   );
 }

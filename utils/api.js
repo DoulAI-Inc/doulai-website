@@ -31,6 +31,10 @@ const userSchema = new mongoose.Schema({
   trimester: Number,
   daysIntoTrimester: Number,
   deliveryDate: Date,
+  openAiSessions: {
+    type: Number,
+    default: 0
+  },
   todos: [
     {item: String, finished: Boolean}
   ],
@@ -108,6 +112,26 @@ export async function connectMongo() {
   }
 }
 
+export async function getUserAiSessions(user_id) {
+  let openSessions = (await User.findOne({user_id})).openAiSessions
+  if(!openSessions) {
+    setAiSessions(user_id, 0)
+    openSessions = 0
+  }
+  return openSessions
+}
+
+export async function setAiSessions(user_id, sessions) {
+  console.log("Setting sessions to: " + sessions)
+  let updated = await User.findOneAndUpdate({user_id}, {
+    $set: {
+      openAiSessions: sessions
+    }
+  }, {
+    new: true
+  })
+  return updated
+}
 export async function getGptHistory(user_id) {
   let gptHistory = await GptHistory.findOne({user_id})
   return gptHistory
