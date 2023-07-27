@@ -163,7 +163,7 @@ export default function Page({ sessions, user, gptHistory, issue }) {
         alert("Small error with chatbot, ask again or come back later")
         setLoading(false)
       }
-    }, 5000)
+    }, 60000 * 3)
     let data = await fetch('/api/chatbot', {
         method: "POST",
         headers: {
