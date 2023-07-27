@@ -151,11 +151,19 @@ export default function Page({ sessions, user, gptHistory, issue }) {
   }, [])
 
   const submitQuery = async () => {
+    let foundResult = false
     setQuery("")
     console.log("Query: ", query)
     let additions = []
     additions.unshift({content: query, role: "user"})
     setLoading(true)
+    setTimeout(() => {
+      console.log(`Found: ${foundResult}`)
+      if(!foundResult) {
+        alert("Small error with chatbot, ask again or come back later")
+        setLoading(false)
+      }
+    }, 5000)
     let data = await fetch('/api/chatbot', {
         method: "POST",
         headers: {
@@ -164,11 +172,16 @@ export default function Page({ sessions, user, gptHistory, issue }) {
         body: JSON.stringify({
             query
         })
-    }).then(res => res.json())
-    setLoading(false)
-    let response = data.response
-    additions.unshift({content: response, role: "assistant"})
-    setQueriesAndResponses([...additions, ...queriesAndResponses])
+    }).then(res => {
+      return res.json()
+    })
+    foundResult = data.success
+    if(foundResult) {
+      setLoading(false)
+      let response = data.response
+      additions.unshift({content: response, role: "assistant"})
+      setQueriesAndResponses([...additions, ...queriesAndResponses])
+    }
   }
 
   console.log("User: ", user);

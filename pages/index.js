@@ -45,6 +45,7 @@ export default function Page({ user }) {
   const searchParams = useSearchParams()
 
   const [errorMessage, setErrorMessage] = useState(searchParams.get("message"))
+  const [showDemographics, setShowDemographics] = useState(false)
   const timeoutRef = useRef()
 
 
@@ -170,12 +171,34 @@ export default function Page({ user }) {
             <div className={`text-xl font-bold mx-auto text-white mt-2 text-center`}>
               <span className="text-teal-100 font-semibold">Email: </span>{user.email}
             </div>
-          {!hasAllDemographics ? <DemographicsForm handleFormSubmit={handleFormSubmit} user={user} includeSignup={false}/>
-          : <></>}
+          {
+            showDemographics ? 
+            <>
+              {!hasAllDemographics ? <DemographicsForm handleFormSubmit={handleFormSubmit} user={user} includeSignup={false}/>
+              : <></>}
+            </>
+            : 
+            <>
+            {
+              !hasAllDemographics ? 
+              <div onClick={() => setShowDemographics(true)} className="px-2 py-1 bg-lightGreen my-4 font-playfair w-min min-w-max mx-auto rounded text-black hover:scale-105 duration-300 ease-in-out transition cursor-pointer">
+                Ready to begin your questionnaire?
+              </div>
+              : <></>
+            }
+            </>
+          }
         </>
       ) : (
       <>
-      <DemographicsForm handleFormSubmit={handleFormSubmit} includeSignup={true} user={null}/>
+      {
+        showDemographics ?     
+         <DemographicsForm handleFormSubmit={handleFormSubmit} includeSignup={true} user={null}/>
+        : 
+        <div onClick={() => setShowDemographics(true)} className="px-2 py-1 bg-lightGreen my-4 font-playfair w-min min-w-max mx-auto rounded text-black hover:scale-105 duration-300 ease-in-out transition cursor-pointer">
+          Ready to begin your questionnaire?
+        </div>
+      }
       </>
       )}
     </div>
