@@ -201,7 +201,7 @@ ironOptions);
 
     // }, [user.country])
 
-    let hasAllDemographics = false
+    let hasOneDemogrpahic = false
     hasOneDemogrpahic = Number.isInteger(user.age) || user.country || user.region || Number.isInteger(user.incomeBracket) || Number.isInteger(user.raceEthnicity) || Number.isInteger(user.education) || Number.isInteger(user.pregnancyStatus)
     
 
