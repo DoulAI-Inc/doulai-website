@@ -157,7 +157,7 @@ export default function Page({ sessions, user, gptHistory, issue }) {
     let additions = []
     additions.unshift({content: query, role: "user"})
     setLoading(true)
-    setTimeout(() => {
+    let timeout = setTimeout(() => {
       console.log(`Found: ${foundResult}`)
       if(!foundResult) {
         alert("Small error with chatbot, ask again or come back later")
@@ -181,6 +181,10 @@ export default function Page({ sessions, user, gptHistory, issue }) {
       let response = data.response
       additions.unshift({content: response, role: "assistant"})
       setQueriesAndResponses([...additions, ...queriesAndResponses])
+    } else if(!foundResult) {
+      clearTimeout(timeout)
+      alert("Small error with chatbot, ask again or come back later")
+      setLoading(false)
     }
   }
 

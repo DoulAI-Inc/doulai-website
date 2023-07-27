@@ -9,28 +9,32 @@ export default withIronSessionApiRoute(handler, ironOptions)
 async function handler(req, res) {
     //TODO: Add messsage history unique to user
     //TODO: Add separate tabs like with ChatGPT
-    await connectMongo()
+    try {
+        await connectMongo()
+        
+        let content = []
     
-    let content = []
-
-    console.log(req.body)
-    let { query, sectionName } = req.body
-    console.log(query)    
-    let user = await checkForUser(req.session.user.username)
-
-    let pastQuestions = await getGptHistory(user._id)
-    if(pastQuestions) {
-        let sectionContent = pastQuestions.sections[0].content
-        sectionContent = sectionContent.map(s => {return {role: s.role, content: s.content}})
-        console.log("Section Content: ", sectionContent)
-        openAiBot.setMessages(sectionContent)
+        console.log(req.body)
+        let { query, sectionName } = req.body
+        console.log(query)    
+        let user = await checkForUser(req.session.user.username)
+    
+        let pastQuestions = await getGptHistory(user._id)
+        if(pastQuestions) {
+            let sectionContent = pastQuestions.sections[0].content
+            sectionContent = sectionContent.map(s => {return {role: s.role, content: s.content}})
+            console.log("Section Content: ", sectionContent)
+            openAiBot.setMessages(sectionContent)
+        }
+        let response = await openAiBot.question(query)
+    
+        //We have user and assistant roles
+        let messagesToSave = openAiBot.messages.slice(0, 50)
+        console.log("Messages: ", messagesToSave) //obtains the 50 responses we'll be saving
+        await addToGptHistorySection(user._id, 0, null, messagesToSave)
+        //Need to add some error handling
+        return res.json({success: true, response})
+    } catch (error) {
+        return res.json({success: false})
     }
-    let response = await openAiBot.question(query)
-
-    //We have user and assistant roles
-    let messagesToSave = openAiBot.messages.slice(0, 50)
-    console.log("Messages: ", messagesToSave) //obtains the 50 responses we'll be saving
-    await addToGptHistorySection(user._id, 0, null, messagesToSave)
-    //Need to add some error handling
-    return res.json({success: true, response})
 }
