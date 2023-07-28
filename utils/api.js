@@ -50,7 +50,8 @@ const userSchema = new mongoose.Schema({
   education: Number, //0-6 correspond with an educational title, 7 is a personal definition
   personalEducationDefinition: String,
   pregnancyStatus: Number, //0 is pregnant, 1 is have been pregnant, 2 is planning on pregnancy, 3 is none of the above
-  verified: {type: Boolean, default: false}
+  verified: {type: Boolean, default: false},
+  verifiedPayment: {type: Boolean, default: false}
 })
 
 const tokenSchema = new mongoose.Schema({

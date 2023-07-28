@@ -172,6 +172,15 @@ export default function Page({ user }) {
               <span className="text-teal-100 font-semibold">Email: </span>{user.email}
             </div>
           {
+            !user.verifiedPayment ? 
+            <div className="px-2 py-2 w-1/4 rounded mx-auto bg-lightGreen my-4">
+              <p className="text-black text-center font-playfair text-2xl py-4 font-bold">
+                Buy DoulAi Today
+              </p>
+            </div> :
+            <></>
+          }
+          {
             showDemographics ? 
             <>
               {!hasAllDemographics ? <DemographicsForm handleFormSubmit={handleFormSubmit} user={user} includeSignup={false}/>

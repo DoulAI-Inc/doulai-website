@@ -7,13 +7,13 @@ export default withIronSessionApiRoute(handler, ironOptions)
 
 async function handler(req, res) {
     await connectMongo()
-    let { username, email, password } = req.body;
+    let { username, email, salt, key } = req.body;
     // console.log("Info: ", { username, email, password })
     let user = {}
     user.username = username
     user.email = email
-    user.password = password
-    let data = await createUser(user);
+    // user.password = password
+    let data = await createUser(user, salt, key);
     //Will become its own verification route
 
     if(data.success) {
