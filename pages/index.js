@@ -7,6 +7,7 @@ import { useRouter } from "next/router";
 import { redirect, useSearchParams } from 'next/navigation'
 import DemographicsForm from "@/components/DemographicsForm";
 import obtainSessionUser from "@/utils/obtainSessionUser";
+import Image from "next/image";
 
 
 export const getServerSideProps = withIronSessionSsr(async function ({
@@ -140,20 +141,35 @@ export default function Page({ user }) {
     }
   }
 
+  const firstBanner = "https://images.unsplash.com/photo-1431263154979-0982327fccbb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=870&q=80"
+
   return (
-    <div>
+    <div> 
       <Navbar user={user}></Navbar>
-      <div className="text-center text-white mt-16">
-        <div className="text-7xl font-sacramento">DoulAi</div>
-        <div className="text-xl font-semibold w-1/4 mx-auto text-teal-100">
-          Your comprehensive guide to a healthy pregnancy
+      <div style={{backgroundImage: `url(${firstBanner})`}} className={`h-screen flex text-start bg-cover bg-fixed`}>
+          <div className="flex flex-col align-middle mt-36 ml-36 text-[5rem] text-white font-antiqua w-1/2">
+            The Future of Maternal Healthcare is Here. Experience Health and Wellness with DoulAI.
+            <span className="text-xl font-questrial">
+              SELF-SERVICING MATERNAL CARE APPLICATION
+            </span>
+          </div>
+          <span >
+          </span>
+      </div>
+      <div className="text-center h-screen text-primaryPink mt-16">
+        <div className="text-2xl font-sans">Our Features</div>
+        <div className="text-7xl font-antiqua font-semibold w-1/2 mx-auto">
+        Affordable. Accurate. Accessible.
+        </div>
+        <div className="flex">
+          <Image className=" w-5 h-auto" width={100} height={100} href={"https://static.wixstatic.com/media/2e812c_fa3a0943b9a642549d10a25775b4ae01~mv2.png/v1/crop/x_70,y_0,w_699,h_829/fill/w_513,h_608,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/blogs.png"}></Image>
         </div>
         {
           user ?
           (!user.verified ?        
-          <div className="py-2 bg-lightGreen rounded px-4 mt-4 w-min min-w-max mx-auto">
-            <div className="text-primaryGreen font-semibold">{`You're email is unverified`}</div>
-            <button className="bg-primaryGreen mt-2 hover:bg-teal-400 duration-300 transiton ease-in-out px-2 py-1 rounded" onClick={()=>verifyEmail(user.email)}>
+          <div className="py-2 bg-gray-100 rounded px-4 mt-4 w-min min-w-max mx-auto">
+            <div className="text-primaryPink font-semibold">{`You're email is unverified`}</div>
+            <button className="bg-primaryPink text-white mt-2 hover:bg-secondaryPink duration-300 transiton ease-in-out px-2 py-1 rounded" onClick={()=>verifyEmail(user.email)}>
               Click Here to Verify
             </button>
           </div>
@@ -204,7 +220,7 @@ export default function Page({ user }) {
         showDemographics ?     
          <DemographicsForm handleFormSubmit={handleFormSubmit} includeSignup={true} user={null}/>
         : 
-        <div onClick={() => setShowDemographics(true)} className="px-2 py-1 bg-lightGreen my-4 font-playfair w-min min-w-max mx-auto rounded text-black hover:scale-105 duration-300 ease-in-out transition cursor-pointer">
+        <div onClick={() => setShowDemographics(true)} className="px-2 py-1 bg-gray-100 my-4 font-playfair w-min min-w-max mx-auto rounded text-primaryPink hover:scale-105 duration-300 ease-in-out transition cursor-pointer">
           Ready to begin your questionnaire?
         </div>
       }

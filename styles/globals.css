@@ -90,5 +90,10 @@ scroll gradient in the top right */
 }
 
 body {
-  @apply bg-primaryGreen
+  @apply bg-white
+}
+
+.font-antiqua {
+  font-family: "Antiqua";
+  src: url("../public/fonts/antiqua/Book\ Antiqua.ttf");
 }

@@ -95,17 +95,7 @@ export default function Page({ user }) {
   
   return (
     <div>
-      <Navbar user={user}></Navbar>
-      <div className="text-center text-white mt-16">
-        <div className="text-7xl font-sacramento">DoulAi</div>
-        <div className="text-xl w-1/4 mx-auto text-teal-100">
-          Your comprehensive guide to a healthy pregnancy
-        </div>
-        {/* <Image src="/doulairemovedbg.png" width={639} height={390} className="h-60 w-auto mx-auto" alt=""/> */}
-        <div data-aos-duration="3000" data-aos="fade-down" className="mt-16 w-1/2 text-center mx-auto text-4xl font-extrabold font-playfair">
-          We are a team of passionate students who wish to revolutionize maternal care by utilizing innovative technology
-        </div>
-      </div>
+      <Navbar user={user}></Navbar>=
     </div>
   );
 }

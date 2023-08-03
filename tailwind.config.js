@@ -8,19 +8,19 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        "sacramento": ['Sacramento', 'cursive'],
-        "playfair": ['Playfair', 'serif']
+        "questrial": ['Questrial', 'sans-serif'],
+        "rozhaOne": ['Rozha One', 'serif'],
+        "antiqua": ['Antiqua', 'serif']
       },
       colors: {
-        "primaryPink": "#e6c1d2",
-        // "darkPink": "#ba829c",
-        "secondaryPink": "#f7d9d7",
-        "lightPink": "#fae7e3",
-        "primaryGreen": "#9bccd5",
-        // "lightTeal": "#b7e3eb",
-        // "darkGreen": "#6ba7b3",
-        "secondaryGreen": "#c3deb6",
-        "lightGreen": "#faf9f0",
+        "primaryPink": "#f7b4d1",
+        "secondaryPink": "#e592b4",
+        "tertiaryPink": "#e6b7d0",
+        "unsaturatedPink": "#f8edf3",
+        "lightPink": "#fffaf6",
+        "primaryEarth": "#bcb5ab",
+        "unsaturatedEarth": "#f5f2ef",
+        "lightEarth": "#faf9f0"
       },
       backgroundImage: {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
