@@ -98,10 +98,17 @@ body {
   src: url("../public/fonts/antiqua/Book\ Antiqua.ttf");
 }
 
-.primary {
-  @apply  text-3xl md:text-4xl lg:text-7xl
-}
+@layer base {
 
-.secondary {
-  @apply text-sm md:text-lg lg:text-xl 
+  .primary {
+    @apply  text-3xl md:text-4xl lg:text-7xl
+  }
+  
+  .secondary {
+    @apply text-sm md:text-lg lg:text-xl 
+  }
+  
+  .semi {
+    @apply text-xl md:text-3xl
+  }
 }

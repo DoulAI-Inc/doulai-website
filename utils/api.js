@@ -67,7 +67,7 @@ const tokenSchema = new mongoose.Schema({
   createdAt: {
     type: Date,
     default: Date.now,
-    expireAfterSeconds: (60**2) //Expires after 1 hour
+    expires: (60**2) //Expires after 1 hour
   }
 });
 

@@ -63,6 +63,8 @@ ironOptions);
     const [isAddingTodo, setIsAddingTodo] = useState(false)
     const [todoValue, setTodoValue] = useState("")
     const [todos, setTodos] = useState(user.todos ?? [])
+    const [todoLabel, setTodoLabel] = useState("Submit")
+    const [disableAddTodo, setDisableAddTodo] = useState(false)
 
     const handleFormSubmit = async ({age = null, country = null, region = null, incomeBracket = null, raceEthnicity = null, personalRaceDefiniton = null, education = null, personalEducationDefinition = null, pregnancyStatus = null, email = null, username = null, password = null, trimester = null, daysIntoTrimester = null}) => {
       console.log({
@@ -139,9 +141,10 @@ ironOptions);
       let data = await updateTodos(user_id, list)
       console.log("Data: ", data)
       if(data.success) {
-          alert("Deleted todo!")
-          router.reload()
-          return
+          // alert("Deleted todo!")
+          // router.reload()
+          setTodos(list)
+          // return
       } else {
           alert("Error: " + data.error)
       }
@@ -167,7 +170,11 @@ ironOptions);
     }
 
     const addTodo = async () => {
-        if(todoValue.trim() == "") {
+        setTodoLabel("Adding...")
+        if(!disableAddTodo) {
+          setDisableAddTodo(true)
+
+          if(todoValue.trim() == "") {
             alert("Sorry we didn't receive any todo to add...")
             setTodoValue("")
             setIsAddingTodo(false)
@@ -180,15 +187,18 @@ ironOptions);
             let data = await updateTodos(user_id, list)
             console.log("Data: ", data)
             if(data.success) {
-                alert("Updated todolist!")
-                router.reload()
-                return
+                // alert("Updated todolist!")
+                // router.reload()
+                setTodos(list)
+                // return
             } else {
                 alert("Error: " + data.error)
             }
             setTodoValue("")
             setIsAddingTodo(false)
-
+            setTodoLabel("Submit")
+            setDisableAddTodo(false)
+        }
     }
 
     console.log(user.country ? "has country" : "has no country")
@@ -209,26 +219,26 @@ ironOptions);
     return (
         <div>
           <Navbar user={user}></Navbar>
-            <div className={`text-5xl font-bold mx-auto text-white text-center mt-8`}>
-              <span className='font-semibold text-4xl text-teal-100'>Hey</span> {user.username}
+            <div className={`text-3xl md:text-5xl font-bold mx-auto text-primaryPink text-center mt-8`}>
+              <span className='font-semibold semi text-grayPink'>Hey</span> {user.username}
             </div>
-            <div className={`text-xl font-bold mx-auto text-white mt-2 text-center`}>
-              <span className="text-teal-100 font-semibold">Email: </span>{user.email}
+            <div className={`secondary font-bold mx-auto text-primaryPink mt-2 text-center`}>
+              <span className="text-grayPink font-semibold">Email: </span>{user.email}
             </div>
-            <div className={`text-xl font-bold mx-auto text-teal-100 text-center`}>
+            <div className={`secondary font-bold mx-auto text-grayPink text-center`}>
               {`${days[(new Date()).getDay()]}, ${(new Date()).toLocaleDateString()}`}
             </div>
-          <div className="w-3/4 gap-4 flex mx-auto">
+          <div className="w-3/4 gap-4 flex flex-col semimd:flex-row mx-auto">
             {
               hasOneDemogrpahic ?
-              <div className="w-1/2 mt-8">
+              <div className="w-full semism:w-1/2 mt-8">
                 {
                   Number.isInteger(user.age) || user.country || user.region || Number.isInteger(user.education) || Number.isInteger(user.incomeBracket) || Number.isInteger(user.raceEthnicity) || Number.isInteger(user.pregnancyStatus) ?
-                  <div className="text-start text-white mt-8">
-                    <div className={`text-7xl font-sacramento`}>Who are you?</div>
+                  <div className="text-start ml-4 text-primaryPink mt-8">
+                    <div className={`text-3xl semimd:text-5xl lg:text-6xl font-rozhaOne`}>Who are you?</div>
                   </div> : <></>
                 }
-                <div className="ml-4 mt-4">
+                <div className="ml-4">
                   {Number.isInteger(user.age) ? 
                   <DisplayStat type={"number"} updating={"age"} edit={handleFormSubmit} options={ages} selection={true} title={"Age Range:"} stat={user.age}></DisplayStat>
                                   : <></>}
@@ -258,28 +268,33 @@ ironOptions);
               <></>
             }
           {/*To-Do List Stuff */}
-            <div className="text-3xl font-bold h-min pb-4 text-center bg-lightGreen px-4 py-2 rounded min-w-max mt-8 w-1/2 mx-auto">
+            <div className="text-3xl md:flex-row text-primaryPink font-bold h-min pb-4 text-center bg-lightGreen px-4 py-2 rounded min-w-max mt-8 w-1/2 mx-auto">
                 <div className="flex flex-col">
-                  <span className="font-playfair">To-Do List:</span>
-                  <span className="font-playfair text-xl">{(new Date()).now}</span>
+                  <span className="font-rozhaOne semi">To-Do List:</span>
+                  <span className="font-playfair secondary">{(new Date()).now}</span>
                 </div>
-                <div className="flex w-4/5 mx-auto flex-col text-lg text-gray-700 space-y-2 font-semibold">
+                <div className="flex w-4/5 mx-auto flex-col secondary text-primaryPink space-y-2 font-semibold">
+                  <div className="h-56 space-y-2 overflow-y-auto">
                     {todos.map((item, i) => (
-                        <div key={`todo${i}`} className="flex group px-2 py-1">
-                            <input checked={item.finished} onChange={e => markFinished(item, e.target.checked)} type="checkbox" className={`w-3 peer group h-3 my-auto mr-2 appearance-none bg-white checked:bg-gray-200 rounded ring-2 checked:ring-gray-200 ring-primaryPink`} /> 
-                            <span className={`peer-checked:text-gray-300`}>{item.item.trim().charAt(0).toUpperCase() + item.item.trim().slice(1, item.item.length)}</span>
-                            <FontAwesomeIcon onClick={()=>deleteTodo(item)} className="ml-auto cursor-pointer w-4 h-4 my-auto hover:text-red-500 hover:scale-110 transition duration-300 ease-in-out" icon={faXmark}></FontAwesomeIcon>
-                        </div>
-                    ))}
-                    {todos.length == 0 ? <div className="text-gray-400 flex flex-col text-sm"><FontAwesomeIcon className="mt-4 w-8 h-8 mx-auto text-black" icon={faPenNib}></FontAwesomeIcon><span className="text-sm w-3/4 text-center mx-auto mt-2 text-gray-400">Make your first todo today!</span></div> : <></>}
-                    <button disabled={isAddingTodo} onClick={() => setIsAddingTodo(true)} className="px-4 py-2 bg-primaryPink text-white mx-auto text-sm rounded disabled:bg-stone-200 hover:bg-rose-300 transition duration-300 ease-in-out">Make a New Todo</button>
-                    {isAddingTodo ? <div className="mt-6 flex flex-col">          
-                        <input type="text" max={30} className="border-b-2 mx-2 text-base bg-transparent outline-none text-black font-semibold" value={todoValue} onChange={e => setTodoValue(e.target.value)} />          
+                          <div key={`todo${i}`} className="flex group bg-primaryPink rounded text-white px-2 py-1">
+                              <input checked={item.finished} onChange={e => markFinished(item, e.target.checked)} type="checkbox" className={`w-3 peer group h-3 my-auto mr-2 appearance-none bg-white checked:bg-grayPink rounded ring-primaryPink`} /> 
+                              <span className={`peer-checked:text-unsaturatedPink`}>{item.item.trim().charAt(0).toUpperCase() + item.item.trim().slice(1, item.item.length)}</span>
+                              <FontAwesomeIcon onClick={()=>deleteTodo(item)} className="ml-auto cursor-pointer w-4 h-4 my-auto hover:scale-110 transition duration-300 ease-in-out" icon={faXmark}></FontAwesomeIcon>
+                          </div>
+                      ))}
+                  </div>
+                    {todos.length == 0 ? <div className="text-gray-400 flex flex-col text-sm"><FontAwesomeIcon className="mt-4 w-8 h-8 mx-auto text-grayPink" icon={faPenNib}></FontAwesomeIcon><span className="text-sm w-3/4 text-center mx-auto mt-2 text-grayPink">Make your first todo today!</span></div> : <></>}
+                    <button disabled={isAddingTodo} onClick={() => setIsAddingTodo(true)} className="px-4 py-2 bg-primaryPink text-white mx-auto text-sm rounded disabled:bg-stone-200 hover:bg-rose-400 transition duration-300 ease-in-out">Make a New Todo</button>
+                    {isAddingTodo ? <form onSubmit={(e) => {
+                          e.preventDefault()
+                          addTodo()
+                        }} className="mt-6 flex flex-col">          
+                        <input type="text" max={30} className="border-b-2 border-primaryPink mx-2 text-base bg-transparent outline-none text-primaryPink font-semibold" value={todoValue} onChange={e => setTodoValue(e.target.value)} />          
                         <div className="flex space-x-2 mx-auto">
-                            <button onClick={addTodo} className="px-4 py-2 mt-2 bg-blue-400 text-white text-sm rounded hover:bg-blue-500 transition duration-300 ease-in-out">Submit</button>
+                            <button onClick={addTodo} className="px-4 py-2 mt-2 bg-blue-400 text-white secondary rounded hover:bg-blue-500 transition duration-300 ease-in-out">{todoLabel}</button>
                             <button onClick={() => setIsAddingTodo(false)} className="px-4 py-2 mt-2 bg-red-400 text-white text-sm rounded hover:bg-rose-500 transition duration-300 ease-in-out">Cancel</button>
                         </div>
-                    </div>: <></>}
+                    </form>: <></>}
                 </div>
             </div>
           </div>

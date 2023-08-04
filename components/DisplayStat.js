@@ -65,12 +65,12 @@ export default function DisplayStat({title, updating, type, stat, personalTitle,
                 edit(obj)
             }}>
                 <div className="flex">
-                <label className="text-teal-100 text-xl mr-2 font-normal">{title}</label>
+                <label className="text-grayPink secondary mr-2 font-normal">{title}</label>
                 {
                     selection ? 
                     <>
                     <select
-                      className={`outline-none text-white font-bold text-xl bg-transparent border-b-2 border-white w-1/4`}
+                      className={`outline-none text-primaryPink font-bold secondary bg-transparent border-b-2 border-primaryPink w-1/4`}
                       onChange={(e) => {
                         setPureValue(e.target.value)
                         setStatistic(formatStat(e.target.value))
@@ -80,14 +80,14 @@ export default function DisplayStat({title, updating, type, stat, personalTitle,
                       {updating != "country" ? 
                       <>
                       {options.map((option, i) => (
-                        <option key={`option${i}`} className="text-black" value={i}>
+                        <option key={`option${i}`} className="text-primaryPink" value={i}>
                           {option}
                         </option>
                       ))}
                       </> : 
                       <>
                       {options.map((c, i) => (
-                        <option key={`option${i}`} className="text-black" value={c.code}>
+                        <option key={`option${i}`} className="text-primaryPink" value={c.code}>
                           {c.name}
                         </option>
                       ))}
@@ -95,7 +95,7 @@ export default function DisplayStat({title, updating, type, stat, personalTitle,
                     </select>
                     </> : 
                     <>
-                        <input type={type} className="appearance-none outline-none text-xl bg-transparent text-white font-bold border-b-2 border-white w-1/2" value={statistic} onChange={(e) => {
+                        <input type={type} className="appearance-none outline-none secondary bg-transparent text-primaryPink font-bold border-b-2 border-primaryPink w-1/2" value={statistic} onChange={(e) => {
                         setPureValue(e.target.value)
                         setStatistic(formatStat(e.target.value))
                     }} />
@@ -145,7 +145,7 @@ export default function DisplayStat({title, updating, type, stat, personalTitle,
                 {
                     selection && pureValue == personalTrigger ?
                     <>
-                        <input required min={0} placeholder="What's your defintion...?" onChange={(e)=>setDefinition(e.target.value)} className="outline-none appearance-none placeholder:text-lightTeal bg-transparent border-white text-white border-b-2" type="text" value={definition} />
+                        <input required min={0} placeholder="What's your defintion...?" onChange={(e)=>setDefinition(e.target.value)} className="outline-none appearance-none placeholder:text-lightTeal bg-transparent border-primaryPink text-primaryPink border-b-2" type="text" value={definition} />
                     </> : 
                     <>
                     </>
@@ -156,15 +156,15 @@ export default function DisplayStat({title, updating, type, stat, personalTitle,
         </> : 
         <>
         <div className="flex flex-col w-3/4">
-            <div className="text-xl text-white flex font-bold">
+            <div className="secondary text-primaryPink flex font-bold">
                 <span>
-                <span className="text-teal-100 mr-2 font-normal">{title}</span>{statistic}</span>
+                <span className="text-grayPink mr-2 font-normal">{title}</span>{statistic}</span>
                 <button onClick={() => setIsEditing(true)}>
-                <FontAwesomeIcon className="w-4 h-auto text-lightTeal cursor-pointer hover:text-white transition duration-300 ease-in-out my-auto ml-2" icon={faPencil}></FontAwesomeIcon>
+                <FontAwesomeIcon className="w-4 h-auto text-grayPink cursor-pointer hover:text-primaryPink transition duration-300 ease-in-out my-auto ml-2" icon={faPencil}></FontAwesomeIcon>
                 </button>
             </div>
                 { pureValue == personalTrigger ? 
-                <span className="text-white text-xl font-bold">{personalDefinition}</span> : <></> }
+                <span className="text-primaryPink secondary font-bold">{personalDefinition}</span> : <></> }
             
         
     </div>

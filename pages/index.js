@@ -10,7 +10,7 @@ import obtainSessionUser from "@/utils/obtainSessionUser";
 import Image from "next/image";
 import Link from "next/link";
 import ProductCard from "@/components/ProductCard";
-import { faClipboard } from "@fortawesome/free-solid-svg-icons";
+import { faClipboard, faSpinner } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 
@@ -51,6 +51,7 @@ export default function Page({ user }) {
 
   const [errorMessage, setErrorMessage] = useState(searchParams.get("message"))
   const [showDemographics, setShowDemographics] = useState(false)
+  const [verifying, setVerifying] = useState(false)
   const timeoutRef = useRef()
 
 
@@ -66,6 +67,7 @@ export default function Page({ user }) {
   }, [])
 
   const verifyEmail = async (email) => {
+    setVerifying(true)
     console.log("Verifying Email: " + email)
     console.log("Id sent: " + user._id)
     let data = await fetch("/api/verify", {
@@ -81,11 +83,11 @@ export default function Page({ user }) {
     console.log("Verification Date: ", data)
     if(data.success) {
       alert(`Just sent verification email to ${email}`)
-      return
     } else {
       alert("Something went wrong...")
-      return
     }
+    setVerifying(false)
+    return
   }
 
   const handleFormSubmit = async ({age, country, region, incomeBracket, raceEthnicity, personalRaceDefiniton, education, personalEducationDefinition, pregnancyStatus, email, username, password, trimester, daysIntoTrimester}) => {
@@ -129,6 +131,7 @@ export default function Page({ user }) {
     }).then(res => res.json())
     if(data.success) {
       alert("Successfully updated demographics")
+      setShowDemographics(false)
       router.push("/")
       return
     } else {
@@ -183,7 +186,10 @@ export default function Page({ user }) {
             user ?
             (!user.verified ?  
             <button className="font-semibold flex hover:bg-secondaryPink transition duration-300 ease-in-out bg-primaryPink text-white rounded px-4 py-4 secondary" onClick={()=>verifyEmail(user.email)}>
-              Verify Your Email <span><FontAwesomeIcon className="text-white my-auto ml-2" icon={faClipboard}></FontAwesomeIcon></span>
+              {!verifying ? "Verify Your Email" : <div className="flex">
+              <FontAwesomeIcon className="w-5 h-5 animate-spin text-pink-200 my-auto mr-2" icon={faSpinner}></FontAwesomeIcon>
+              Verifying
+              </div>} <span><FontAwesomeIcon className="text-white my-auto ml-2" icon={faClipboard}></FontAwesomeIcon></span>
             </button>
             : <></>) : null
           }
