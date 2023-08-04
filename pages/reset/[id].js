@@ -7,8 +7,9 @@ import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useRouter } from "next/router";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faSpinner } from "@fortawesome/free-solid-svg-icons";
+import { faSpinner, faXmark } from "@fortawesome/free-solid-svg-icons";
 import Spinner from "@/components/Spinner";
+import Link from 'next/link'
 
 export const getServerSideProps = withIronSessionSsr(async function ({
     req,
@@ -24,7 +25,7 @@ export const getServerSideProps = withIronSessionSsr(async function ({
   
   export default function Page({id}) {
     const router = useRouter()
-    const [isLoading, setIsLoading] = useState(false)
+    const [isLoading, setIsLoading] = useState(true)
     const [submitDisabled, setSubmitDisabled] = useState(false)
     const [loading, setLoading] = useState(false)
     const [confirmed, setConfirmed] = useState("")
@@ -33,17 +34,21 @@ export const getServerSideProps = withIronSessionSsr(async function ({
     const [user, setUser] = useState({})
 
     useEffect(()=>{
+      console.log("Loading Status: ", isLoading)
       async function verify() {
         console.log("Id: ", id)
         let data = await fetch("/api/reset/" + id).then(res => res.json())
         console.log("Date: ",)
         if(data.success) {
-            setIsLoading(false)
-            setUser(data.user)
+          setUser(data.user)
+          // setTimeout(()=>{
+          setIsLoading(false)
+          // }, 5000)
         } else {
             alert("Sorry this may be a wrong or expired code")
             router.push("/")
         }
+        console.log("Loading Status: ", isLoading)
       }
       verify()
     }, [])
@@ -78,34 +83,37 @@ export const getServerSideProps = withIronSessionSsr(async function ({
 
     return (
         <>
+        <Link href={"/"}>
+          <FontAwesomeIcon className="w-8 h-8 hover:text-unsaturatedPink duration-300 transition ease-in-out fixed cursor-pointer text-primaryPink top-4 right-4" icon={faXmark}></FontAwesomeIcon>
+        </Link>
         {
             isLoading ? 
             <div className="mt-16 flex flex-col space-y-10 w-min min-w-max mx-auto">
-                <FontAwesomeIcon className={`animate-spin w-20 h-20 mx-auto text-lightTeal`} icon={faSpinner}></FontAwesomeIcon>
-                <p className="text-7xl text-white animate-bounce font-sacramento text-center">Checking for Reset Code...</p>
+                <FontAwesomeIcon className={`animate-spin w-12 h-12 mx-auto text-unsaturatedPink`} icon={faSpinner}></FontAwesomeIcon>
+                <p className="text-xl md:text-3xl text-primaryPink animate-bounce font-sacramento text-center">Checking for Reset Code...</p>
             </div> : 
             <>
             <div
-              className={`text-4xl mt-48 font-bold mx-auto text-white text-center`}
+              className={`text-4xl mt-48 font-bold mx-auto text-primaryPink text-center`}
             >
-              <span className="text-3xl font-semibold text-teal-100">Hey</span>{" "}
+              <span className="text-3xl font-semibold text-grayPink">Hey</span>{" "}
               {user.username}
             </div>
-              <div className={`text-xl font-bold mx-auto text-white mt-2 text-center`}>
-                <span className="text-teal-100 font-semibold">Email: </span>{user.email}
+              <div className={`text-xl font-bold mx-auto text-primaryPink mt-2 text-center`}>
+                <span className="text-grayPink font-semibold">Email: </span>{user.email}
               </div>
-            <div className={`mt-2 w-5/12 bg-lightGreen mx-auto px-10 py-6 text-center rounded font-playfair`}>
-            <div className="text-2xl mx-auto font-bold">
+            <div className={`mt-2 w-11/12 md:w-5/12 mx-auto text-primaryPink px-10 py-6 text-center rounded font-playfair`}>
+            <div className="secondary xl:text-2xl mx-auto font-bold">
             Reset Your Password
             </div>
             <form onSubmit={(e) => {
               e.preventDefault()
               handleSubmit()
-            }} className='text-center w-full flex flex-col items-center'>
+            }} className='text-center secondary w-full flex flex-col items-center'>
                 <label htmlFor="" className="text-lg">Password:</label>
-                <input required onChange={e => setPassword(e.target.value)} value={password} type="text" className='border-b-2 bg-inherit outline-none w-1/2' />
+                <input required onChange={e => setPassword(e.target.value)} value={password} type="password" className='pb-0.5 border-b-2 border-primaryPink bg-inherit outline-none w-1/2' />
                 <label htmlFor="" className="text-lg">Confirm Password:</label>
-                <input required onChange={e => setConfirmed(e.target.value)} value={confirmed} type="text" className='border-b-2 bg-inherit outline-none w-1/2' />
+                <input required onChange={e => setConfirmed(e.target.value)} value={confirmed} type="password" className='pb-0.5 border-b-2 border-primaryPink bg-inherit outline-none w-1/2' />
                 {
                     confirmed.length > 0 && password.length > 0 ?
                     <>

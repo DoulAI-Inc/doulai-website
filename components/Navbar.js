@@ -38,7 +38,7 @@ export default function Navbar({user}) {
             }
             // const nav = document.getElementById("navbar")
             // console.log("Window: ", window.scrollY)
-            if((windowYPos >= offsetHeight + additional) || ((windowYPos >= original + additional) && windowYPos < original)) { //Y position is lower than this bar
+            if((windowYPos >= offsetHeight + additional) && (windowYPos > original)) { //Y position is lower than this bar
                 setHidden(true)
             } else {
                 setHidden(false)
@@ -57,7 +57,7 @@ export default function Navbar({user}) {
                 {user ? 
                 <>
                 {
-                    user.verified && user.verifiedPayment ?      
+                    user.verified ?      
                     <>
                     <Link className={`${hidden ? "cursor-default" : "cursor-pointer"} hover:text-unsaturatedPink transition duration-300 ease-in-out`} href={`/chat`}>Chat with Doula</Link>              
                     <Link className={`${hidden ? "cursor-default" : "cursor-pointer"} hover:text-unsaturatedPink transition duration-300 ease-in-out`} href={`/profile`}>Profile</Link>

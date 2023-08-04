@@ -4,6 +4,8 @@ import { useRouter } from 'next/router'
 import Spinner from '@/components/Spinner'
 import Link from 'next/link'
 import Modal from "react-modal"
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faXmark } from '@fortawesome/free-solid-svg-icons'
 
 export default function Page() {
   const router = useRouter()
@@ -75,24 +77,22 @@ export default function Page() {
   }
 
   return (
-    <div>
-      <Navbar></Navbar>
-        <div className="text-center text-white mt-32">
-            <div className="text-7xl font-sacramento">DoulAi</div>
-            <div className="text-xl w-1/4 mx-auto">Your comprehensive guide to a healthy pregnancy</div>
-        </div>
-        <div className={`mt-8 w-5/12 bg-lightGreen mx-auto px-10 py-6 text-center rounded font-playfair`}>
-            <div className="text-2xl mx-auto font-bold">
+    <div className='flex items-center h-screen'>
+      <Link href={"/"}>
+        <FontAwesomeIcon className="w-8 h-8 hover:text-unsaturatedPink duration-300 transition ease-in-out fixed cursor-pointer text-primaryPink top-4 right-4" icon={faXmark}></FontAwesomeIcon>
+      </Link>
+        <div className={`my-auto w-11/12 sm:w-5/12 bg-lightGreen mx-auto px-10 py-6 text-center rounded font-playfair`}>
+            <div className="primary text-primaryPink text-center font-antiqua mx-auto font-bold">
             Login
             </div>
             <form onSubmit={(e) => {
               e.preventDefault()
               handleSubmit()
-            }} className='text-center w-full flex flex-col items-center'>
+            }} className='text-center text-primaryPink w-full flex flex-col items-center'>
                 <label htmlFor="" className="text-lg">Username or Email:</label>
-                <input required onChange={e => setUsernameOrEmail(e.target.value)} value={usernameOrEmail} type="text" className='border-b-2 bg-inherit outline-none w-1/2' />
+                <input required onChange={e => setUsernameOrEmail(e.target.value)} value={usernameOrEmail} type="text" className='pb-0.5 border-b-2 border-primaryPink bg-inherit outline-none w-1/2' />
                 <label htmlFor="" className="text-lg">Password:</label>
-                <input required onChange={e => setPassword(e.target.value)} value={password} type="password" className='border-b-2 bg-inherit outline-none w-1/2' />
+                <input required onChange={e => setPassword(e.target.value)} value={password} type="password" className='pb-0.5 border-b-2 border-primaryPink bg-inherit outline-none w-1/2' />
                   <button disabled={submitDisabled} type='submit' className='px-4 flex py-2 text-white disabled:bg-primaryPink bg-pink-300 hover:bg-pink-400 transtion duration-300 ease-in-out rounded mt-2'>
                   {!loading ? "Submit" : <>
                       <div className='text-white mr-2 flex my-auto w-4 h-4'>
@@ -102,12 +102,15 @@ export default function Page() {
                       </>}
                   </button>
             </form>
+            <Link href={"/auth/signup"} onClick={() => setShowingModal(false)} className="mt-2 mb-4 text-primaryPink flex mx-auto w-min min-w-max font-sans cursor-pointer hover:scale-105 border-primaryPink border-b-0 hover:border-b-2 duration-300 ease-in-out transition font-bold">
+                Signup
+              </Link>
             <button disabled={forgotDisabled} onClick={() => {
               setShowingModal(true)
               setForgotDisabled(true)
               setForgotLoading(true)
             }}>
-              <div className="mt-2  text-rose-400 flex mx-auto w-min min-w-max font-sans cursor-pointer hover:scale-105 hover:border-primaryPink hover:border-b-2 duration-300 ease-in-out transition font-bold">
+              <div className="mt-2  text-primaryPink flex mx-auto w-min min-w-max font-sans cursor-pointer hover:scale-105 border-primaryPink border-b-0 hover:border-b-2 duration-300 ease-in-out transition font-bold">
               {!forgotLoading ? "Forgot Password?" : <div className='text-primaryPink flex'>
                     <div className='text-primaryPink mr-2 flex my-auto w-4 h-4'>
                         <Spinner></Spinner>
@@ -133,12 +136,12 @@ export default function Page() {
           <form onSubmit={(e) => {
             e.preventDefault()
             forgotPassword()
-          }} className='bg-lightGreen flex flex-col px-4 py-4 w-1/4 text-center rounded mt-48 mx-auto' action="">
-            <p className="text-xl font-bold">
+          }} className='bg-lightEarth text-primaryPink flex flex-col px-4 py-4 w-1/4 text-center rounded mt-48 mx-auto' action="">
+            <p className="secondary font-bold">
               Email:
             </p>
             <label htmlFor="" className="text-lg">Username or Email:</label>
-            <input required onChange={e => setForgotEmail(e.target.value)} value={forgotEmail} type="text" className='mx-auto border-b-2 text-center bg-inherit outline-none w-1/2 border-primaryPink' />
+            <input required onChange={e => setForgotEmail(e.target.value)} value={forgotEmail} type="email" className='mx-auto border-b-2 text-center bg-inherit outline-none w-1/2 border-primaryPink' />
             <div className="flex w-min min-w-max gap-2 mx-auto">
               <button className='bg-pink-300 hover:bg-pink-400 duration-300 ease-in-out transition text-white px-2 py-1 mx-auto w-min rounded mt-4' type="submit">
               {!loadingReset ? "Submit" : <div className='text-white flex'>

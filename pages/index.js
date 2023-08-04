@@ -8,6 +8,10 @@ import { redirect, useSearchParams } from 'next/navigation'
 import DemographicsForm from "@/components/DemographicsForm";
 import obtainSessionUser from "@/utils/obtainSessionUser";
 import Image from "next/image";
+import Link from "next/link";
+import ProductCard from "@/components/ProductCard";
+import { faClipboard } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 
 export const getServerSideProps = withIronSessionSsr(async function ({
@@ -141,44 +145,64 @@ export default function Page({ user }) {
     }
   }
 
+  console.log("Has All Demographics: ", hasAllDemographics)
+
   const firstBanner = "https://images.unsplash.com/photo-1431263154979-0982327fccbb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=870&q=80"
 
   return (
     <div> 
       <Navbar user={user}></Navbar>
-      <div style={{backgroundImage: `url(${firstBanner})`}} className={`h-screen flex text-start bg-cover bg-fixed`}>
-          <div className="flex flex-col align-middle mt-36 ml-36 text-[5rem] text-white font-antiqua w-1/2">
+      <div style={{backgroundImage: `url(${firstBanner})`}} className={` h-80 sm:h-96 lg:h-[500px] xl:h-[600px] flex text-start bg-center bg-cover bg-fixed`}>
+          <div className="flex flex-col align-middle mt-10 sm:mt-20 text-center sm:text-start mx-auto sm:ml-16 lg:ml-24 xl:ml-36 primary xl:text-8xl text-white font-antiqua w-5/6 sm:w-2/3 xl:w-3/4">
             The Future of Maternal Healthcare is Here. Experience Health and Wellness with DoulAI.
-            <span className="text-xl font-questrial">
+            <span className="secondary font-questrial">
               SELF-SERVICING MATERNAL CARE APPLICATION
             </span>
           </div>
           <span >
           </span>
       </div>
-      <div className="text-center h-screen text-primaryPink mt-16">
-        <div className="text-2xl font-sans">Our Features</div>
-        <div className="text-7xl font-antiqua font-semibold w-1/2 mx-auto">
+      <div className="text-center text-primaryPink mt-16">
+        <div className="secondary font-sans">Our Features</div>
+        <div className=" primary font-antiqua font-semibold w-1/2 mx-auto">
         Affordable. Accurate. Accessible.
         </div>
-        <div className="flex">
-          <Image className=" w-5 h-auto" width={100} height={100} href={"https://static.wixstatic.com/media/2e812c_fa3a0943b9a642549d10a25775b4ae01~mv2.png/v1/crop/x_70,y_0,w_699,h_829/fill/w_513,h_608,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/blogs.png"}></Image>
+        <div className="mt-8 mx-auto gap-2 flex flex-col md:flex-row justify-between w-4/5">
+          <ProductCard user={user} title={"Blogs"} link={"/blogs"} image={"blogs.jpg"} />
+          <ProductCard user={user} title={"Task List"} link={"/profile"} image={"tasklist.jpg"} />
+          <ProductCard user={user} title={"Chatbot"} link={"/chat"} image={"chatbot.jpg"} />
         </div>
-        {
-          user ?
-          (!user.verified ?        
-          <div className="py-2 bg-gray-100 rounded px-4 mt-4 w-min min-w-max mx-auto">
-            <div className="text-primaryPink font-semibold">{`You're email is unverified`}</div>
-            <button className="bg-primaryPink text-white mt-2 hover:bg-secondaryPink duration-300 transiton ease-in-out px-2 py-1 rounded" onClick={()=>verifyEmail(user.email)}>
-              Click Here to Verify
-            </button>
+        <div className="my-48">
+          <div className="secondary font-sans">Here at DoulAi, We Believe That</div>
+          <div className="primary font-antiqua w-full sm:w-1/2 mx-auto">
+            The power of support transforms pregnancy challenges into achievable milestones.
           </div>
-          : <></>) : null
-        }
+        </div>
+        <div className="fixed bottom-2 right-2 flex gap-2">
+          {
+            user ?
+            (!user.verified ?  
+            <button className="font-semibold flex hover:bg-secondaryPink transition duration-300 ease-in-out bg-primaryPink text-white rounded px-4 py-4 secondary" onClick={()=>verifyEmail(user.email)}>
+              Verify Your Email <span><FontAwesomeIcon className="text-white my-auto ml-2" icon={faClipboard}></FontAwesomeIcon></span>
+            </button>
+            : <></>) : null
+          }
+          {
+            ((user && !hasAllDemographics) || (!user)) && !showDemographics ?
+            <button className="font-semibold flex hover:bg-secondaryPink transition duration-300 ease-in-out bg-primaryPink text-white rounded px-4 py-4 secondary" onClick={() => setShowDemographics(true)}>
+              Begin Your Questionnaire <span><FontAwesomeIcon className="text-white my-auto ml-2" icon={faClipboard}></FontAwesomeIcon></span>
+            </button> : <></>
+          }
+        </div>
       </div>
+      {
+        showDemographics ?
+        <DemographicsForm includeSignup={user == null || typeof user == "undefined"} setShowDemographics={setShowDemographics} handleFormSubmit={handleFormSubmit} user={user}/>
+        : <></>
+      }
       {user ? (
         <>
-          <div
+          {/* <div
             className={`text-4xl font-bold mx-auto text-white text-center mt-8`}
           >
             <span className="text-3xl font-semibold text-teal-100">Hey</span>{" "}
@@ -186,8 +210,8 @@ export default function Page({ user }) {
           </div>
             <div className={`text-xl font-bold mx-auto text-white mt-2 text-center`}>
               <span className="text-teal-100 font-semibold">Email: </span>{user.email}
-            </div>
-          {
+            </div> */}
+          {/* {
             !user.verifiedPayment ? 
             <div className="px-2 py-2 w-1/4 rounded mx-auto bg-lightGreen my-4">
               <p className="text-black text-center font-playfair text-2xl py-4 font-bold">
@@ -195,35 +219,35 @@ export default function Page({ user }) {
               </p>
             </div> :
             <></>
-          }
-          {
+          } */}
+          {/* {
             showDemographics ? 
             <>
-              {!hasAllDemographics ? <DemographicsForm handleFormSubmit={handleFormSubmit} user={user} includeSignup={false}/>
+              {!hasAllDemographics ? <DemographicsForm setShowDemographics={setShowDemographics} handleFormSubmit={handleFormSubmit} user={user} includeSignup={false}/>
               : <></>}
             </>
             : 
             <>
             {
               !hasAllDemographics ? 
-              <div onClick={() => setShowDemographics(true)} className="px-2 py-1 bg-lightGreen my-4 font-playfair w-min min-w-max mx-auto rounded text-black hover:scale-105 duration-300 ease-in-out transition cursor-pointer">
-                Ready to begin your questionnaire?
-              </div>
+              <button className="font-semibold flex hover:bg-secondaryPink transition duration-300 ease-in-out bg-primaryPink text-white rounded px-4 py-4 fixed bottom-2 right-2 secondary" onClick={() => setShowDemographics(true)}>
+                Begin Your Questionnaire <span><FontAwesomeIcon className="text-white my-auto ml-2" icon={faClipboard}></FontAwesomeIcon></span>
+              </button>
               : <></>
             }
             </>
-          }
+          } */}
         </>
       ) : (
       <>
-      {
+      {/* {
         showDemographics ?     
-         <DemographicsForm handleFormSubmit={handleFormSubmit} includeSignup={true} user={null}/>
+         <DemographicsForm setShowDemographics={setShowDemographics} handleFormSubmit={handleFormSubmit} includeSignup={true} user={null}/>
         : 
-        <div onClick={() => setShowDemographics(true)} className="px-2 py-1 bg-gray-100 my-4 font-playfair w-min min-w-max mx-auto rounded text-primaryPink hover:scale-105 duration-300 ease-in-out transition cursor-pointer">
-          Ready to begin your questionnaire?
-        </div>
-      }
+        <button className="font-semibold flex hover:bg-secondaryPink transition duration-300 ease-in-out bg-primaryPink text-white rounded px-4 py-4 fixed bottom-2 right-2 secondary" onClick={() => setShowDemographics(true)}>
+          Begin Your Questionnaire <span><FontAwesomeIcon className="text-white my-auto ml-2" icon={faClipboard}></FontAwesomeIcon></span>
+        </button>
+      } */}
       </>
       )}
     </div>

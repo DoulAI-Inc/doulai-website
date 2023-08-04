@@ -241,7 +241,7 @@ export async function deleteTokenFor(user_id) {
 
 export async function createUser(user) {
   if(!user.password || !user.email || !user.username) {
-    console.log("Missing require d fields")
+    console.log("Missing required fields")
     return {success: false, error: "MIssing required fields"}
   }
   let { salt, key } = await encryptPassword(user.password)

@@ -17,9 +17,11 @@ module.exports = {
         "secondaryPink": "#e592b4",
         "tertiaryPink": "#e6b7d0",
         "unsaturatedPink": "#f8edf3",
+        "grayPink": "#f5d0e4",
         "lightPink": "#fffaf6",
         "primaryEarth": "#bcb5ab",
         "unsaturatedEarth": "#f5f2ef",
+        "unsaturatedDarkEarth": "#f5f3f0",
         "lightEarth": "#faf9f0"
       },
       backgroundImage: {
