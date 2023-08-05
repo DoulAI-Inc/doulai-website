@@ -31,9 +31,9 @@ const userSchema = new mongoose.Schema({
   trimester: Number,
   daysIntoTrimester: Number,
   deliveryDate: Date,
-  openAiSessions: {
-    type: Number,
-    default: 0
+  openAiSession: {
+    type: Boolean,
+    default: false
   },
   todos: [
     {item: String, finished: Boolean}
@@ -124,33 +124,33 @@ export async function changePasswordOf(_id, password) {
   return updated
 }
 
-export async function getUserAiSessions(user_id) {
-  let openSessions = (await User.findOne({user_id})).openAiSessions
-  if(!openSessions) {
-    setAiSessions(user_id, 0)
-    openSessions = 0
+export async function getUserAiSession(user_id) {
+  let openSession = (await User.findOne({user_id})).openAiSession
+  if(!openSession || !(typeof openSession === "boolean")) {
+    await setAiSession(user_id, false)
+    return false
   }
-  return openSessions
+  return openSession
 }
 
-export async function setAiSessions(user_id, sessions) {
-  console.log("Setting sessions to: " + sessions)
+export async function setAiSession(user_id, status) {
+  console.log("OpenAi Session? " + status)
   let updated = await User.findOneAndUpdate({user_id}, {
     $set: {
-      openAiSessions: sessions
+      openAiSession: status
     }
   }, {
     new: true
   })
   return updated
 }
-export async function getGptHistory(user_id) {
-  let gptHistory = await GptHistory.findOne({user_id})
+export async function getGptHistory(_id) {
+  let gptHistory = await GptHistory.findOne({user_id: _id})
   return gptHistory
 }
 
-export async function deleteGptHistory(user_id) {
-  await GptHistory.deleteOne({user_id})
+export async function deleteGptHistory(_id) {
+  await GptHistory.deleteOne({user_id: _id})
 }
 
 export async function createGptHistory(user_id, name, content) {

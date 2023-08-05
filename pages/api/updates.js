@@ -51,6 +51,6 @@ async function handler(req, res) {
         req.session.user = obtainSessionUser(curr)
         await req.session.save()
     }
-    console.log("Session User Now: ", req.session.user)
+    // console.log("Session User Now: ", req.session.user)
     return res.send({success: true})
 }

@@ -110,7 +110,7 @@ export default function Page() {
               setForgotDisabled(true)
               setForgotLoading(true)
             }}>
-              <div className="mt-2  text-primaryPink flex mx-auto w-min min-w-max font-sans cursor-pointer hover:scale-105 border-primaryPink border-b-0 hover:border-b-2 duration-300 ease-in-out transition font-bold">
+              <div className="mt-2 text-primaryPink flex mx-auto w-min min-w-max font-sans cursor-pointer hover:scale-105 border-primaryPink border-b-0 hover:border-b-2 duration-300 ease-in-out transition font-bold">
               {!forgotLoading ? "Forgot Password?" : <div className='text-primaryPink flex'>
                     <div className='text-primaryPink mr-2 flex my-auto w-4 h-4'>
                         <Spinner></Spinner>

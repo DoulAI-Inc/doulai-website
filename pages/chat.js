@@ -1,7 +1,7 @@
 import Navbar from "@/components/Navbar";
 import { withIronSessionSsr } from "iron-session/next";
 import { ironOptions } from "@/utils/ironConfig";
-import { checkForUser, connectMongo, getGptHistory, getUserAiSessions, setAiSessions } from "@/utils/api";
+import { checkForUser, connectMongo, getGptHistory, getUserAiSession, getUserAiSessions, setAiSession, setAiSessions } from "@/utils/api";
 import { useEffect, useState } from "react";
 import {
   ages,
@@ -12,63 +12,52 @@ import {
   raceEthnicities,
 } from "@/utils/demographics";
 import { useRouter } from "next/router";
-import { faSpinner } from "@fortawesome/free-solid-svg-icons";
+import { faSpinner, faXmark } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Image from "next/image";
 
 import Aos from "aos";
 import 'aos/dist/aos.css';
 import Spinner from "@/components/Spinner";
+import Link from "next/link";
 
 
 
-export const getServerSideProps = withIronSessionSsr(async function ({
-  req,
-  res,
-}) {
-  await connectMongo()
+// export const getServerSideProps = withIronSessionSsr(async function ({
+//   req,
+//   res,
+// }) {
+//   await connectMongo()
 
-  // if(user) {
-  //   delete user.key
-  //   delete user.salt
-  //   console.log("User: ", user)
-  //   console.log("Key: " + user.keys)
-  //   req.session.user = user
-  //   await req.session.save()
-  // }
-  if(!req.session.user || req.session.user === undefined || !req.session.user.verified) {
-    return {
-      redirect: {
-        destination: '/',
-        permanent: true,
-      },
-    }
-  } 
+//   if(!req.session.user || req.session.user === undefined || !req.session.user.verified) {
+//     return {
+//       redirect: {
+//         destination: '/',
+//         permanent: true,
+//       },
+//     }
+//   } 
   
-  let sessions = await getUserAiSessions(req.session.user.user_id)
-  console.log("GPT Sessions: ", sessions)
+//   let hasSession = await getUserAiSession(req.session.user.user_id)
+//   console.log("GPT Session? ", hasSession)
 
-  if(sessions > 0) {
-    return { props: { issue: 0 }}  
-  }
+//   if(hasSession) {
+//     return { props: { issue: 0 }}  
+//   }
 
-  sessions++
+//   await setAiSession(req.session.user.user_id, true)
 
-  console.log("GPT Sessions Now: ", sessions)
+//   await connectMongo();
+//   let user = await checkForUser(req.session.user.username);
+//   console.log("Session User in Chatbot: ", user)
+//   let gptHistory = await getGptHistory(user._id)
 
-  await setAiSessions(req.session.user.user_id, sessions)
+//   // console.log("Session User: ", req.session.user);
+//   return { props: { openSession: hasSession, gptHistory: JSON.parse(JSON.stringify(gptHistory)), user: req.session.user ?? null } };
+// },
+// ironOptions);
 
-  await connectMongo();
-  let user = await checkForUser(req.session.user.username);
-  console.log("Session User in Chatbot: ", user)
-  let gptHistory = await getGptHistory(user._id)
-
-  // console.log("Session User: ", req.session.user);
-  return { props: { sessions: sessions ?? 0, gptHistory: JSON.parse(JSON.stringify(gptHistory)), user: req.session.user ?? null } };
-},
-ironOptions);
-
-export default function Page({ sessions, user, gptHistory, issue }) {
+export default function Page({ user, gptHistory, issue }) {
   const router = useRouter()
 
   const [query, setQuery] = useState("")
@@ -76,49 +65,29 @@ export default function Page({ sessions, user, gptHistory, issue }) {
   const [queriesAndResponses, setQueriesAndResponses] = useState([])
   const [isOpen, setIsOpen] = useState(true)
   const [loadingPast, setLoadingPast] = useState(false)
-  const [errorMessage, setErrorMessage] = useState()
+  const [errorMessage, setErrorMessage] = useState("Thinking...")
 
   
 
   useEffect(()=>{
     let setRouterEvent = false
-    console.log("Session Count: ", sessions)
-    const leaveFunc = async (e) => {
-      await fetch("/api/sessions/set", {
-        method: "POST",
-        headers: {
-          "Content-Type" : "application/json"
-        },
-        body: JSON.stringify({
-          user_id: user.user_id,
-          sessions: sessions - 1
-        })
-      })
-    }
-    
-    const leaveBrowserFunc = async (e) => {
-      e.preventDefault()
-      e.returnValue = ""
-      await fetch("/api/sessions/set", {
-        method: "POST",
-        headers: {
-          "Content-Type" : "application/json"
-        },
-        body: JSON.stringify({
-          user_id: user.user_id,
-          sessions: sessions - 1
-        })
-      })
-      return
-    }
+    const checkSessions = async () => {
+      let open = await fetch("/api/sessions").then(res => res.json())
+      open = open.openSession
+      console.log("Previous is Open: ", open)
+      
 
-    if(issue == 0) {
+    if(open) {
       setErrorMessage("You can only have the chatbot open in one window at a time")
       setTimeout(() => {
         router.push("/")
       }, 1500)
     } else {
+      console.log("No others")
+      setErrorMessage(null)
       console.log("User: ", user)
+      let gptHistory = (await fetch("/api/chatbot/history").then(res => res.json())).gptHistory
+      console.log("History: ", gptHistory)
       if(gptHistory) {
         setQueriesAndResponses([])
         setLoadingPast(true)
@@ -135,6 +104,50 @@ export default function Page({ sessions, user, gptHistory, issue }) {
           setLoadingPast(false)
         }, 2500)
       }
+      let stat = await fetch("/api/sessions", {
+        method: "POST",
+        headers: {
+          "Content-Type" : "application/json"
+        },
+        body: JSON.stringify({
+          status: true
+        })
+      }).then(res => res.json())
+      console.log("Stat Success: ", stat.success)
+      if(!stat.success) {
+        setErrorMessage("Something went wrong, try again soon")
+        setTimeout(() => {
+          router.push("/")
+        }, 1500)
+      }
+    }
+    // console.log("Session Open? ", openSession)
+    const leaveFunc = async (e) => {
+      await fetch("/api/sessions", {
+        method: "POST",
+        headers: {
+          "Content-Type" : "application/json"
+        },
+        body: JSON.stringify({
+          status: false
+        })
+      })
+    }
+    
+    const leaveBrowserFunc = async (e) => {
+      e.preventDefault()
+      e.returnValue = ""
+      await fetch("/api/sessions/set", {
+        method: "POST",
+        headers: {
+          "Content-Type" : "application/json"
+        },
+        body: JSON.stringify({
+          status: false
+        })
+      })
+      return
+    }
       
       window.onbeforeunload = leaveBrowserFunc
   
@@ -143,10 +156,10 @@ export default function Page({ sessions, user, gptHistory, issue }) {
   
       Aos.init()
     }
-
+    checkSessions()
     return () => {
-      if(setRouterEvent) router.events.off('routeChangeStart', leaveFunc);
-      window.removeEventListener("beforeunload", leaveBrowserFunc)
+      if(typeof leaveFunc != "undefined" && leaveFunc) router.events.off('routeChangeStart', leaveFunc);
+      if(typeof leaveBrowserFunc != "undefined" && leaveBrowserFunc) window.removeEventListener("beforeunload", leaveBrowserFunc)
     }
   }, [])
 
@@ -191,24 +204,26 @@ export default function Page({ sessions, user, gptHistory, issue }) {
   console.log("User: ", user);
 
   return (
-    <div>
+    <div className="h-screen !bg-lightEarth justify-center items-center px-4 flex">
+    <Link href={"/"}>
+      <FontAwesomeIcon className="w-8 h-8 hover:text-unsaturatedPink duration-300 transition ease-in-out fixed cursor-pointer text-primaryPink top-4 right-4" icon={faXmark}></FontAwesomeIcon>
+    </Link>
     {
       errorMessage ?
-      <div className="px-4 flex text-xl py-2 mt-36 font-semibold bg-white text-rose-300 w-min min-w-max mx-auto rounded">
-        <div className="text-rose-200 mr-4 w-8 h-8 my-auto">
+      <div className="px-4 flex text-xl py-2 font-semibold bg-white text-primaryPink w-min min-w-max mx-auto rounded">
+        <div className="text-grayPink mr-4 w-8 h-8 my-auto">
           <Spinner></Spinner>
         </div> {errorMessage}
       </div> : 
     <div>
-      <Navbar user={user}></Navbar>
-      <div className="text-center text-white mt-4">
-        <div className="text-3xl font-sacramento">DoulAi</div>
-        <div className="text-base font-semibold w-1/4 mx-auto text-teal-100">
+      <div className="text-center mt-24 mx-auto w-5/6 sm:w-min min-w-max text-primaryPink sm:mt-4">
+        <div className="semi font-rozhaOne">DoulAi</div>
+        <div className="secondary font-semibold mx-auto text-grayPink">
           Your comprehensive guide to a healthy pregnancy
         </div>
         {
           queriesAndResponses.length > 0 ? 
-          <div className="flex py-6 w-2/3 mt-4 flex-col-reverse h-[400px] masked-overflow overflow-y-auto px-2 space-y-8 mx-auto break-words">
+          <div className="flex py-6 w-72 sm:w-[400px] md:w-[500px] lg:w-[750px] mt-12 sm:mt-4 flex-col-reverse h-[400px] masked-overflow overflow-y-auto px-3 space-y-8 mx-auto break-words">
             {/* Newest additions are first and we want them to appear at the bottom, hence the flex-col-reverse, */}
             {queriesAndResponses.map((obj, i) => (
               <>
@@ -219,11 +234,11 @@ export default function Page({ sessions, user, gptHistory, issue }) {
                         obj.role == "assistant" ? 
                         <div className="absolute top-2 -left-2 z-10 flex">
                           <Image src="/femaleDoctor.jpg" width={40} height={40} className="w-10 h-10 rounded-full" alt="" />
-                          <span className="my-auto ml-2 font-semibold bg-black/25 px-2 rounded">Dr. Folabi</span>
+                          <span className="my-auto ml-2 font-semibold text-white bg-black/25 px-2 rounded">Dr. Folabi</span>
                         </div>
                         : <></>
                       }
-                    <div key={`textbox${i}`} className={`p-6 mt-6 h-max max-h-max text-sm w-2/3 break-words rounded ${obj.role == "user" ? "text-start ml-auto bg-blue-400" : "text-start mr-auto bg-primaryPink"}`}>
+                    <div key={`textbox${i}`} className={`p-6 mt-6 text-start h-max max-h-max text-sm w-2/3 break-words rounded ${obj.role == "user" ? " ml-auto text-white bg-primaryPink" : " mr-auto bg-white text-primaryPink font-semibold"}`}>
                       {obj.content}
                     </div>
                   </div>
@@ -239,15 +254,15 @@ export default function Page({ sessions, user, gptHistory, issue }) {
           loadingPast ? 
           <>
           <div className="my-24 flex flex-col space-y-10 w-min min-w-max mx-auto">
-            <FontAwesomeIcon className={`animate-spin w-8 h-8 mx-auto text-lightTeal`} icon={faSpinner}></FontAwesomeIcon>
-            <p className="text-3xl text-white animate-bounce font-sacramento text-center">Loading Past Messages...</p>
+            <FontAwesomeIcon className={`animate-spin w-8 h-8 mx-auto text-grayPink`} icon={faSpinner}></FontAwesomeIcon>
+            <p className="semi text-primaryPink animate-bounce font-sacramento text-center">Loading Past Messages...</p>
           </div>
           </>
           :
           <>
           {
             queriesAndResponses.length == 0 ? <>
-            <p className="text-xl text-teal-100 my-24">
+            <p className="text-xl text-grayPink my-24">
               Start your conversation now...
             </p>
             </>: <></>
@@ -256,7 +271,7 @@ export default function Page({ sessions, user, gptHistory, issue }) {
         }
         <div className="text-center py-2 w-full bg-blend-saturation">
           <div className="w-min min-w-max mx-auto mb-4">
-            <p className="text-4xl font-sacramento text-white">
+            <p className="text-4xl font-rozhaOne text-primaryPink">
                 Ask anything:
             </p>
             <form onSubmit={e => {
@@ -265,8 +280,8 @@ export default function Page({ sessions, user, gptHistory, issue }) {
                     submitQuery()
                 }
             }} action="" className="space-y-4">
-                <input onChange={e=>setQuery(e.target.value)} value={query} type="text" className="w-3/4 px-2 py-1 text-white mx-auto appearance-none outline-none border-white bg-transparent border-b-2" />
-                <button disabled={loading} type="submit" className="px-2 text-white flex justify-center disabled:bg-transparent w-1/2 mx-auto py-1 bg-rose-500/25 hover:bg-rose-500/50 transition duration-300 ease-in-out rounded">
+                <input min={1} onChange={e=>setQuery(e.target.value)} value={query} type="text" className="w-3/4 px-2 py-1 text-primaryPink mx-auto appearance-none outline-none border-primaryPink bg-transparent border-b-2" />
+                <button disabled={loading} type="submit" className={`px-2 ${!loading ? "text-white" : "text-primaryPink"} flex justify-center disabled:bg-transparent w-1/2 mx-auto py-1 bg-primaryPink hover:bg-rose-400 transition duration-300 ease-in-out rounded`}>
                     <FontAwesomeIcon className={`${loading ? "animate-spin" : "hidden"} mr-2 w-3 h-3 my-auto`} icon={faSpinner}></FontAwesomeIcon>
                     {loading ? "Thinking..." : "Send"}
                 </button>
