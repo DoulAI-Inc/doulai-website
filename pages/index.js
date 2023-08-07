@@ -194,10 +194,10 @@ export default function Page({ user }) {
             : <></>) : null
           }
           {
-            ((user && !hasAllDemographics) || (!user)) && !showDemographics ?
+            user ? ((user && !hasAllDemographics) || (!user)) && !showDemographics ?
             <button className="font-semibold flex hover:bg-secondaryPink transition duration-300 ease-in-out bg-primaryPink text-white rounded px-4 py-4 secondary" onClick={() => setShowDemographics(true)}>
               Begin Your Questionnaire <span><FontAwesomeIcon className="text-white my-auto ml-2" icon={faClipboard}></FontAwesomeIcon></span>
-            </button> : <></>
+            </button> : <></> : null
           }
         </div>
       </div>

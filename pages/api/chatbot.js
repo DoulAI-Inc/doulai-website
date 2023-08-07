@@ -7,7 +7,7 @@ import { OpenaiBot, openAiBot } from "@/utils/gpt";
 export default withIronSessionApiRoute(handler, ironOptions)
 
 async function handler(req, res) {
-    //TODO: Add messsage history unique to user
+    //TODO: Refine chatGPT messags with specific system message, personality message, demographisc message, and standard messages
     //TODO: Add separate tabs like with ChatGPT
     try {
         await connectMongo()
@@ -29,7 +29,7 @@ async function handler(req, res) {
         let response = await openAiBot.question(query)
     
         //We have user and assistant roles
-        let messagesToSave = openAiBot.messages.slice(0, 50)
+        let messagesToSave = openAiBot.messages.slice(0, 25)
         console.log("Messages: ", messagesToSave) //obtains the 50 responses we'll be saving
         await addToGptHistorySection(user._id, 0, null, messagesToSave)
         //Need to add some error handling

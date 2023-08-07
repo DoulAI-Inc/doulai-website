@@ -102,7 +102,7 @@ export default function Page() {
                       </>}
                   </button>
             </form>
-            <Link href={"/auth/signup"} onClick={() => setShowingModal(false)} className="mt-2 mb-4 text-primaryPink flex mx-auto w-min min-w-max font-sans cursor-pointer hover:scale-105 border-primaryPink border-b-0 hover:border-b-2 duration-300 ease-in-out transition font-bold">
+            <Link href={"/auth/signup"} onClick={() => setShowingModal(false)} className="text-grayPink flex mx-auto w-min min-w-max font-sans cursor-pointer hover:text-primaryPink duration-300 ease-in-out transition font-bold">
                 Signup
               </Link>
             <button disabled={forgotDisabled} onClick={() => {

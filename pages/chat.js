@@ -2,7 +2,7 @@ import Navbar from "@/components/Navbar";
 import { withIronSessionSsr } from "iron-session/next";
 import { ironOptions } from "@/utils/ironConfig";
 import { checkForUser, connectMongo, getGptHistory, getUserAiSession, getUserAiSessions, setAiSession, setAiSessions } from "@/utils/api";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ages,
   countries,
@@ -22,6 +22,41 @@ import Spinner from "@/components/Spinner";
 import Link from "next/link";
 
 
+export const getServerSideProps = withIronSessionSsr(async function ({
+  req,
+  res,
+}) {
+  await connectMongo();
+  let user = null;
+  // if(user) {
+  //   delete user.key
+  //   delete user.salt
+  //   console.log("User: ", user)
+  //   console.log("Key: " + user.keys)
+  //   req.session.user = user
+  //   await req.session.save()
+  // }
+  console.log("Session User in Profile View: ", req.session.user);
+  console.log(`Undefined ${req.session.user === undefined}`)
+  if(!req.session.user?.verified) {
+    return {
+      redirect: {
+        destination: '/?reasonKicked=You can\'t access your profile until you verify your email',
+        permanent: true,
+      },
+    }
+  }
+  if(!req.session.user || req.session.user === undefined || !req.session.user.verified) {
+    return {
+      redirect: {
+        destination: '/',
+        permanent: true,
+      },
+    }
+  } 
+  return { props: { user: req.session.user ?? null } };
+},
+ironOptions);
 
 // export const getServerSideProps = withIronSessionSsr(async function ({
 //   req,
@@ -65,7 +100,9 @@ export default function Page({ user, gptHistory, issue }) {
   const [queriesAndResponses, setQueriesAndResponses] = useState([])
   const [isOpen, setIsOpen] = useState(true)
   const [loadingPast, setLoadingPast] = useState(false)
-  const [errorMessage, setErrorMessage] = useState("Thinking...")
+  const [errorMessage, setErrorMessage] = useState("Loading...")
+
+  const timeoutRef = useRef()
 
   
 
@@ -156,7 +193,11 @@ export default function Page({ user, gptHistory, issue }) {
   
       Aos.init()
     }
-    checkSessions()
+
+    timeoutRef.current = setTimeout(() => {
+      checkSessions()
+    }, 1000)
+
     return () => {
       if(typeof leaveFunc != "undefined" && leaveFunc) router.events.off('routeChangeStart', leaveFunc);
       if(typeof leaveBrowserFunc != "undefined" && leaveBrowserFunc) window.removeEventListener("beforeunload", leaveBrowserFunc)

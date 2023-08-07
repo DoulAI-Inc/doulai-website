@@ -1,5 +1,5 @@
 export const cookieName = "doulai";
-export const cookiePassword = "MvNMDTwaVbRT5cbPQL6HgnxCCNRQXR5w";
+export const cookiePassword = "GerNhYoBnPvTQZpiL4hJ4JY5CZU1ZvB7";
 
 export const ironOptions = {
   cookieName: cookieName,

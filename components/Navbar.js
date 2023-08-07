@@ -49,7 +49,7 @@ export default function Navbar({user}) {
     return (
         <div id="navbar" className={`w-full top-0 sticky h-min ${hidden ? "opacity-0" : "opacity-100"} transition duration-300 ease-in-out flex px-10 py-8 bg-white justify-between text-primaryPink`}>
             <Link href={"/"} className={`${hidden ? "cursor-default" : "cursor-pointer"} text-6xl font-rozhaOne`}>
-                DoulAi
+                DoulAI
             </Link>
             <div className={`flex gap-4 text-lg font-semibold text-primaryPink items-center`}>
                 <Link className={`${hidden ? "cursor-default" : "cursor-pointer"} hover:text-unsaturatedPink transition duration-300 ease-in-out`} href={`/`}>Home</Link>
@@ -59,7 +59,9 @@ export default function Navbar({user}) {
                 {
                     user.verified ?      
                     <>
-                    <Link className={`${hidden ? "cursor-default" : "cursor-pointer"} hover:text-unsaturatedPink transition duration-300 ease-in-out`} href={`/chat`}>Chat with Doula</Link>              
+                    <Link className={`${hidden ? "cursor-default" : "cursor-pointer"} hover:text-unsaturatedPink transition duration-300 ease-in-out`} href={`/blogs`}>Blogs</Link>  
+                    <Link className={`${hidden ? "cursor-default" : "cursor-pointer"} hover:text-unsaturatedPink transition duration-300 ease-in-out`} href={`/chat`}>Chat with Doula</Link>            
+                    <Link className={`${hidden ? "cursor-default" : "cursor-pointer"} hover:text-unsaturatedPink transition duration-300 ease-in-out`} href={`/taskList`}>Task List</Link>              
                     <Link className={`${hidden ? "cursor-default" : "cursor-pointer"} hover:text-unsaturatedPink transition duration-300 ease-in-out`} href={`/profile`}>Profile</Link>
                     </> 
                         :                    

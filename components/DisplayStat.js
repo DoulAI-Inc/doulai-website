@@ -24,11 +24,11 @@ export default function DisplayStat({title, updating, type, stat, personalTitle,
     
     console.log(`${title}: ${statistic}`)
     return (
-        <div className="px-2">
+        <div className="px-2 w-full">
         {
             isEditing ? 
         <>
-            <form className="flex flex-col w-full" onSubmit={e => {
+            <form className="flex w-full text-center flex-col" onSubmit={e => {
                 e.preventDefault()
                 setIsEditing(false)
                 let obj = {}
@@ -64,7 +64,7 @@ export default function DisplayStat({title, updating, type, stat, personalTitle,
                 console.log(obj)
                 edit(obj)
             }}>
-                <div className="flex">
+                <div className="flex justify-center">
                 <label className="text-grayPink secondary mr-2 font-normal">{title}</label>
                 {
                     selection ? 
@@ -141,11 +141,11 @@ export default function DisplayStat({title, updating, type, stat, personalTitle,
                     
                 </FontAwesomeIcon>
                 </div>
-                <div className="flex mt-2 ml-0">
+                <div className="flex justify-center my-2 ml-0">
                 {
                     selection && pureValue == personalTrigger ?
                     <>
-                        <input required min={0} placeholder="What's your defintion...?" onChange={(e)=>setDefinition(e.target.value)} className="outline-none appearance-none placeholder:text-lightTeal bg-transparent border-primaryPink text-primaryPink border-b-2" type="text" value={definition} />
+                        <input required min={0} placeholder="What's your defintion...?" onChange={(e)=>setDefinition(e.target.value)} className="outline-none placeholder-primaryPink appearance-none placeholder:text-lightTeal bg-transparent border-primaryPink text-primaryPink border-b-2" type="text" value={definition} />
                     </> : 
                     <>
                     </>
@@ -155,7 +155,7 @@ export default function DisplayStat({title, updating, type, stat, personalTitle,
             </form>
         </> : 
         <>
-        <div className="flex flex-col w-3/4">
+        <div className="flex flex-col w-min min-w-max mx-auto">
             <div className="secondary text-primaryPink flex font-bold">
                 <span>
                 <span className="text-grayPink mr-2 font-normal">{title}</span>{statistic}</span>
