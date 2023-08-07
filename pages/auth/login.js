@@ -65,7 +65,7 @@ export default function Page() {
     if(data.success) {
       alert(`Just sent reset email to ${forgotEmail}`)
     } else {
-      alert("Something went wrong...")
+      alert("Something went wrong... There may be no account associated with this email")
     }
 
     setForgotDisabled(false)

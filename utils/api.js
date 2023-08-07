@@ -359,6 +359,9 @@ export async function updateDemographics({
 }) {
   let found = await User.findOne({user_id})
   console.log("Found: ", found)
+  console.log({
+    age, country, region, incomeBracket, raceEthnicity, personalRaceDefiniton, personalEducationDefinition, pregnancyStatus, trimester, daysIntoTrimester, deliveryDate
+  })
   let updated = await User.findOneAndUpdate({user_id}, {
     $set: {
       age: age ?? found.age,
