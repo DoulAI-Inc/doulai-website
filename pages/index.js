@@ -50,6 +50,7 @@ export default function Page({ user }) {
   const router = useRouter()
   const searchParams = useSearchParams()
 
+  const [hasAllDemographics, setHasAllDemographics] = useState(false)
   const [errorMessage, setErrorMessage] = useState(searchParams.get("message"))
   const [showDemographics, setShowDemographics] = useState(false)
   const [verifying, setVerifying] = useState(false)
@@ -61,16 +62,24 @@ export default function Page({ user }) {
   useEffect(() => {
     if(user && typeof user !== 'undefined') {
       //Initial check
-      setHasAllDemographics(Number.isInteger(user.age) && user.country && user.region && Number.isInteger(user.incomeBracket) && Number.isInteger(user.raceEthnicity) && Number.isInteger(user.education) && Number.isInteger(user.pregnancyStatus))
+      let hasAll = Number.isInteger(user.age) && user.country && user.region && Number.isInteger(user.incomeBracket) && Number.isInteger(user.raceEthnicity) && Number.isInteger(user.education) && Number.isInteger(user.pregnancyStatus)
+      setHasAllDemographics(hasAll)
       
       if(user.pregnancyStatus == 1 || user.pregnancyStatus == 2) {
-        setHasAllDemographics(hasAllDemographics && Number.isInteger(user.trimester) && Number.isInteger(user.daysIntoTrimester))
+        console.log("Checking pregnant status")
+        setHasAllDemographics(hasAll && Number.isInteger(user.trimester) && Number.isInteger(user.daysIntoTrimester))
       }
       if(user.education == 7) {
-        setHasAllDemographics(hasAllDemographics && user.personalEducationDefinition)
+        console.log("Checking Education Def: ", user.personalEducationDefinition)
+        console.log(hasAll)
+        console.log(hasAll && user.personalEducationDefinition)
+        setHasAllDemographics(hasAll && user.personalEducationDefinition)
       }
       if(user.raceEthnicity == 5) {
-        setHasAllDemographics(hasAllDemographics && user.personalEducationDefinition)
+        console.log("Checking Race Def: ", user.personalRaceDefiniton)
+        console.log(hasAll)
+        console.log(hasAll && user.personalRaceDefiniton)
+        setHasAllDemographics(hasAll && user.personalRaceDefiniton)
       }
     }
   
@@ -147,7 +156,6 @@ export default function Page({ user }) {
     return false
   }
 
-  const [hasAllDemographics, setHasAllDemographics] = useState(false)
 
   const firstBanner = "https://images.unsplash.com/photo-1431263154979-0982327fccbb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=870&q=80"
   const link = "/appPreview"
