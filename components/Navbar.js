@@ -53,13 +53,13 @@ export default function Navbar({user}) {
             </Link>
             <div className={`flex gap-4 text-lg font-semibold text-primaryPink items-center`}>
                 <Link className={`${hidden ? "cursor-default" : "cursor-pointer"} hover:text-unsaturatedPink transition duration-300 ease-in-out`} href={`/`}>Home</Link>
-                {/* <Link className="text-white hover:font-semibold transition duration-300 ease-in-out" href={`/about/`}>About</Link> */}
+
+                <Link className={`${hidden ? "cursor-default" : "cursor-pointer"} hover:text-unsaturatedPink transition duration-300 ease-in-out`} href={`/about`}>About</Link> {/* <Link className="text-white hover:font-semibold transition duration-300 ease-in-out" href={`/about/`}>About</Link> */}
                 {user ? 
                 <>
                 {
                     user.verified ?      
-                    <>
-                    <Link className={`${hidden ? "cursor-default" : "cursor-pointer"} hover:text-unsaturatedPink transition duration-300 ease-in-out`} href={`/about`}>About</Link>  
+                    <> 
                     <Link className={`${hidden ? "cursor-default" : "cursor-pointer"} hover:text-unsaturatedPink transition duration-300 ease-in-out`} href={`/blogs`}>Blogs</Link>  
                     <Link className={`${hidden ? "cursor-default" : "cursor-pointer"} hover:text-unsaturatedPink transition duration-300 ease-in-out`} href={`/chat`}>Chat with Doula</Link>            
                     <Link className={`${hidden ? "cursor-default" : "cursor-pointer"} hover:text-unsaturatedPink transition duration-300 ease-in-out`} href={`/taskList`}>Task List</Link>              
