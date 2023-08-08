@@ -2,7 +2,7 @@ import { faWrench, faXmark } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Link from "next/link";
 
-export default function ComingSoon() {
+export default function ComingSoon({message}) {
   return (
     <div className="flex h-screen w-screen items-center">
       <Link href={"/"}>
@@ -17,7 +17,7 @@ export default function ComingSoon() {
           icon={faWrench}
         ></FontAwesomeIcon>
         <p className="semi text-primaryPink font-semibold text-center">
-          Coming Soon...
+          {message}
         </p>
       </div>
     </div>

@@ -61,6 +61,6 @@ ironOptions);
 
 export default function Page() {
   return (
-    <ComingSoon />
+    <ComingSoon message={"Under wraps for now..."} />
   );
 }
