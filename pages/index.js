@@ -75,10 +75,6 @@ export default function Page({ user }) {
     }
   
     console.log("Has All Demographics: ", hasAllDemographics)
-    timeoutRef.current = setTimeout(()=>{
-      setErrorMessage(null)
-      router.push("/")
-    }, 2000)
     return () => clearTimeout(timeoutRef.current)
   }, [])
 
