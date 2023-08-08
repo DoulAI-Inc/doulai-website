@@ -90,9 +90,9 @@ export default function Page() {
               handleSubmit()
             }} className='text-center text-primaryPink w-full flex flex-col items-center'>
                 <label htmlFor="" className="text-lg">Username or Email:</label>
-                <input required onChange={e => setUsernameOrEmail(e.target.value)} value={usernameOrEmail} type="text" className='pb-0.5 border-b-2 border-primaryPink bg-inherit outline-none w-1/2' />
+                <input autoComplete='on' required onChange={e => setUsernameOrEmail(e.target.value)} value={usernameOrEmail} type="text" className='pb-0.5 border-b-2 border-primaryPink bg-inherit outline-none w-1/2' />
                 <label htmlFor="" className="text-lg">Password:</label>
-                <input required onChange={e => setPassword(e.target.value)} value={password} type="password" className='pb-0.5 border-b-2 border-primaryPink bg-inherit outline-none w-1/2' />
+                <input autoComplete='on' required onChange={e => setPassword(e.target.value)} value={password} type="password" className='pb-0.5 border-b-2 border-primaryPink bg-inherit outline-none w-1/2' />
                   <button disabled={submitDisabled} type='submit' className='px-4 flex py-2 text-white disabled:bg-primaryPink bg-pink-300 hover:bg-pink-400 transtion duration-300 ease-in-out rounded mt-2'>
                   {!loading ? "Submit" : <>
                       <div className='text-white mr-2 flex my-auto w-4 h-4'>

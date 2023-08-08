@@ -1,19 +1,22 @@
-import Navbar from "@/components/Navbar";
+// import { useRouter } from "next/router";
 import { withIronSessionSsr } from "iron-session/next";
 import { ironOptions } from "@/utils/ironConfig";
-import { checkForUser, connectMongo } from "@/utils/api";
-import { useEffect, useState } from "react";
 import {
-  ages,
-  countries,
-  educationLevels,
-  incomeBrackets,
-  pregnancyStatuses,
-  raceEthnicities,
-} from "@/utils/demographics";
+  checkForUser,
+  connectMongo,
+  deleteTokenFor,
+  findToken,
+  updateUser,
+} from "@/utils/api";
+import obtainSessionUser from "@/utils/obtainSessionUser";
+import { useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { useRouter } from "next/router";
-import Image from "next/image";
-import Aos from "aos";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faGear, faSpinner, faWrench, faXmark } from "@fortawesome/free-solid-svg-icons";
+import Spinner from "@/components/Spinner";
+import Link from "next/link";
+import ComingSoon from "@/components/ComingSoon";
 
 export const getServerSideProps = withIronSessionSsr(async function ({
   req,
@@ -29,73 +32,35 @@ export const getServerSideProps = withIronSessionSsr(async function ({
   //   req.session.user = user
   //   await req.session.save()
   // }
-  console.log("Session User: ", req.session.user);
+  console.log("Session User in Profile View: ", req.session.user);
+  console.log(`Undefined ${req.session.user === undefined}`);
+  if (!req.session.user?.verified) {
+    return {
+      redirect: {
+        destination:
+          "/?reasonKicked=You can't access your profile until you verify your email",
+        permanent: true,
+      },
+    };
+  }
+  if (
+    !req.session.user ||
+    req.session.user === undefined ||
+    !req.session.user.verified
+  ) {
+    return {
+      redirect: {
+        destination: "/",
+        permanent: true,
+      },
+    };
+  }
   return { props: { user: req.session.user ?? null } };
 },
 ironOptions);
 
-export default function Page({ user }) {
-  console.log("User: ", user);
-  const router = useRouter()
-
-  const [age, setAge] = useState(0);
-  const [country, setCountry] = useState(0);
-  const [region, setRegion] = useState("");
-  const [incomeBracket, setIncomeBracket] = useState(0);
-  const [raceEthnicity, setRaceEthnicity] = useState(0);
-  const [personalRaceDefiniton, setPersonalRaceDefiniton] = useState("")
-  const [education, setEducation] = useState(0)
-  const [personalEducationDefinition, setPersonalEducationDefinition] = useState("")
-  const [pregnancyStatus, setPregnancyStatus] = useState(0)
-  const [username, setUsername] = useState("")
-  const [email, setEmail] = useState("")
-  const [password, setPassword] = useState("")
-
-  const handleFormSubmit = async () => {
-    if(education != 7) {
-      setPersonalEducationDefinition("")
-    }
-    if(raceEthnicity != 5) {
-      setPersonalRaceDefiniton("")
-    }
-    let data = await fetch("/api/demographics/update", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        username,
-        password,
-        email,
-        age,
-        country,
-        region,
-        incomeBracket,
-        raceEthnicity,
-        personalRaceDefiniton,
-        education,
-        personalEducationDefinition,
-        pregnancyStatus
-      })
-    }).then(res => res.json())
-    if(data.success) {
-      alert("Successfully updated demographics")
-      router.push("/")
-      return
-    } else {
-      alert("Failed to update demographics")
-    }
-    return false
-  }
-
-  useEffect(()=>{
-    Aos.init()
-  }, [])
-  console.log("User: ", user)
-  
+export default function Page() {
   return (
-    <div>
-      <Navbar user={user}></Navbar>=
-    </div>
+    <ComingSoon />
   );
 }

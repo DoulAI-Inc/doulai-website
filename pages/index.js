@@ -58,7 +58,22 @@ export default function Page({ user }) {
   // console.log("User: ", user);
 
   useEffect(() => {
-
+    if(user && typeof user !== 'undefined') {
+      //Initial check
+      setHasAllDemographics(Number.isInteger(user.age) && user.country && user.region && Number.isInteger(user.incomeBracket) && Number.isInteger(user.raceEthnicity) && Number.isInteger(user.education) && Number.isInteger(user.pregnancyStatus))
+      
+      if(user.pregnancyStatus == 1 || user.pregnancyStatus == 2) {
+        setHasAllDemographics(hasAllDemographics && Number.isInteger(user.trimester) && Number.isInteger(user.daysIntoTrimester))
+      }
+      if(user.education == 7) {
+        setHasAllDemographics(hasAllDemographics && user.personalEducationDefinition)
+      }
+      if(user.raceEthnicity == 5) {
+        setHasAllDemographics(hasAllDemographics && user.personalEducationDefinition)
+      }
+    }
+  
+    console.log("Has All Demographics: ", hasAllDemographics)
     timeoutRef.current = setTimeout(()=>{
       setErrorMessage(null)
       router.push("/")
@@ -90,13 +105,10 @@ export default function Page({ user }) {
     return
   }
 
-  const handleFormSubmit = async ({age, country, region, incomeBracket, raceEthnicity, personalRaceDefiniton, education, personalEducationDefinition, pregnancyStatus, email, username, password, trimester, daysIntoTrimester}) => {
+  const handleFormSubmit = async ({age, country, region, incomeBracket, raceEthnicity, personalRaceDefiniton, education, personalEducationDefinition, pregnancyStatus, trimester, daysIntoTrimester}) => {
     console.log({
       trimester,
       daysIntoTrimester,
-      username,
-      password: password.replace(" ", ""),
-      email,
       age,
       country,
       region: region.trim(),
@@ -115,9 +127,6 @@ export default function Page({ user }) {
       body: JSON.stringify({
         trimester,
         daysIntoTrimester,
-        username,
-        password,
-        email,
         age,
         country,
         region: region.trim(),
@@ -132,6 +141,7 @@ export default function Page({ user }) {
     if(data.success) {
       alert("Successfully updated demographics")
       setShowDemographics(false)
+      setHasAllDemographics(true)
       router.push("/")
       return
     } else {
@@ -140,15 +150,7 @@ export default function Page({ user }) {
     return false
   }
 
-  let hasAllDemographics = false
-  if(user && typeof user !== 'undefined') {
-    hasAllDemographics = Number.isInteger(user.age) && user.country && user.region && Number.isInteger(user.incomeBracket) && Number.isInteger(user.raceEthnicity) && Number.isInteger(user.education) && Number.isInteger(user.pregnancyStatus)
-    if(user.pregnancyStatus == 1 || user.pregnancyStatus == 2) {
-      hasAllDemographics = Number.isInteger(user.trimester) && Number.isInteger(user.daysIntoTrimester)
-    }
-  }
-
-  console.log("Has All Demographics: ", hasAllDemographics)
+  const [hasAllDemographics, setHasAllDemographics] = useState(false)
 
   const firstBanner = "https://images.unsplash.com/photo-1431263154979-0982327fccbb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=870&q=80"
 
@@ -203,7 +205,7 @@ export default function Page({ user }) {
       </div>
       {
         showDemographics ?
-        <DemographicsForm includeSignup={user == null || typeof user == "undefined"} setShowDemographics={setShowDemographics} handleFormSubmit={handleFormSubmit} user={user}/>
+        <DemographicsForm setShowDemographics={setShowDemographics} handleFormSubmit={handleFormSubmit} user={user}/>
         : <></>
       }
       {user ? (

@@ -17,21 +17,20 @@ import {
 } from "@/utils/demographics";
 import update from "../api/demographics/update"
 import DisplayStat from "@/components/DisplayStat"
+import obtainSessionUser from "@/utils/obtainSessionUser"
 
 export const getServerSideProps = withIronSessionSsr(async function ({
   req,
   res,
 }) {
   await connectMongo();
-  let user = null;
-  // if(user) {
-  //   delete user.key
-  //   delete user.salt
-  //   console.log("User: ", user)
-  //   console.log("Key: " + user.keys)
-  //   req.session.user = user
-  //   await req.session.save()
-  // }
+  if(req.session.user) {
+    let mongoUser = await checkForUser(req.session.user.username)
+    if(mongoUser) {
+      req.session.user = obtainSessionUser(mongoUser)
+      await req.session.save()
+    }
+  }
   console.log("Session User in Profile View: ", req.session.user);
   console.log(`Undefined ${req.session.user === undefined}`)
   if(!req.session.user?.verified) {
@@ -50,7 +49,7 @@ export const getServerSideProps = withIronSessionSsr(async function ({
       },
     }
   } 
-  return { props: { user: req.session.user ?? null } };
+  return { props: { user: JSON.parse(JSON.stringify(req.session.user)) ?? null } };
 },
 ironOptions);
 

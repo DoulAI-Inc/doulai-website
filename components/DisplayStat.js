@@ -19,7 +19,7 @@ export default function DisplayStat({title, updating, type, stat, personalTitle,
     const [isEditing, setIsEditing] = useState(false)
     const [pureValue, setPureValue] = useState(stat)
     const [statistic, setStatistic] = useState(formatStat(stat))
-    const [definition, setDefinition] = useState(personalDefinition)
+    const [definition, setDefinition] = useState(personalDefinition?.trim())
     
     
     console.log(`${title}: ${statistic}`)
@@ -29,41 +29,40 @@ export default function DisplayStat({title, updating, type, stat, personalTitle,
             isEditing ? 
         <>
             <form className="flex w-full text-center flex-col" onSubmit={e => {
-                e.preventDefault()
-                setIsEditing(false)
-                let obj = {}
-                switch(type) {
-                    case "number":
-                        console.log("Its a number")
-                        obj[updating] = Number.parseInt(pureValue)
-                        break;
-                    case "text": 
-                        console.log("Its text")
-                        obj[updating] = pureValue.trim()
-                        break;
-                    case "date":
-                        console.log("Its a date")
-                        obj[updating] = pureValue
-                        break;
-                    default:
-                        console.log("Its default case")
-                        obj[updating] = pureValue 
-                        break;
-                }
-                if(personalTrigger) {
-                    switch(updating) {
-                        case "raceEthnicity":
-                            obj["personalRaceDefinition"] = definition
-                            break;
-                        case "education":
-                            obj["personalEducationDefinition"] = definition
-                            break;
-                    }
-                }
-                console.log("Updating: ", updating)
-                console.log(obj)
-                edit(obj)
-            }}>
+                        setIsEditing(false)
+                        let obj = {}
+                        switch(type) {
+                            case "number":
+                                console.log("Its a number")
+                                obj[updating] = Number.parseInt(pureValue)
+                                break;
+                            case "text": 
+                                console.log("Its text")
+                                obj[updating] = pureValue.trim()
+                                break;
+                            case "date":
+                                console.log("Its a date")
+                                obj[updating] = pureValue
+                                break;
+                            default:
+                                console.log("Its default case")
+                                obj[updating] = pureValue 
+                                break;
+                        }
+                        if(personalTrigger) {
+                            switch(updating) {
+                                case "raceEthnicity":
+                                    obj["personalRaceDefinition"] = definition
+                                    break;
+                                case "education":
+                                    obj["personalEducationDefinition"] = definition
+                                    break;
+                            }
+                        }
+                        console.log("Updating: ", updating)
+                        console.log(obj)
+                        edit(obj)
+                    }}>
                 <div className="flex justify-center">
                 <label className="text-grayPink secondary mr-2 font-normal">{title}</label>
                 {
@@ -101,52 +100,16 @@ export default function DisplayStat({title, updating, type, stat, personalTitle,
                     }} />
                     </>
                 }
-                <FontAwesomeIcon onClick={
-                    () => {
-                        setIsEditing(false)
-                        let obj = {}
-                        switch(type) {
-                            case "number":
-                                console.log("Its a number")
-                                obj[updating] = Number.parseInt(pureValue)
-                                break;
-                            case "text": 
-                                console.log("Its text")
-                                obj[updating] = pureValue.trim()
-                                break;
-                            case "date":
-                                console.log("Its a date")
-                                obj[updating] = pureValue
-                                break;
-                            default:
-                                console.log("Its default case")
-                                obj[updating] = pureValue 
-                                break;
-                        }
-                        if(personalTrigger) {
-                            switch(updating) {
-                                case "raceEthnicity":
-                                    obj["personalRaceDefinition"] = definition
-                                    break;
-                                case "education":
-                                    obj["personalEducationDefinition"] = definition
-                                    break;
-                            }
-                        }
-                        console.log("Updating: ", updating)
-                        console.log(obj)
-                        edit(obj)
-                    }
-                } className="w-4 h-auto text-green-200 hover:text-green-400 cursor-pointer px-2 py-1 bg-white rounded-full transition duration-300 ease-in-out my-auto ml-2" icon={faCheck}>
-                    
-                </FontAwesomeIcon>
+                <button type="submit">
+                    <FontAwesomeIcon className="w-4 h-auto text-green-200 hover:text-green-400 cursor-pointer px-2 py-1 bg-white rounded-full transition duration-300 ease-in-out my-auto ml-2" icon={faCheck}>
+                    </FontAwesomeIcon>
+                </button>
                 </div>
                 <div className="flex justify-center my-2 ml-0">
                 {
                     selection && pureValue == personalTrigger ?
-                    <>
-                        <input required min={0} placeholder="What's your defintion...?" onChange={(e)=>setDefinition(e.target.value)} className="outline-none placeholder-primaryPink appearance-none placeholder:text-lightTeal bg-transparent border-primaryPink text-primaryPink border-b-2" type="text" value={definition} />
-                    </> : 
+                        <input required minLength={2} placeholder="What's your defintion...?" onChange={(e)=>setDefinition(e.target.value.replace("  ", " "))} className="outline-none placeholder-primaryPink appearance-none placeholder:text-lightTeal bg-transparent border-primaryPink text-primaryPink border-b-2" type="text" value={definition} />
+                     : 
                     <>
                     </>
                 }
@@ -163,8 +126,8 @@ export default function DisplayStat({title, updating, type, stat, personalTitle,
                 <FontAwesomeIcon className="w-4 h-auto text-grayPink cursor-pointer hover:text-primaryPink transition duration-300 ease-in-out my-auto ml-2" icon={faPencil}></FontAwesomeIcon>
                 </button>
             </div>
-                { pureValue == personalTrigger ? 
-                <span className="text-primaryPink secondary font-bold">{personalDefinition}</span> : <></> }
+                {  parseInt(pureValue) == parseInt(personalTrigger) ? 
+                <span className="text-primaryPink secondary font-bold">{definition}</span> : <></> }
             
         
     </div>

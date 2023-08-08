@@ -13,26 +13,23 @@ import Spinner from "./Spinner";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faXmark } from "@fortawesome/free-solid-svg-icons";
 
-export default function DemographicsForm({includeSignup, handleFormSubmit, user, setShowDemographics}) {
+export default function DemographicsForm({handleFormSubmit, user, setShowDemographics}) {
 
     const [loading, setLoading] = useState(false)
     const [isDisabled, setIsDisabled] = useState(false)
 
     //Demographics Data
-    const [age, setAge] = useState(0);
-    const [country, setCountry] = useState(0);
-    const [region, setRegion] = useState("");
-    const [incomeBracket, setIncomeBracket] = useState(0);
-    const [raceEthnicity, setRaceEthnicity] = useState(0);
-    const [personalRaceDefiniton, setPersonalRaceDefiniton] = useState("")
-    const [education, setEducation] = useState(0)
-    const [personalEducationDefinition, setPersonalEducationDefinition] = useState("")
-    const [pregnancyStatus, setPregnancyStatus] = useState(0)
-    const [username, setUsername] = useState("")
-    const [email, setEmail] = useState("")
-    const [password, setPassword] = useState("")
-    const [trimester, setTrimester] = useState(0)
-    const [daysIntoTrimester, setDaysIntoTrimester] = useState(0)
+    const [age, setAge] = useState(user.age ?? 0);
+    const [country, setCountry] = useState(user.country ?? 0);
+    const [region, setRegion] = useState(user.region ?? "");
+    const [incomeBracket, setIncomeBracket] = useState(user.incomeBracket ?? 0);
+    const [raceEthnicity, setRaceEthnicity] = useState(user.raceEthnicity ?? 0);
+    const [personalRaceDefiniton, setPersonalRaceDefiniton] = useState(user.personalRaceDefiniton ??"")
+    const [education, setEducation] = useState(user.education ?? 0)
+    const [personalEducationDefinition, setPersonalEducationDefinition] = useState(user.personalEducationDefinition ?? "")
+    const [pregnancyStatus, setPregnancyStatus] = useState(user.pregnancyStatus ?? 0)
+    const [trimester, setTrimester] = useState(user.trimester ?? 0)
+    const [daysIntoTrimester, setDaysIntoTrimester] = useState(user.daysIntoTrimester ?? 0)
     // const [deliveryDate, setDeliveryDate] = useState("")
 
     console.log("User Passed to Form: ", user)
@@ -41,7 +38,7 @@ export default function DemographicsForm({includeSignup, handleFormSubmit, user,
       setLoading(true)
       setIsDisabled(true)
       e.preventDefault()
-      await handleFormSubmit({age, email, username, password, country, region, incomeBracket, raceEthnicity, personalRaceDefiniton, education, personalEducationDefinition, pregnancyStatus, username, password, trimester, daysIntoTrimester})
+      await handleFormSubmit({age, country, region, incomeBracket, raceEthnicity, personalRaceDefiniton, education, personalEducationDefinition, pregnancyStatus, trimester, daysIntoTrimester})
       setLoading(false)
       setIsDisabled(false)
     }
@@ -57,14 +54,6 @@ export default function DemographicsForm({includeSignup, handleFormSubmit, user,
               Quick Questionnaire:
             </div>
             <form onSubmit={async (e) => await handleSubmit(e)} className="text-center secondary text-primaryPink w-full flex flex-col items-center overflow-y-auto">
-            {includeSignup ? <>
-          <label htmlFor="" className="text-lg">Username:</label>
-          <input required onChange={e => setUsername(e.target.value)} value={username} type="text" className='pb-0.5 border-b-2 border-primaryPink bg-inherit outline-none w-1/3' />
-          <label htmlFor="" className="text-lg">Email:</label>
-          <input type="email" required onChange={e => setEmail(e.target.value)} value={email} className='pb-0.5 border-b-2 border-primaryPink bg-inherit outline-none w-1/3' />
-          <label htmlFor="" className="text-lg">Password:</label>
-          <input required onChange={e => setPassword(e.target.value)} value={password} type="password" className='pb-0.5 border-b-2 border-primaryPink bg-inherit outline-none w-1/3' />
-            </>: <></>}
             {/* !(hasProp) || !user format has the input display whenever no user is present or the property is missing */}
                 <label htmlFor="" className="text-xl text-primaryPink ">
                   Age:
@@ -138,7 +127,8 @@ export default function DemographicsForm({includeSignup, handleFormSubmit, user,
                   Race/Ethnicity Definition:
                 </label>
                 <input
-                  className="pb-0.5 ml-2 outline-none text-lg bg-transparent border-b-2 border-primaryPink"
+                minLength={2}
+                  className="pb-0.5 ml-2 placeholder-primaryPink outline-none text-lg bg-transparent border-b-2 border-primaryPink"
                   onChange={(e) => setPersonalRaceDefiniton(e.target.value.replace("  ", " "))}
                   value={personalRaceDefiniton}
                   type="text"
@@ -188,7 +178,8 @@ export default function DemographicsForm({includeSignup, handleFormSubmit, user,
                   Education Definition:
                 </label>
                 <input
-                  className="pb-0.5 ml-2 outline-none text-lg bg-transparent border-b-2 border-primaryPink"
+                  minLength={2}
+                  className="pb-0.5 ml-2 outline-none placeholder-primaryPink text-lg bg-transparent border-b-2 border-primaryPink"
                   onChange={(e) => setPersonalEducationDefinition(e.target.value.replace("  ", " "))}
                   value={personalEducationDefinition}
                   type="text"
