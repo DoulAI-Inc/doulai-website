@@ -10,7 +10,8 @@ import obtainSessionUser from "@/utils/obtainSessionUser";
 import Image from "next/image";
 import Link from "next/link";
 import ProductCard from "@/components/ProductCard";
-import { faClipboard, faSpinner } from "@fortawesome/free-solid-svg-icons";
+import { faArrowDown, faClipboard, faSpinner } from "@fortawesome/free-solid-svg-icons";
+import { faGooglePlay, faAppStoreIos } from "@fortawesome/free-brands-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 
@@ -153,6 +154,7 @@ export default function Page({ user }) {
   const [hasAllDemographics, setHasAllDemographics] = useState(false)
 
   const firstBanner = "https://images.unsplash.com/photo-1431263154979-0982327fccbb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=870&q=80"
+  const link = "/appPreview"
 
   return (
     <div> 
@@ -176,6 +178,18 @@ export default function Page({ user }) {
           <ProductCard user={user} title={"Blogs"} link={"/blogs"} image={"blogs.jpg"} />
           <ProductCard user={user} title={"Task List"} link={"/profile"} image={"tasklist.jpg"} />
           <ProductCard user={user} title={"Chatbot"} link={"/chat"} image={"chatbot.jpg"} />
+        </div>
+        <div className="my-80 flex flex-col">
+          <div className="primary font-antiqua w-full sm:w-1/2 mx-auto">
+            Download our App Today
+          </div>
+          <FontAwesomeIcon icon={faArrowDown} className="text-grayPink w-11 mx-auto h-11 animate-bounce mt-4" />
+          <Link className="mt-6 flex space-x-8 justify-between w-min min-w-max mx-auto hover:scale-110 duration-300 ease-in-out transition" href={link}>
+            <FontAwesomeIcon icon={faAppStoreIos} className="text-primaryPink w-20 h-20 mt-4" />
+            <FontAwesomeIcon icon={faGooglePlay} className="text-primaryPink w-20 h-20 mt-4" />
+
+          {/* <FontAwesomeIcon icon={faAppStoreIos} className="text-grayPink w-12 h-12 animate-bounce mt-4" /> */}
+          </Link>
         </div>
         <div className="my-48">
           <div className="secondary font-sans">Here at DoulAi, We Believe That</div>
@@ -208,56 +222,6 @@ export default function Page({ user }) {
         <DemographicsForm setShowDemographics={setShowDemographics} handleFormSubmit={handleFormSubmit} user={user}/>
         : <></>
       }
-      {user ? (
-        <>
-          {/* <div
-            className={`text-4xl font-bold mx-auto text-white text-center mt-8`}
-          >
-            <span className="text-3xl font-semibold text-teal-100">Hey</span>{" "}
-            {user.username}
-          </div>
-            <div className={`text-xl font-bold mx-auto text-white mt-2 text-center`}>
-              <span className="text-teal-100 font-semibold">Email: </span>{user.email}
-            </div> */}
-          {/* {
-            !user.verifiedPayment ? 
-            <div className="px-2 py-2 w-1/4 rounded mx-auto bg-lightGreen my-4">
-              <p className="text-black text-center font-playfair text-2xl py-4 font-bold">
-                Buy DoulAi Today
-              </p>
-            </div> :
-            <></>
-          } */}
-          {/* {
-            showDemographics ? 
-            <>
-              {!hasAllDemographics ? <DemographicsForm setShowDemographics={setShowDemographics} handleFormSubmit={handleFormSubmit} user={user} includeSignup={false}/>
-              : <></>}
-            </>
-            : 
-            <>
-            {
-              !hasAllDemographics ? 
-              <button className="font-semibold flex hover:bg-secondaryPink transition duration-300 ease-in-out bg-primaryPink text-white rounded px-4 py-4 fixed bottom-2 right-2 secondary" onClick={() => setShowDemographics(true)}>
-                Begin Your Questionnaire <span><FontAwesomeIcon className="text-white my-auto ml-2" icon={faClipboard}></FontAwesomeIcon></span>
-              </button>
-              : <></>
-            }
-            </>
-          } */}
-        </>
-      ) : (
-      <>
-      {/* {
-        showDemographics ?     
-         <DemographicsForm setShowDemographics={setShowDemographics} handleFormSubmit={handleFormSubmit} includeSignup={true} user={null}/>
-        : 
-        <button className="font-semibold flex hover:bg-secondaryPink transition duration-300 ease-in-out bg-primaryPink text-white rounded px-4 py-4 fixed bottom-2 right-2 secondary" onClick={() => setShowDemographics(true)}>
-          Begin Your Questionnaire <span><FontAwesomeIcon className="text-white my-auto ml-2" icon={faClipboard}></FontAwesomeIcon></span>
-        </button>
-      } */}
-      </>
-      )}
     </div>
   );
 }
