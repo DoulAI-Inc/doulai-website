@@ -14,10 +14,12 @@ import {
   incomeBrackets,
   pregnancyStatuses,
   raceEthnicities,
+  subscriptions,
 } from "@/utils/standards";
 import update from "../api/demographics/update"
 import DisplayStat from "@/components/DisplayStat"
 import obtainSessionUser from "@/utils/obtainSessionUser"
+import SubscriptionCard from "@/components/SubscriptionCard"
 
 export const getServerSideProps = withIronSessionSsr(async function ({
   req,
@@ -183,6 +185,13 @@ ironOptions);
               <></>
             }
           </div>
+          {/* <div className="flex gap-4 mt-4 w-3/4 mx-auto">
+            {
+              subscriptions.map((subscription) => (
+                <SubscriptionCard split={subscriptions.length} subscription={subscription} />
+              ))
+            }
+          </div> */}
         </div>
         )
   }
