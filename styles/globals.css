@@ -111,4 +111,8 @@ body {
   .semi {
     @apply text-xl md:text-3xl
   }
+
+  .small {
+    @apply text-xs md:text-sm
+  }
 }

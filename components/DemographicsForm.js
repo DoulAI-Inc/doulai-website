@@ -7,7 +7,7 @@ import {
   pregnancyStatuses,
   raceEthnicities,
   trimesters,
-} from "@/utils/demographics";
+} from "@/utils/standards";
 import ReactDatePicker from "react-datepicker";
 import Spinner from "./Spinner";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";

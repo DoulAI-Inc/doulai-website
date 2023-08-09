@@ -14,7 +14,7 @@ import {
   incomeBrackets,
   pregnancyStatuses,
   raceEthnicities,
-} from "@/utils/demographics";
+} from "@/utils/standards";
 import DisplayStat from "@/components/DisplayStat"
 
 export const getServerSideProps = withIronSessionSsr(async function ({

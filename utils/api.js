@@ -51,7 +51,6 @@ const userSchema = new mongoose.Schema({
   personalEducationDefinition: String,
   pregnancyStatus: Number, //0 is pregnant, 1 is have been pregnant, 2 is planning on pregnancy, 3 is none of the above
   verified: {type: Boolean, default: false},
-  verifiedPayment: {type: Boolean, default: false},
   subscription: {type: Number, default: 0} //0 is free, 1 is regular, 2 is premium
 })
 

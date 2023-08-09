@@ -10,7 +10,7 @@ import {
   incomeBrackets,
   pregnancyStatuses,
   raceEthnicities,
-} from "@/utils/demographics";
+} from "@/utils/standards";
 import { useRouter } from "next/router";
 import { faSpinner, faXmark } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -101,6 +101,9 @@ export default function Page({ user, gptHistory, issue }) {
   const [isOpen, setIsOpen] = useState(true)
   const [loadingPast, setLoadingPast] = useState(false)
   const [errorMessage, setErrorMessage] = useState("Loading...")
+  const [paidMember, setPaidMember] = useState(user.subscription == 1 || user.subscription == 2)
+  const [questionCount, setQuestionCount] = useState(0)
+  const [initialLoad, setInitialLoad] = useState(true)
 
   const timeoutRef = useRef()
 
@@ -108,38 +111,51 @@ export default function Page({ user, gptHistory, issue }) {
 
   useEffect(()=>{
     let setRouterEvent = false
-    const checkSessions = async () => {
+    const checkSessions = async (times) => {
       let open = await fetch("/api/sessions").then(res => res.json())
       open = open.openSession
       console.log("Previous is Open: ", open)
       
 
     if(open) {
-      setErrorMessage("You can only have the chatbot open in one window at a time")
-      setTimeout(() => {
-        router.push("/")
-      }, 1500)
+      if(times >= 3) {
+        setErrorMessage("You can only have the chatbot open in one window at a time")
+        setTimeout(() => {
+          router.push("/")
+        }, 1500)
+      } else {
+        console.log("Time: ", times)
+        checkSessions(times+1)
+      }
     } else {
+      let count = questionCount
       console.log("No others")
       setErrorMessage(null)
       console.log("User: ", user)
-      let gptHistory = (await fetch("/api/chatbot/history").then(res => res.json())).gptHistory
+      let gptHistory = await fetch("/api/chatbot/history").then(res => res.json())
+      gptHistory = gptHistory.gptHistory
       console.log("History: ", gptHistory)
       if(gptHistory) {
         setQueriesAndResponses([])
         setLoadingPast(true)
-        setTimeout(()=>{
           console.log("History: ", gptHistory)
           let sectionContent = gptHistory.sections[0].content
           let reversed = []
           console.log("Section Content Length: " + sectionContent.length)
           for(let i = 0; i < sectionContent.length; i++) {
+            console.log("Content: ", sectionContent[i])
+            if(sectionContent[i].role == "user") {
+              console.log("Adding")
+              count++
+              console.log("Count Now: ", count)
+            }
             reversed[i] = sectionContent[sectionContent.length - 1 - i]
           }
           console.log("History Section: ", reversed)
           setQueriesAndResponses(reversed)
           setLoadingPast(false)
-        }, 2500)
+          console.log("\n\nCount Final:", count)
+          setQuestionCount(count)
       }
       let stat = await fetch("/api/sessions", {
         method: "POST",
@@ -151,6 +167,8 @@ export default function Page({ user, gptHistory, issue }) {
         })
       }).then(res => res.json())
       console.log("Stat Success: ", stat.success)
+      setQuestionCount(count)
+      setInitialLoad(false)
       if(!stat.success) {
         setErrorMessage("Something went wrong, try again soon")
         setTimeout(() => {
@@ -174,7 +192,7 @@ export default function Page({ user, gptHistory, issue }) {
     const leaveBrowserFunc = async (e) => {
       e.preventDefault()
       e.returnValue = ""
-      await fetch("/api/sessions/set", {
+      await fetch("/api/sessions", {
         method: "POST",
         headers: {
           "Content-Type" : "application/json"
@@ -183,7 +201,6 @@ export default function Page({ user, gptHistory, issue }) {
           status: false
         })
       })
-      return
     }
       
       window.onbeforeunload = leaveBrowserFunc
@@ -195,8 +212,8 @@ export default function Page({ user, gptHistory, issue }) {
     }
 
     timeoutRef.current = setTimeout(() => {
-      checkSessions()
-    }, 1000)
+      checkSessions(0)
+    }, 2000)
 
     return () => {
       if(typeof leaveFunc != "undefined" && leaveFunc) router.events.off('routeChangeStart', leaveFunc);
@@ -234,6 +251,7 @@ export default function Page({ user, gptHistory, issue }) {
       setLoading(false)
       let response = data.response
       additions.unshift({content: response, role: "assistant"})
+      setQuestionCount(questionCount + 1)
       setQueriesAndResponses([...additions, ...queriesAndResponses])
     } else if(!foundResult) {
       clearTimeout(timeout)
@@ -262,6 +280,13 @@ export default function Page({ user, gptHistory, issue }) {
         <div className="secondary font-semibold mx-auto text-grayPink">
           Your comprehensive guide to a healthy pregnancy
         </div>
+        {
+          !paidMember ? 
+          <div className="small font-semibold mx-auto text-grayPink">
+            *As a member on trial you are limited to 5 messages <br/>
+            Question Count: {questionCount}
+          </div> : <></>
+        }
         {
           queriesAndResponses.length > 0 ? 
           <div className="flex py-6 w-72 sm:w-[400px] md:w-[500px] lg:w-[750px] mt-12 sm:mt-4 flex-col-reverse h-[400px] masked-overflow overflow-y-auto px-3 space-y-8 mx-auto break-words">
@@ -310,25 +335,28 @@ export default function Page({ user, gptHistory, issue }) {
           }
           </>
         }
-        <div className="text-center py-2 w-full bg-blend-saturation">
-          <div className="w-min min-w-max mx-auto mb-4">
-            <p className="text-4xl font-rozhaOne text-primaryPink">
-                Ask anything:
-            </p>
-            <form onSubmit={e => {
-                if(!loading) {
-                    e.preventDefault()
-                    submitQuery()
-                }
-            }} action="" className="space-y-4">
-                <input min={1} onChange={e=>setQuery(e.target.value)} value={query} type="text" className="w-3/4 px-2 py-1 text-primaryPink mx-auto appearance-none outline-none border-primaryPink bg-transparent border-b-2" />
-                <button disabled={loading} type="submit" className={`px-2 ${!loading ? "text-white" : "text-primaryPink"} flex justify-center disabled:bg-transparent w-1/2 mx-auto py-1 bg-primaryPink hover:bg-rose-400 transition duration-300 ease-in-out rounded`}>
-                    <FontAwesomeIcon className={`${loading ? "animate-spin" : "hidden"} mr-2 w-3 h-3 my-auto`} icon={faSpinner}></FontAwesomeIcon>
-                    {loading ? "Thinking..." : "Send"}
-                </button>
-            </form>
-          </div>
-        </div>
+        {
+          !(questionCount >= 5 && !paidMember) && !initialLoad ?
+          <div className="text-center py-2 w-full bg-blend-saturation">
+            <div className="w-min min-w-max mx-auto mb-4">
+              <p className="text-4xl font-rozhaOne text-primaryPink">
+                  Ask anything:
+              </p>
+              <form onSubmit={e => {
+                  if(!loading) {
+                      e.preventDefault()
+                      submitQuery()
+                  }
+              }} action="" className="space-y-4">
+                  <input min={1} onChange={e=>setQuery(e.target.value)} value={query} type="text" className="w-3/4 px-2 py-1 text-primaryPink mx-auto appearance-none outline-none border-primaryPink bg-transparent border-b-2" />
+                  <button disabled={loading} type="submit" className={`px-2 ${!loading ? "text-white" : "text-primaryPink"} flex justify-center disabled:bg-transparent w-1/2 mx-auto py-1 bg-primaryPink hover:bg-rose-400 transition duration-300 ease-in-out rounded`}>
+                      <FontAwesomeIcon className={`${loading ? "animate-spin" : "hidden"} mr-2 w-3 h-3 my-auto`} icon={faSpinner}></FontAwesomeIcon>
+                      {loading ? "Thinking..." : "Send"}
+                  </button>
+              </form>
+            </div>
+          </div> : <p className="secondary text-primaryPink">You've run out of free messages</p>
+        }
       </div>
     </div>
     }

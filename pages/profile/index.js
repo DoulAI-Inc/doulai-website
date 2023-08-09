@@ -14,7 +14,7 @@ import {
   incomeBrackets,
   pregnancyStatuses,
   raceEthnicities,
-} from "@/utils/demographics";
+} from "@/utils/standards";
 import update from "../api/demographics/update"
 import DisplayStat from "@/components/DisplayStat"
 import obtainSessionUser from "@/utils/obtainSessionUser"
