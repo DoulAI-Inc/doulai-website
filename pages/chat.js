@@ -114,7 +114,7 @@ ironOptions);
 // },
 // ironOptions);
 
-export default function Page({ user, gptHistory, issue }) {
+export default function Page({ user }) {
   const router = useRouter()
 
   const [query, setQuery] = useState("")
@@ -124,7 +124,7 @@ export default function Page({ user, gptHistory, issue }) {
   const [loadingPast, setLoadingPast] = useState(false)
   const [errorMessage, setErrorMessage] = useState("Loading...")
   const [paidMember, setPaidMember] = useState(user.subscription == 1 || user.subscription == 2)
-  const [questionCount, setQuestionCount] = useState(0)
+  const [questions, setQuestions] = useState(0)
   const [initialLoad, setInitialLoad] = useState(true)
 
   const timeoutRef = useRef()
@@ -154,7 +154,7 @@ export default function Page({ user, gptHistory, issue }) {
       }
     } else {
       setLoadingPast(true)
-      let count = questionCount
+      let count = questions
       console.log("No others")
       setErrorMessage(null)
       console.log("User: ", user)
@@ -180,7 +180,7 @@ export default function Page({ user, gptHistory, issue }) {
           setQueriesAndResponses(reversed)
           setLoadingPast(false)
           console.log("\n\nCount Final:", count)
-          setQuestionCount(count)
+          setQuestions(count)
       }
       let stat = await fetch("/api/sessions", {
         method: "POST",
@@ -192,7 +192,7 @@ export default function Page({ user, gptHistory, issue }) {
         })
       }).then(res => res.json())
       console.log("Stat Success: ", stat.success)
-      setQuestionCount(count)
+      setQuestions(count)
       setInitialLoad(false)
       if(!stat.success) {
         setErrorMessage("Something went wrong, try again soon")
@@ -277,7 +277,7 @@ export default function Page({ user, gptHistory, issue }) {
       setLoading(false)
       let response = data.response
       additions.unshift({content: response, role: "assistant"})
-      setQuestionCount(questionCount + 1)
+      setQuestions(questions + 1)
       setQueriesAndResponses([...additions, ...queriesAndResponses])
     } else if(!foundResult) {
       clearTimeout(timeout)
@@ -311,7 +311,7 @@ export default function Page({ user, gptHistory, issue }) {
           !paidMember ? 
           <div className="small font-semibold mx-auto text-grayPink">
             *As a member on trial you are limited to 5 messages <br/>
-            Question Count: {questionCount}
+            Question Count: {questions}
           </div> : <></>
         }
         {
@@ -326,7 +326,7 @@ export default function Page({ user, gptHistory, issue }) {
                       {
                         obj.role == "assistant" ? 
                         <div className="absolute top-2 -left-2 z-10 flex">
-                          <Image alt="femaleDoctor" src="/femaleDoctor.jpg" width={40} height={40} className="w-10 h-10 rounded-full" alt="" />
+                          <Image alt="femaleDoctor" src="/femaleDoctor.jpg" width={40} height={40} className="w-10 h-10 rounded-full" />
                           <span className="my-auto ml-2 font-semibold text-white bg-black/25 px-2 rounded">Dr. Folabi</span>
                         </div>
                         : <></>
@@ -366,7 +366,7 @@ export default function Page({ user, gptHistory, issue }) {
           !initialLoad ?
           <>
           {
-            !(questionCount >= 5 && !paidMember) ?
+            !(questions >= 5 && !paidMember) ?
             <div className="text-center py-2 w-full bg-blend-saturation">
               <div className="w-min min-w-max mx-auto mb-4">
                 <p className="text-4xl font-rozhaOne text-primaryPink">
