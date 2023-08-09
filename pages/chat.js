@@ -10,6 +10,7 @@ import {
   incomeBrackets,
   pregnancyStatuses,
   raceEthnicities,
+  subscriptions,
 } from "@/utils/standards";
 import { useRouter } from "next/router";
 import { faSpinner, faXmark } from "@fortawesome/free-solid-svg-icons";
@@ -20,6 +21,7 @@ import Aos from "aos";
 import 'aos/dist/aos.css';
 import Spinner from "@/components/Spinner";
 import Link from "next/link";
+import obtainSessionUser from "@/utils/obtainSessionUser";
 
 
 export const getServerSideProps = withIronSessionSsr(async function ({
@@ -54,7 +56,27 @@ export const getServerSideProps = withIronSessionSsr(async function ({
       },
     }
   } 
-  return { props: { user: req.session.user ?? null } };
+  
+
+  if(req.session.user) {
+    const user = await checkForUser(req.session.user.username)
+    console.log("User from MongoDb at index: ", user)
+    // if(user) {
+    //   delete user.key
+    //   delete user.salt
+    //   console.log("User: ", user)
+    //   console.log("Key: " + user.keys)
+    //   req.session.user = user
+    //   await req.session.save()
+    // }
+    if(user) {
+      req.session.user = obtainSessionUser(user)
+      await req.session.save()
+    }
+  }
+
+  console.log("Session User: ", req.session.user)
+  return { props: { user: JSON.parse(JSON.stringify(req.session.user)) ?? null } };
 },
 ironOptions);
 
@@ -112,6 +134,7 @@ export default function Page({ user, gptHistory, issue }) {
   useEffect(()=>{
     let setRouterEvent = false
     const checkSessions = async (times) => {
+      const WAIT_TIME = 500
       let open = await fetch("/api/sessions").then(res => res.json())
       open = open.openSession
       console.log("Previous is Open: ", open)
@@ -125,9 +148,12 @@ export default function Page({ user, gptHistory, issue }) {
         }, 1500)
       } else {
         console.log("Time: ", times)
-        checkSessions(times+1)
+        setTimeout(() => {
+          checkSessions(times+1)
+        }, WAIT_TIME)
       }
     } else {
+      setLoadingPast(true)
       let count = questionCount
       console.log("No others")
       setErrorMessage(null)
@@ -137,7 +163,6 @@ export default function Page({ user, gptHistory, issue }) {
       console.log("History: ", gptHistory)
       if(gptHistory) {
         setQueriesAndResponses([])
-        setLoadingPast(true)
           console.log("History: ", gptHistory)
           let sectionContent = gptHistory.sections[0].content
           let reversed = []
@@ -177,6 +202,8 @@ export default function Page({ user, gptHistory, issue }) {
       }
     }
     // console.log("Session Open? ", openSession)
+    }
+
     const leaveFunc = async (e) => {
       await fetch("/api/sessions", {
         method: "POST",
@@ -209,7 +236,6 @@ export default function Page({ user, gptHistory, issue }) {
       setRouterEvent = true
   
       Aos.init()
-    }
 
     timeoutRef.current = setTimeout(() => {
       checkSessions(0)
@@ -278,7 +304,8 @@ export default function Page({ user, gptHistory, issue }) {
       <div className="text-center mt-24 mx-auto w-5/6 sm:w-min min-w-max text-primaryPink sm:mt-4">
         <div className="semi font-rozhaOne">DoulAi</div>
         <div className="secondary font-semibold mx-auto text-grayPink">
-          Your comprehensive guide to a healthy pregnancy
+          Your comprehensive guide to a healthy pregnancy <br />
+          Subscription: <span className="text-primaryPink">{subscriptions[user.subscription].title}</span>
         </div>
         {
           !paidMember ? 
@@ -336,26 +363,30 @@ export default function Page({ user, gptHistory, issue }) {
           </>
         }
         {
-          !(questionCount >= 5 && !paidMember) && !initialLoad ?
-          <div className="text-center py-2 w-full bg-blend-saturation">
-            <div className="w-min min-w-max mx-auto mb-4">
-              <p className="text-4xl font-rozhaOne text-primaryPink">
-                  Ask anything:
-              </p>
-              <form onSubmit={e => {
-                  if(!loading) {
-                      e.preventDefault()
-                      submitQuery()
-                  }
-              }} action="" className="space-y-4">
-                  <input min={1} onChange={e=>setQuery(e.target.value)} value={query} type="text" className="w-3/4 px-2 py-1 text-primaryPink mx-auto appearance-none outline-none border-primaryPink bg-transparent border-b-2" />
-                  <button disabled={loading} type="submit" className={`px-2 ${!loading ? "text-white" : "text-primaryPink"} flex justify-center disabled:bg-transparent w-1/2 mx-auto py-1 bg-primaryPink hover:bg-rose-400 transition duration-300 ease-in-out rounded`}>
-                      <FontAwesomeIcon className={`${loading ? "animate-spin" : "hidden"} mr-2 w-3 h-3 my-auto`} icon={faSpinner}></FontAwesomeIcon>
-                      {loading ? "Thinking..." : "Send"}
-                  </button>
-              </form>
-            </div>
-          </div> : <p className="secondary text-primaryPink">You've run out of free messages</p>
+          !initialLoad ?
+          <>
+          {
+            !(questionCount >= 5 && !paidMember) ?
+            <div className="text-center py-2 w-full bg-blend-saturation">
+              <div className="w-min min-w-max mx-auto mb-4">
+                <p className="text-4xl font-rozhaOne text-primaryPink">
+                    Ask anything:
+                </p>
+                <form onSubmit={e => {
+                    if(!loading) {
+                        e.preventDefault()
+                        submitQuery()
+                    }
+                }} action="" className="space-y-4">
+                    <input min={1} onChange={e=>setQuery(e.target.value)} value={query} type="text" className="w-3/4 px-2 py-1 text-primaryPink mx-auto appearance-none outline-none border-primaryPink bg-transparent border-b-2" />
+                    <button disabled={loading} type="submit" className={`px-2 ${!loading ? "text-white" : "text-primaryPink"} flex justify-center disabled:bg-transparent w-1/2 mx-auto py-1 bg-primaryPink hover:bg-rose-400 transition duration-300 ease-in-out rounded`}>
+                        <FontAwesomeIcon className={`${loading ? "animate-spin" : "hidden"} mr-2 w-3 h-3 my-auto`} icon={faSpinner}></FontAwesomeIcon>
+                        {loading ? "Thinking..." : "Send"}
+                    </button>
+                </form>
+              </div>
+            </div> : <p className="secondary text-primaryPink">You've run out of free messages</p>
+          }</> : <></>
         }
       </div>
     </div>
