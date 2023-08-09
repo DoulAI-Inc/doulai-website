@@ -313,7 +313,7 @@ export const subscriptions = [
         title: "Free Trial",
         benefits: [
             "5 Messages with Chatbot",
-            "3 Blogs Available"
+            "Access to 3 Blogs"
         ]
     },
     {
@@ -322,7 +322,7 @@ export const subscriptions = [
             "Unlimited Messages with Chatbot",
             "Task List",
             "Calendar",
-            "Access to 20 Blogs"
+            "Access to 3 Blogs"
         ]
     },
     {

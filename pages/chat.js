@@ -326,7 +326,7 @@ export default function Page({ user, gptHistory, issue }) {
                       {
                         obj.role == "assistant" ? 
                         <div className="absolute top-2 -left-2 z-10 flex">
-                          <Image src="/femaleDoctor.jpg" width={40} height={40} className="w-10 h-10 rounded-full" alt="" />
+                          <Image alt="femaleDoctor" src="/femaleDoctor.jpg" width={40} height={40} className="w-10 h-10 rounded-full" alt="" />
                           <span className="my-auto ml-2 font-semibold text-white bg-black/25 px-2 rounded">Dr. Folabi</span>
                         </div>
                         : <></>
@@ -385,7 +385,7 @@ export default function Page({ user, gptHistory, issue }) {
                     </button>
                 </form>
               </div>
-            </div> : <p className="secondary text-primaryPink">You've run out of free messages</p>
+            </div> : <p className="secondary text-primaryPink">{"You've"} run out of free messages</p>
           }</> : <></>
         }
       </div>
