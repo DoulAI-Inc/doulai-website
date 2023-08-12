@@ -39,7 +39,7 @@ const userSchema = new mongoose.Schema({
     {item: String, finished: Boolean}
   ],
   currentDay: Date,
-  googleSub: Number,
+  googleSub: String,
   lastDayChecked: String,
   createdAt: {type: Date, default: Date.now},
   age: Number, //0-3 that corresponds with the age ranges defined in the survey,
