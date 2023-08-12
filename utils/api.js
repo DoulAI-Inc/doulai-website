@@ -39,6 +39,7 @@ const userSchema = new mongoose.Schema({
     {item: String, finished: Boolean}
   ],
   currentDay: Date,
+  googleSub: Number,
   lastDayChecked: String,
   createdAt: {type: Date, default: Date.now},
   age: Number, //0-3 that corresponds with the age ranges defined in the survey,
@@ -302,6 +303,12 @@ export async function checkForUser(usernameOrEmail, _id) {
   return user
 }
 
+export async function checkForGoogleUser(googleSub) {
+  let user = await User.findOne({googleSub})
+  // console.log("User that we found: ", user)
+  return user
+}
+
 export async function loginUser(usernameOrEmail, password) {
   let user = await User.findOne({
     $or: [
@@ -318,6 +325,17 @@ export async function loginUser(usernameOrEmail, password) {
   } else {
     return { success: false, error: "User with that username or email doesn't exist" }
   }
+}
+
+export async function updateUserGoogleSub(user_id, googleSub) {
+  let updated = await User.findOneAndUpdate({user_id}, {
+    $set: {
+      googleSub
+    }
+  }, {
+    new: true
+  })
+  return updated
 }
 
 export async function updateUserDay(user_id, currentDay = null) {
