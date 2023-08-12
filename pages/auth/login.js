@@ -1,11 +1,14 @@
 import Navbar from '@/components/Navbar'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useRouter } from 'next/router'
 import Spinner from '@/components/Spinner'
 import Link from 'next/link'
 import Modal from "react-modal"
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faXmark } from '@fortawesome/free-solid-svg-icons'
+import { GoogleLogin, GoogleOAuthProvider, useGoogleLogin } from '@react-oauth/google'
+import { faGoogle } from '@fortawesome/free-brands-svg-icons'
+import Image from 'next/image'
 
 export default function Page() {
   const router = useRouter()
@@ -18,6 +21,10 @@ export default function Page() {
   const [loading, setLoading] = useState(false)
   const [showingModal, setShowingModal] = useState(false)
   const [forgotEmail, setForgotEmail] = useState("")
+
+  useEffect(()=>{
+    console.log(`${process.env.CLIENT_ID}`)
+  }, [])
 
   const handleSubmit = async () => {
     setLoading(true)
@@ -76,6 +83,19 @@ export default function Page() {
     // }, 5000)
   }
 
+  const googleLogin = useGoogleLogin({
+    onSuccess: async (tokenResponse) => {
+      console.log(tokenResponse)
+      const userInfo = await fetch("https://www.googleapis.com/oauth2/v3/userinfo", {
+        headers: {
+          Authorization: `Bearer ${tokenResponse.access_token}`
+        }
+      }).then(res => res.json())
+      console.log(userInfo) 
+    },
+    onError: error => console.log(error),
+  })
+
   return (
     <div className='flex items-center h-screen'>
       <Link href={"/"}>
@@ -119,17 +139,24 @@ export default function Page() {
                     </div>}
               </div>
             </button>
+            <div>
+              <div className="flex mt-8 flex-col">
+                <div className="secondary font-bold text-primaryPink underline decoration-2 decoration-unsaturatedPink">
+                  Secondary Services:
+                </div>
+                <div className="space-x-2 flex">
+                  <button className='mt-4 mx-auto' onClick={googleLogin}>
+                    <Image src="/google.png" className="w-8 h-8" height={75} width={75} />
+                    {/* <div className='ml-2 small text-gray-400 font-semibold'>
+                      Sign in with Google
+                    </div> */}
+                  </button>
+                </div>
+              </div>
+            </div>
+            
         </div>
-        {/* <Modal
-          isOpen={showingModal}
-          overlayClassName="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50"
-          onRequestClose={() => setShowingModal(false)}
-          ariaHideApp={false} // Added to prevent the warning about appElement not being defined
-        >
-          <p className="text-xl font-bold">
-            Hi
-          </p>
-        </Modal> */}
+
         {
           showingModal ?
           <div className="fixed w-full left-0 top-0 h-full bg-black/30">

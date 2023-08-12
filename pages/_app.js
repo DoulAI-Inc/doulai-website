@@ -1,4 +1,5 @@
 import '@/styles/globals.css'
+import { GoogleOAuthProvider } from '@react-oauth/google'
 import { Inter } from 'next/font/google'
 import { useRouter } from 'next/router'
 import { useEffect, useRef } from 'react'
@@ -23,6 +24,10 @@ export default function App({ Component, pageProps }) {
   }, [])
 
   return (
-      <Component {...pageProps} />
+    <>
+      <GoogleOAuthProvider clientId={`827758096364-76r62ueo1633054u4ur1dkf5nva7li1s.apps.googleusercontent.com`}>
+        <Component {...pageProps} />
+      </GoogleOAuthProvider>
+    </>
   )
 }
