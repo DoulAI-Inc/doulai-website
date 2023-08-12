@@ -14,10 +14,10 @@ async function handler(req, res) {
     if(googleProfile) {
         //Log in via google oauth
         let data = await checkForGoogleUser(googleProfile.sub)
-        if(!data || !data.success) return res.json({success: false, error: "Don't recognize a user registered with that google account"})
-        req.session.user = obtainSessionUser(data.user)
+        if(!data) return res.json({success: false, error: "Don't recognize a user registered with that google account"})
+        req.session.user = obtainSessionUser(data)
         await req.session.save()
-        return res.json({data})
+        return res.json({success: true})
     } else {
         let data = await loginUser(usernameOrEmail, password);
         if(!usernameOrEmail || !password) {
