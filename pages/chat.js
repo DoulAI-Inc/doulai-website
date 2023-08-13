@@ -267,7 +267,8 @@ export default function Page({ user }) {
             "Content-Type" : "application/json"
         },
         body: JSON.stringify({
-            query
+            query,
+            gptHistory: queriesAndResponses
         })
     }).then(res => {
       return res.json()
