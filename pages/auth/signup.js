@@ -19,6 +19,7 @@ export default function Page() {
   const [showingGoogleModal, setShowingGoogleModal] = useState(false)
   const [googleLoading, setGoogleLoading] = useState(false)
   const [googleDisabled, setGoogleDisabled] = useState(false)
+  const [agreed, setAgreed] = useState(false)
 
   const signup = async ({username, email, password, googleProfile}) => {
     
@@ -121,7 +122,12 @@ export default function Page() {
       <form
         onSubmit={(e) => {
           e.preventDefault();
-          handleSubmit();
+          if(agreed) {
+            handleSubmit()
+          } else {
+            alert("Please agree to the Terms and Conditions to create an account")
+          }
+
         }}
         className={`mt-8 w-4/5 sm:w-5/12 bg-lightGreen mx-auto px-10 py-6 text-center rounded font-playfair`}
       >
@@ -159,6 +165,14 @@ export default function Page() {
             type="password"
             className="pb-0.5 border-b-2 border-primaryPink bg-inherit outline-none w-1/2"
           />
+          <div className="flex align-baseline text-grayPink small mt-2">
+          <input onClick={(e) => {
+            console.log(!agreed)
+            setAgreed(!agreed)
+          }} className="appearance-none my-auto mr-2 h-3 w-3 md:h-4 md:w-4 border-2 rounded border-primaryPink checked:border-grayPink checked:bg-grayPink" checked={agreed} value={agreed} type="checkbox" name="" id="" />
+          Agree to <Link className="ml-1 hover:text-primaryPink underline decoration-2 transition-all duration-300 ease-in-out font-bold" href={"/tac"}>Terms and Conditions</Link>
+          </div>
+
           <button
             disabled={submitDisabled}
             type="submit"

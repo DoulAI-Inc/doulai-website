@@ -11,7 +11,7 @@ export default function Page() {
           <Link href={"/"}>
             <FontAwesomeIcon className="w-8 h-8 hover:text-unsaturatedPink duration-300 transition ease-in-out fixed cursor-pointer text-primaryPink top-4 right-4" icon={faXmark}></FontAwesomeIcon>
           </Link>
-          <div className="primaryPink mt-20 text-center w-min underline decoration-8 pb-2 decoration-grayPink min-w-max mx-auto text-primaryPink primary font-questrial font-bold">
+          <div className="primaryPink pb-8 mt-20 text-center w-min underline decoration-8 pb-2 decoration-grayPink min-w-max mx-auto text-primaryPink primary font-questrial font-bold">
             Terms and Conditions
           </div>
           <div className="flex flex-col space-y-4 mt-6">
