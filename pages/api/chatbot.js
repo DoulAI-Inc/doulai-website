@@ -35,6 +35,7 @@ async function handler(req, res) {
         //Need to add some error handling
         return res.json({success: true, response})
     } catch (error) {
+        console.log("Error: ", error)
         return res.json({success: false})
     }
 }
