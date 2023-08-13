@@ -25,8 +25,10 @@ async function handler(req, res) {
         //     let sectionContent = pastQuestions.sections[0].content
         //     sectionContent = sectionContent.map(s => {return {role: s.role, content: s.content}})
         //     console.log("Section Content: ", sectionContent)
+        gptHistory = gptHistory.map(s => {return {role: s.role, content: s.content}})
         openAiBot.setMessages(gptHistory)
         // }
+        console.log("Sending")
         let response = await openAiBot.question(query)
     
         //We have user and assistant roles

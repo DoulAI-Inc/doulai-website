@@ -261,6 +261,7 @@ export default function Page({ user }) {
         setLoading(false)
       }
     }, 60000 * 3)
+    console.log("Queries etc...", queriesAndResponses)
     let data = await fetch('/api/chatbot', {
         method: "POST",
         headers: {
@@ -273,6 +274,7 @@ export default function Page({ user }) {
     }).then(res => {
       return res.json()
     })
+    console.log(data)
     foundResult = data.success
     if(foundResult) {
       setLoading(false)
