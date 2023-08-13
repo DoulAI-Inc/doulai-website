@@ -15,7 +15,7 @@ async function handler(req, res) {
     
         return res.json({success: true, openSession})
     } else if(req.method == "POST") {
-        let {status} = req.body
+        let {status, gptHistory} = req.body
 
         console.log("Updating......, status is ", status)
     

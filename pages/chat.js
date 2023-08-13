@@ -211,7 +211,8 @@ export default function Page({ user }) {
           "Content-Type" : "application/json"
         },
         body: JSON.stringify({
-          status: false
+          status: false,
+          gptHistory: queriesAndResponses
         })
       })
     }
@@ -225,7 +226,8 @@ export default function Page({ user }) {
           "Content-Type" : "application/json"
         },
         body: JSON.stringify({
-          status: false
+          status: false,
+          gptHistory: queriesAndResponses
         })
       })
     }
