@@ -20,6 +20,8 @@ import update from "../api/demographics/update"
 import DisplayStat from "@/components/DisplayStat"
 import obtainSessionUser from "@/utils/obtainSessionUser"
 import SubscriptionCard from "@/components/SubscriptionCard"
+import { useGoogleLogin } from "@react-oauth/google"
+import Image from "next/image"
 
 export const getServerSideProps = withIronSessionSsr(async function ({
   req,
@@ -131,7 +133,38 @@ ironOptions);
     let hasOneDemogrpahic = false
     hasOneDemogrpahic = Number.isInteger(user.age) || user.country || user.region || Number.isInteger(user.incomeBracket) || Number.isInteger(user.raceEthnicity) || Number.isInteger(user.education) || Number.isInteger(user.pregnancyStatus)
     
-
+    const googleLogin = useGoogleLogin({
+      onSuccess: async (tokenResponse) => {
+        console.log(tokenResponse)
+        const userInfo = await fetch("https://www.googleapis.com/oauth2/v3/userinfo", {
+          headers: {
+            Authorization: `Bearer ${tokenResponse.access_token}`
+          }
+        }).then(res => res.json())
+        const data = await fetch("/api/google/addGoogleSub", {
+          method: "POST",
+          headers: {
+            "Content-Type":"application/json"
+          },
+          body: JSON.stringify({
+            googleSub: userInfo.sub
+          })
+        }).then(res => res.json())
+        console.log("Data: ", data)
+        if(data.success) {
+          alert("Added Google Account!")
+          router.reload()
+          return
+        } else {
+          alert(`Error: ${data.error}`)
+          return
+        }
+      },
+      onError: (error) => {
+        console.log(error)
+        alert(error)
+      }
+    })
 
     return (
         <div>
@@ -187,6 +220,22 @@ ironOptions);
             </div></>
             }
           </div>
+          {
+            user.googleSub ? <></> : 
+            <div className="flex mt-8 mx-auto w-min min-w-max flex-col">
+              <div className="secondary font-bold text-primaryPink underline decoration-2 decoration-unsaturatedPink">
+                Setup Login With:
+              </div>
+              <div className="space-x-2 flex">
+                <button className='mt-4 mx-auto' onClick={googleLogin}>
+                  <Image src="/google.png" className="w-7 h-7 md:w-8 md:h-8 hover:scale-110 transition-all duration-300 ease-in-out" height={75} width={75} />
+                  {/* <div className='ml-2 small text-gray-400 font-semibold'>
+                    Sign in with Google
+                  </div> */}
+                </button>
+              </div>
+            </div>
+          }
           {/* <div className="flex gap-4 mt-4 w-3/4 mx-auto">
             {
               subscriptions.map((subscription) => (
