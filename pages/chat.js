@@ -178,10 +178,10 @@ export default function Page({ user }) {
           }
           console.log("History Section: ", reversed)
           setQueriesAndResponses(reversed)
-          setLoadingPast(false)
           console.log("\n\nCount Final:", count)
           setQuestions(count)
       }
+      setLoadingPast(false)
       let stat = await fetch("/api/sessions", {
         method: "POST",
         headers: {
