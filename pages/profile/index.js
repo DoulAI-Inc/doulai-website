@@ -2,9 +2,7 @@ import { withIronSessionSsr } from "iron-session/next"
 import { ironOptions } from "@/utils/ironConfig"
 import { checkForUser, connectMongo } from "@/utils/api"
 import Navbar from "@/components/Navbar"
-import { useEffect, useState } from "react"
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
-import { faCross, faListCheck, faPenNib, faTrash, faXmark } from "@fortawesome/free-solid-svg-icons"
+import { useState } from "react"
 import { useRouter } from "next/router"
 import {
   ages,
@@ -14,14 +12,12 @@ import {
   incomeBrackets,
   pregnancyStatuses,
   raceEthnicities,
-  subscriptions,
 } from "@/utils/standards";
-import update from "../api/demographics/update"
 import DisplayStat from "@/components/DisplayStat"
 import obtainSessionUser from "@/utils/obtainSessionUser"
-import SubscriptionCard from "@/components/SubscriptionCard"
 import { useGoogleLogin } from "@react-oauth/google"
 import Image from "next/image"
+import {Head} from "next/head"
 
 export const getServerSideProps = withIronSessionSsr(async function ({
   req,

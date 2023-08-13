@@ -7,7 +7,11 @@ export default function Document() {
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link href="https://fonts.googleapis.com/css2?family=Questrial&family=Rozha+One&display=swap" rel="stylesheet" /> 
-        </Head>
+          <meta name="author" content="King-Diorr Willsun" />
+          <meta
+  name="description"
+  content="Check out my website at kingcode.dev or take a look at my work on github.com/kdw1" />
+      </Head>
       <body>
         <Main />
         <NextScript />
