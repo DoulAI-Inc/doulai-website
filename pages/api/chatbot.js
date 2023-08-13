@@ -16,6 +16,7 @@ async function handler(req, res) {
     
         console.log(req.body)
         let { query, sectionName, gptHistory } = req.body
+        console.log(gptHistory)
         console.log(query)    
         let user = await checkForUser(req.session.user.username)
     
@@ -24,7 +25,7 @@ async function handler(req, res) {
         //     let sectionContent = pastQuestions.sections[0].content
         //     sectionContent = sectionContent.map(s => {return {role: s.role, content: s.content}})
         //     console.log("Section Content: ", sectionContent)
-            openAiBot.setMessages(gptHistory)
+        openAiBot.setMessages(gptHistory)
         // }
         let response = await openAiBot.question(query)
     
