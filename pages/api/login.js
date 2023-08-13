@@ -14,6 +14,7 @@ async function handler(req, res) {
     if(googleProfile) {
         //Log in via google oauth
         let data = await checkForGoogleUser(googleProfile.sub)
+        console.log("Google User: ", data)
         if(!data) return res.json({success: false, error: "Don't recognize a user registered with that google account"})
         req.session.user = obtainSessionUser(data)
         await req.session.save()

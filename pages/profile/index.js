@@ -182,7 +182,9 @@ ironOptions);
       
                 </div>
               </div> : 
-              <></>
+              <> <div className="mx-auto text-grayPink mt-8">
+              <div className={`text-xl text-center semimd:text-3xl lg:text-4xl font-semibold`}>Fill out the questionnaire on the Home Page</div>
+            </div></>
             }
           </div>
           {/* <div className="flex gap-4 mt-4 w-3/4 mx-auto">

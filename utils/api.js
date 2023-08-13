@@ -39,7 +39,7 @@ const userSchema = new mongoose.Schema({
     {item: String, finished: Boolean}
   ],
   currentDay: Date,
-  googleSub: String,
+  googleSub: Number,
   lastDayChecked: String,
   createdAt: {type: Date, default: Date.now},
   age: Number, //0-3 that corresponds with the age ranges defined in the survey,
@@ -304,6 +304,7 @@ export async function checkForUser(usernameOrEmail, _id) {
 }
 
 export async function checkForGoogleUser(googleSub) {
+  console.log("Sub: ", googleSub)
   let user = await User.findOne({googleSub})
   // console.log("User that we found: ", user)
   return user
