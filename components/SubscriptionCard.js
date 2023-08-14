@@ -11,7 +11,7 @@ export default function SubscriptionCard({subscription, activeSubscription, spli
             </>: null}
             <ul className="flex w-3/4 mt-2 flex-col text-white questrial">
                 {subscription.benefits.map((benefit, i) => (
-                    <li className="small">{benefit}</li>
+                    <li key={`cardItem${i}`} className="small">{benefit}</li>
                 ))}
             </ul>
         </div>
