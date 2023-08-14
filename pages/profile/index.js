@@ -241,8 +241,8 @@ ironOptions);
           <div className="flex gap-4 mt-4 mb-8 w-3/4 mx-auto">
 
             {
-              subscriptions.map((subscription) => (
-                <SubscriptionCard activeSubscription={user.subscription} split={subscriptions.length} subscription={subscription} />
+              subscriptions.map((subscription, i) => (
+                <SubscriptionCard key={`card${i}`} activeSubscription={user.subscription} split={subscriptions.length} subscription={subscription} />
               ))
             }
           </div>
