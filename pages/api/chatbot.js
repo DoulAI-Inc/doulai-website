@@ -21,7 +21,7 @@ async function handler(req, res) {
         let user = await checkForUser(req.session.user.username)
         setTimeout(() => {
             
-        }, (10000));
+        }, (15000));
         // let pastQuestions = await getGptHistory(user._id)
         // if(pastQuestions) {
         //     let sectionContent = pastQuestions.sections[0].content
