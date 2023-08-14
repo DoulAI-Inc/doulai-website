@@ -3,7 +3,6 @@ import { loginUser, connectMongo, addToGptHistorySection, checkForUser, getGptHi
 import { withIronSessionApiRoute } from "iron-session/next"
 import { sendEmail } from "@/utils/mailing";
 import { OpenaiBot, openAiBot } from "@/utils/gpt";
-import { OpenAIStream, StreamingTextResponse } from "ai";
 
 export default withIronSessionApiRoute(handler, ironOptions)
 
@@ -31,13 +30,13 @@ async function handler(req, res) {
         // }
         console.log("Sending")
         let response = await openAiBot.question(query)
-        let stream = OpenAiStream(response)
+
         //We have user and assistant roles
         let messagesToSave = openAiBot.messages.slice(0, 25)
         console.log("Messages: ", messagesToSave) //obtains the 50 responses we'll be saving
         await addToGptHistorySection(user._id, 0, null, messagesToSave)
         //Need to add some error handling
-        return new StreamingTextResponse({success: true, response})
+        return res.json({success: true, response})
     } catch (error) {
         console.log("Error: ", error)
         return res.json({success: false})
