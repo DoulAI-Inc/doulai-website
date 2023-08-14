@@ -269,7 +269,7 @@ export default function Page({ user }) {
         alert("Small error with chatbot, ask again or come back later")
         setLoading(false)
       }
-    }, 60000 * 1)
+    }, 30000 * 1)
     console.log("Queries etc...", queriesAndResponses)
     let data = await fetch('/api/chatbot', {
         method: "POST",
