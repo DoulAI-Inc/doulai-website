@@ -128,6 +128,7 @@ export default function Page({ user }) {
   const [initialLoad, setInitialLoad] = useState(true)
 
   const timeoutRef = useRef()
+  const queriesAndResponsesRef = useRef()
 
   
 
@@ -163,9 +164,10 @@ export default function Page({ user }) {
       console.log("History: ", gptHistory)
       if(gptHistory) {
         setQueriesAndResponses([])
+        queriesAndResponsesRef.current = []
           console.log("History: ", gptHistory)
           let sectionContent = gptHistory.sections[0].content
-          let reversed = []
+          // let reversed = []
           console.log("Section Content Length: " + sectionContent.length)
           for(let i = 0; i < sectionContent.length; i++) {
             console.log("Content: ", sectionContent[i])
@@ -174,10 +176,11 @@ export default function Page({ user }) {
               count++
               console.log("Count Now: ", count)
             }
-            reversed[i] = sectionContent[sectionContent.length - 1 - i]
+            // reversed[i] = sectionContent[sectionContent.length - 1 - i]
           }
-          console.log("History Section: ", reversed)
-          setQueriesAndResponses(reversed)
+          console.log("History Section: ", sectionContent)
+          setQueriesAndResponses(sectionContent)
+          queriesAndResponsesRef.current = sectionContent
           console.log("\n\nCount Final:", count)
           setQuestions(count)
       }
@@ -205,6 +208,8 @@ export default function Page({ user }) {
     }
 
     const leaveFunc = async (e) => {
+      let gptHistory = queriesAndResponsesRef.current
+      console.log("Stuff: ", gptHistory)
       await fetch("/api/sessions", {
         method: "POST",
         headers: {
@@ -212,7 +217,7 @@ export default function Page({ user }) {
         },
         body: JSON.stringify({
           status: false,
-          gptHistory: queriesAndResponses
+          gptHistory
         })
       })
     }
@@ -220,6 +225,8 @@ export default function Page({ user }) {
     const leaveBrowserFunc = async (e) => {
       e.preventDefault()
       e.returnValue = ""
+      let gptHistory = queriesAndResponsesRef.current
+      console.log("Stuff: ", gptHistory)
       await fetch("/api/sessions", {
         method: "POST",
         headers: {
@@ -227,7 +234,7 @@ export default function Page({ user }) {
         },
         body: JSON.stringify({
           status: false,
-          gptHistory: queriesAndResponses
+          gptHistory
         })
       })
     }
@@ -284,6 +291,7 @@ export default function Page({ user }) {
       additions.unshift({content: response, role: "assistant"})
       setQuestions(questions + 1)
       setQueriesAndResponses([...additions, ...queriesAndResponses])
+      queriesAndResponsesRef.current = [...additions, ...queriesAndResponses]
     } else if(!foundResult) {
       clearTimeout(timeout)
       alert("Small error with chatbot, ask again or come back later")

@@ -1,5 +1,5 @@
 import { ironOptions } from "@/utils/ironConfig";
-import { loginUser, connectMongo, getUserAiSession, setAiSession } from "@/utils/api"
+import { loginUser, connectMongo, getUserAiSession, setAiSession, addToGptHistorySection } from "@/utils/api"
 import { withIronSessionApiRoute } from "iron-session/next"
 import { sendEmail } from "@/utils/mailing";
 
@@ -15,10 +15,15 @@ async function handler(req, res) {
     
         return res.json({success: true, openSession})
     } else if(req.method == "POST") {
-        let {status, gptHistory} = req.body
+        let { status, gptHistory } = req.body
 
         console.log("Updating......, status is ", status)
-    
+        console.log(req.session.user._id)
+        if(gptHistory && gptHistory?.length > 0) {
+            console.log("History passed")
+            console.log(gptHistory)
+            await addToGptHistorySection(req.session.user._id, 0, null, gptHistory)
+        }
         let updated = await setAiSession(req.session.user.user_id, status)
         console.log(`Updated`, updated)
         if(updated) return res.json({success: true})

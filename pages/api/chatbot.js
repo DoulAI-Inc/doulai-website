@@ -18,7 +18,7 @@ async function handler(req, res) {
         let { query, sectionName, gptHistory } = req.body
         console.log(gptHistory)
         console.log(query)    
-        let user = await checkForUser(req.session.user.username)
+        // let user = await checkForUser(req.session.user.username)
     
         // let pastQuestions = await getGptHistory(user._id)
         // if(pastQuestions) {
@@ -34,7 +34,7 @@ async function handler(req, res) {
         //We have user and assistant roles
         let messagesToSave = openAiBot.messages.slice(0, 25)
         console.log("Messages: ", messagesToSave) //obtains the 50 responses we'll be saving
-        await addToGptHistorySection(user._id, 0, null, messagesToSave)
+        // await addToGptHistorySection(user._id, 0, null, messagesToSave)
         //Need to add some error handling
         return res.json({success: true, response})
     } catch (error) {
