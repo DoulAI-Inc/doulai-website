@@ -20,8 +20,8 @@ async function handler(req, res) {
         console.log(query)    
         let user = await checkForUser(req.session.user.username)
         setTimeout(() => {
-            
-        }, (15000));
+            console.log("Stop")
+        }, (10000));
         // let pastQuestions = await getGptHistory(user._id)
         // if(pastQuestions) {
         //     let sectionContent = pastQuestions.sections[0].content
