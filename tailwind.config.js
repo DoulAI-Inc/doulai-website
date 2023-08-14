@@ -6,6 +6,9 @@ module.exports = {
     './app/**/*.{js,ts,jsx,tsx,mdx}',
   ],
   theme: {
+    listStyleType: {
+      roman: 'upper-roman',
+    },
     screens: {
       'sm': '640px',
       // => @media (min-width: 640px) { ... }

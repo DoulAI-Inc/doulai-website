@@ -310,13 +310,16 @@ export const pregnancyStatuses = [
 
 export const subscriptions = [
     {
+        index: 0,
         title: "Free Trial",
         benefits: [
             "5 Messages with Chatbot",
             "Access to 3 Blogs"
-        ]
+        ],
+        bannerImg: "https://images.unsplash.com/photo-1554755229-ca4470e07232?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=387&q=80"
     },
     {
+        index: 1,
         title: "Regular Membership",
         benefits: [
             "Unlimited Messages with Chatbot",
@@ -326,6 +329,7 @@ export const subscriptions = [
         ]
     },
     {
+        index: 2,
         title: "Premium Membership",
         benefits: [
             "Regular Benefits",

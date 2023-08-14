@@ -12,12 +12,14 @@ import {
   incomeBrackets,
   pregnancyStatuses,
   raceEthnicities,
+  subscriptions,
 } from "@/utils/standards";
 import DisplayStat from "@/components/DisplayStat"
 import obtainSessionUser from "@/utils/obtainSessionUser"
 import { useGoogleLogin } from "@react-oauth/google"
 import Image from "next/image"
 import {Head} from "next/head"
+import SubscriptionCard from "@/components/SubscriptionCard"
 
 export const getServerSideProps = withIronSessionSsr(async function ({
   req,
@@ -169,7 +171,7 @@ ironOptions);
               <span className='font-semibold semi text-grayPink'>Hey</span> {user.username}
             </div>
             <div className={`secondary font-bold mx-auto text-primaryPink mt-2 text-center`}>
-              <span className="text-grayPink font-semibold">Email: </span>{user.email}
+              <span className="text-grayPink font-semibold">Email: </span>{user.email} 
             </div>
             <div className={`secondary font-bold mx-auto text-grayPink text-center`}>
               {`${days[(new Date()).getDay()]}, ${(new Date()).toLocaleDateString()}`}
@@ -232,13 +234,18 @@ ironOptions);
               </div>
             </div>
           }
-          {/* <div className="flex gap-4 mt-4 w-3/4 mx-auto">
+          <p className="text-center mx-auto semi font-semibold mt-8">
+            <span className="text-grayPink">Subscription:</span> <span className="text-primaryPink">{subscriptions[user.subscription].title}</span>
+          </p>
+
+          <div className="flex gap-4 mt-4 mb-8 w-3/4 mx-auto">
+
             {
               subscriptions.map((subscription) => (
-                <SubscriptionCard split={subscriptions.length} subscription={subscription} />
+                <SubscriptionCard activeSubscription={user.subscription} split={subscriptions.length} subscription={subscription} />
               ))
             }
-          </div> */}
+          </div>
         </div>
         )
   }
