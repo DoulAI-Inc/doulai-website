@@ -16,6 +16,7 @@ async function handler(req, res) {
     
         console.log(req.body)
         let { query, sectionName, gptHistory } = req.body
+        console.log("Hello?")
         console.log(gptHistory)
         console.log(query)    
         // let user = await checkForUser(req.session.user.username)
@@ -25,8 +26,16 @@ async function handler(req, res) {
         //     let sectionContent = pastQuestions.sections[0].content
         //     sectionContent = sectionContent.map(s => {return {role: s.role, content: s.content}})
         //     console.log("Section Content: ", sectionContent)
-        gptHistory = gptHistory.map(s => {return {role: s.role, content: s.content}})
+        gptHistory = gptHistory.map(s => {return s.role != "system" ? {role: s.role, content: s.content} : null})
+        let user = req.session.user
+        // console.log("User: ", user)
+        let hasAll = Number.isInteger(user.age) && user.country && user.region && Number.isInteger(user.incomeBracket) && Number.isInteger(user.raceEthnicity) && Number.isInteger(user.education) && Number.isInteger(user.pregnancyStatus)
         openAiBot.setMessages(gptHistory)
+        if(hasAll) {
+            console.log("has demographics")
+            openAiBot.setDemographicMessage(user)
+        }
+        
         // }
         console.log("Sending")
         let response = await openAiBot.question(query)

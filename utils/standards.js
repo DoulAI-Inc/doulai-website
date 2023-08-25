@@ -2,6 +2,9 @@ export const ages = ["16-25", "25-46", "46-65", "65+"]
 // All countries
 // length 252
 
+export function getCountry(countryName) {
+    return (countries.filter(c => c.code == countryName))[0].name
+}
 export const days = [
     "Monday",
     "Tuesday",
