@@ -315,6 +315,7 @@ export const subscriptions = [
     {
         index: 0,
         title: "Free Trial",
+        price: "Free",
         benefits: [
             "5 Messages with Chatbot",
             "Access to 3 Blogs"
@@ -324,6 +325,8 @@ export const subscriptions = [
     {
         index: 1,
         title: "Regular Membership",
+        price: "$15/month",
+        priceId: "price_1NjEK5DfNByv3uXPRUiys2d6",
         benefits: [
             "Unlimited Messages with Chatbot",
             "Task List",
@@ -334,6 +337,8 @@ export const subscriptions = [
     {
         index: 2,
         title: "Premium Membership",
+        price: "$25/month",
+        priceId: "price_1NjEKODfNByv3uXPTwMmx2PK",
         benefits: [
             "Regular Benefits",
             "Access to all Blogs"

@@ -20,6 +20,11 @@ import { useGoogleLogin } from "@react-oauth/google"
 import Image from "next/image"
 import {Head} from "next/head"
 import SubscriptionCard from "@/components/SubscriptionCard"
+import CheckoutForm from "@/components/CheckoutForm"
+import { loadStripe } from "@stripe/stripe-js"
+import { Elements } from "@stripe/react-stripe-js"
+
+const stripePromise = loadStripe(`${process.env.STRIPE_KEY}`);
 
 export const getServerSideProps = withIronSessionSsr(async function ({
   req,
@@ -66,6 +71,8 @@ ironOptions);
     const [todos, setTodos] = useState(user.todos ?? [])
     const [todoLabel, setTodoLabel] = useState("Submit")
     const [disableAddTodo, setDisableAddTodo] = useState(false)
+    const [showCheckout, setShowCheckout] = useState(false)
+    const [currentSubcription, setCurrentSubscription] = useState(user.subscription)
 
     const handleFormSubmit = async ({age = null, country = null, region = null, incomeBracket = null, raceEthnicity = null, personalRaceDefiniton = null, education = null, personalEducationDefinition = null, pregnancyStatus = null, email = null, username = null, password = null, trimester = null, daysIntoTrimester = null}) => {
       console.log({
@@ -164,8 +171,18 @@ ironOptions);
       }
     })
 
+    const upgradeTo = async(i) => {
+      setCurrentSubscription(i)
+      setShowCheckout(true)
+    }
     return (
         <div>
+          {
+            showCheckout ?
+            <Elements stripe={stripePromise}>
+              <CheckoutForm close={() => setShowCheckout(false)} subscription={currentSubcription} />
+            </Elements> : null
+          }
           <Navbar user={user}></Navbar>
             <div className={`text-3xl md:text-5xl font-bold mx-auto text-primaryPink text-center mt-8`}>
               <span className='font-semibold semi text-grayPink'>Hey</span> {user.username}
@@ -238,11 +255,10 @@ ironOptions);
             <span className="text-grayPink">Subscription:</span> <span className="text-primaryPink">{subscriptions[user.subscription].title}</span>
           </p>
 
-          <div className="flex gap-4 mt-4 mb-8 w-3/4 mx-auto">
-
+          <div className="flex gap-4 mt-4 mb-8 z-0 w-3/4 mx-auto">
             {
               subscriptions.map((subscription, i) => (
-                <SubscriptionCard key={`card${i}`} activeSubscription={user.subscription} split={subscriptions.length} subscription={subscription} />
+                <SubscriptionCard showingCheckout={showCheckout} upgradeTo={() => upgradeTo(i)} key={`card${i}`} activeSubscription={user.subscription} split={subscriptions.length} subscription={subscription} />
               ))
             }
           </div>
