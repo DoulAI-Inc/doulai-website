@@ -3,9 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "upgradeAll": "node changeSubscriptions.mjs",
+    "dev": "concurrently \"next dev\" \"npm run upgradeAll\"",
     "build": "next build",
-    "start": "next start",
+    "start": "concurrently \"next start\" \"npm run upgradeAll\"",
     "lint": "next lint"
   },
   "dependencies": {
@@ -19,6 +20,7 @@
     "aos": "^2.3.4",
     "autoprefixer": "10.4.14",
     "axios": "^1.4.0",
+    "concurrently": "^8.2.1",
     "dotenv": "^16.3.1",
     "eslint": "8.44.0",
     "eslint-config-next": "13.4.9",
@@ -26,6 +28,7 @@
     "mongodb": "^5.7.0",
     "mongoose": "^7.3.4",
     "next": "13.4.9",
+    "node-emoji": "^2.1.0",
     "nodemailer": "^6.9.3",
     "openai": "^3.3.0",
     "openai-edge": "^1.2.2",
@@ -34,7 +37,7 @@
     "react-datepicker": "^4.16.0",
     "react-dom": "18.2.0",
     "react-modal": "^3.16.1",
-    "stripe": "^12.16.0",
+    "stripe": "^12.18.0",
     "tailwindcss": "3.3.2"
   }
 }

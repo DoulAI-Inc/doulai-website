@@ -1,4 +1,4 @@
-import mongoose, { mongo } from "mongoose"
+import mongoose from "mongoose"
 
 const uri = process.env.MONGO_URI
 import { convertHexToBuffer, deriveKeyFromPassword, encryptPassword } from '@/utils/encryptPassword';
@@ -166,6 +166,27 @@ export async function createGptHistory(user_id, name, content) {
   await gptHistory.save()
 }
 
+export async function changeSubscriptionTo(idOrEmail, subscriptionStatus) {
+  if(subscriptionStatus < 0 || subscriptionStatus > 2) {
+    return {success: false, error: "Index is out of bounds"}
+  }
+  if(!subscriptionStatus) {
+    return {success: false, error: "No Subscription Status provided"}
+  }
+  let updated = await User.findOneAndUpdate({
+    $or: [
+      {user_id: idOrEmail},
+      {email: idOrEmail}
+    ]
+  }, {
+    $set: {
+      subscription: subscriptionStatus
+    }
+  }, {
+    new: true
+  })
+  return {success: true, user: updated}
+}
 export async function addToGptHistorySection(user_id, section, name = null, content) {
   let found = await GptHistory.findOne({user_id})
   console.log(found)
