@@ -31,7 +31,7 @@ export default function SubscriptionCard({
         {subscription.index == activeSubscription ? (
           <>
             <FontAwesomeIcon
-              className="px-2 py-1 w-min min-w-max rounded-full text-primaryPink bg-white"
+              className="px-2 py-1 w-4 rounded-full text-primaryPink bg-white"
               icon={faCheck}
             ></FontAwesomeIcon>
           </>

@@ -103,6 +103,10 @@ body {
   .primary {
     @apply  text-3xl md:text-4xl lg:text-7xl
   }
+
+  .large {
+    @apply text-xl lg:text-2xl 
+  }
   
   .secondary {
     @apply text-sm md:text-lg lg:text-xl 

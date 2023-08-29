@@ -255,7 +255,7 @@ ironOptions);
             <span className="text-grayPink">Subscription:</span> <span className="text-primaryPink">{subscriptions[user.subscription].title}</span>
           </p>
 
-          <div className="flex gap-4 mt-4 mb-8 z-0 w-3/4 mx-auto">
+          <div className="flex gap-4 mt-8 mb-8 z-0 w-3/4 mx-auto">
             {
               subscriptions.map((subscription, i) => (
                 <SubscriptionCard showingCheckout={showCheckout} upgradeTo={() => upgradeTo(i)} key={`card${i}`} activeSubscription={user.subscription} split={subscriptions.length} subscription={subscription} />
