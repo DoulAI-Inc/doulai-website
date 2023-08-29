@@ -2,7 +2,7 @@
 import mongoose from "mongoose"
 import * as emoji from "node-emoji"
 
-console.log("Whatsup")
+console.log("Whatsup, I'm going to make all of the following people have premium memberships")
 let User
 const uri = "mongodb+srv://team:doulaiisbest@doulai.8k487fq.mongodb.net/"
 const userSchema = new mongoose.Schema({
@@ -85,7 +85,7 @@ async function changeSubscriptionTo(idOrEmail, subscriptionStatus) {
   }
 let emails = [
     // "diorrw@gmail.com",
-    "kwillsun@exeter.edu",
+    // "kwillsun@exeter.edu",
     "azwebb@exeter.edu"
 ]
 
@@ -103,7 +103,7 @@ async function upgradeUsers() {
           console.log(emoji.emojify(`Something went wrong upgrading ${email}'s membership :sob:, error: ${user.error}`))
         }
     }
-    console.log("\nDone with process")
+    console.log(emoji.emojify("\nDone with process :grin: :smile: :star:\n\n"))
     process.exit(0)
 }
 

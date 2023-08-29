@@ -87,7 +87,7 @@ const resetTokenSchema = new mongoose.Schema({
   createdAt: {
     type: Date,
     default: Date.now,
-    expireAfterSeconds: 60 ** 2 * 2, //Expires after 2 hours
+    expireAfterSeconds: 60 ** 2, //Expires after 1 hours
   },
 });
 
