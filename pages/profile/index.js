@@ -24,7 +24,7 @@ import CheckoutForm from "@/components/CheckoutForm"
 import { loadStripe } from "@stripe/stripe-js"
 import { Elements } from "@stripe/react-stripe-js"
 
-const stripePromise = loadStripe(`${process.env.STRIPE_KEY}`);
+const stripePromise = loadStripe(`${process.env.STRIPE_PUBLIC_KEY}`);
 
 export const getServerSideProps = withIronSessionSsr(async function ({
   req,
