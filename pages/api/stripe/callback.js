@@ -1,7 +1,6 @@
 import { changeSubscriptionTo, connectMongo } from "@/utils/api";
 import { ironOptions } from "@/utils/ironConfig";
 import { subscriptions } from "@/utils/standards";
-import { Router } from "express";
 import { withIronSessionApiRoute } from "iron-session/next"
 export default withIronSessionApiRoute(handler, ironOptions)
 

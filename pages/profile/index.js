@@ -175,6 +175,7 @@ ironOptions);
       setCurrentSubscription(i)
       setShowCheckout(true)
     }
+    
     return (
         <div>
           {/* {
