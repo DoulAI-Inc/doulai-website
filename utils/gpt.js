@@ -1,4 +1,4 @@
-import { Configuration, OpenAIApi } from "openai";
+import { Configuration, OpenAIApi, ResponseTypes } from "openai-edge"
 import { ages, educationLevels, getCountry, incomeBrackets, raceEthnicities, trimesters } from "./standards";
 
 const configuration = new Configuration({
@@ -60,14 +60,14 @@ export class OpenaiBot {
         if (query) {
             this.setMessages([this.systemMessage, ...this.messages])
             this.messages.push({"role": "user", "content": query})
-            chat = await openai.createChatCompletion({
-                model: "gpt-3.5-turbo", messages: this.messages
+            return await openai.createChatCompletion({
+                model: "gpt-3.5-turbo", messages: this.messages,
+                stream: true
             })
         }
-        console.log("Chat: ", chat.data.choices)
-        let reply = chat.data.choices[0].message.content
-        this.messages.push({"role": "assistant", "content": reply})
-        return reply
+        // console.log("Chat: ", chat.data.choices)
+        // let reply = chat.data.choices[0].message.content
+        // this.messages.push({"role": "assistant", "content": reply})
     }
 }
 

@@ -4,6 +4,9 @@ import { withIronSessionApiRoute } from "iron-session/next"
 import { sendEmail } from "@/utils/mailing";
 import { OpenaiBot, openAiBot } from "@/utils/gpt";
 
+export const config = {
+    runtime: "edge"
+}
 export default withIronSessionApiRoute(handler, ironOptions)
 
 async function handler(req, res) {
@@ -39,13 +42,21 @@ async function handler(req, res) {
         // }
         console.log("Sending")
         let response = await openAiBot.question(query)
+        openAiBot.setMessages([...openAiBot.messages, {"role": "assistant", "content": response}])
 
         //We have user and assistant roles
-        let messagesToSave = openAiBot.messages.slice(0, 25)
-        console.log("Messages: ", messagesToSave) //obtains the 50 responses we'll be saving
-        // await addToGptHistorySection(user._id, 0, null, messagesToSave)
-        //Need to add some error handling
-        return res.json({success: true, response})
+        // let messagesToSave = openAiBot.messages.slice(0, 25)
+        // console.log("Messages: ", messagesToSave) //obtains the 50 responses we'll be saving
+        // // await addToGptHistorySection(user._id, 0, null, messagesToSave)
+        // //Need to add some error handling
+        return new Response({success: true, response}, completion.body, {
+            headers: {
+              "Access-Control-Allow-Origin": "*",
+              "Content-Type": "text/event-stream;charset=utf-8",
+              "Cache-Control": "no-cache, no-transform",
+              "X-Accel-Buffering": "no",
+            },
+          })
     } catch (error) {
         console.log("Error: ", error)
         return res.json({success: false})
