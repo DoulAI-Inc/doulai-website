@@ -14,7 +14,7 @@ async function handler(req, res) {
         
         console.log("Clearing")
         let response = await addToGptHistorySection(req.session.user._id, 0, null, [])
-        console.log(response.sections)
+        // console.log(response.sections)
         //Need to add some error handling
         return res.json({success: true, response})
     } catch (error) {

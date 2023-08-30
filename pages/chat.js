@@ -129,8 +129,8 @@ export default function Page({ user }) {
   const [isOpen, setIsOpen] = useState(true);
   const [loadingPast, setLoadingPast] = useState(false);
   const [errorMessage, setErrorMessage] = useState("Loading...");
-  const [paidMember, setPaidMember] = useState(
-    !(user.subscription == 1 || user.subscription == 2)
+  const [premiumMember, setPremiumMember] = useState(
+    user.subscription == 2
   );
   const [questions, setQuestions] = useState(0);
   const [initialLoad, setInitialLoad] = useState(true);
@@ -314,20 +314,25 @@ export default function Page({ user }) {
         let { value, done: doneReading } = readerOut
         done = doneReading;
         if(!done) {
-          console.log("Value: ", value)
+          // console.log("Value: ", value)
           let chunkValue = decoder.decode(value);
-          // console.log("1st: ", chunkValue)
+          console.log("1st: ", chunkValue)
           chunkValue = chunkValue.replaceAll("data: [DONE]", "").replace("data: ", "[").replaceAll("data: ", ",").replaceAll(/\s+/g, " ") + "]"
           // console.log("2nd: ", chunkValue)
-          chunkValue = JSON.parse(`${chunkValue}`)[0]
-          console.log("Parsed: ", chunkValue)
-          let content = chunkValue.choices[0].delta.content
-          console.log("Content: ", content)
-          let reason = chunkValue.choices[0].finish_reason
-          if(!reason) {
-            additions[0].content += content
-            setQueriesAndResponses([...additions, ...original]);
-            queriesAndResponsesRef.current = [...additions, ...original];
+          
+          if(chunkValue.length !== 0) {
+            chunkValue = JSON.parse(`${chunkValue}`)
+            console.log("Parsed: ", chunkValue)
+            chunkValue.forEach((chunk) => {
+              let content = chunk.choices[0].delta.content
+              console.log("Content: ", content)
+              let reason = chunk.choices[0].finish_reason
+              if(!reason) {
+                additions[0].content += content
+                setQueriesAndResponses([...additions, ...original]);
+                queriesAndResponsesRef.current = [...additions, ...original];
+              }
+            })
           }
         }
         setQuestions(questions + 1);
@@ -368,7 +373,7 @@ export default function Page({ user }) {
                 {subscriptions[user.subscription].title}
               </span>
             </div>
-            {!paidMember ? (
+            {!premiumMember ? (
               <div className="small font-semibold mx-auto text-grayPink">
                 *As a non-premium member you are limited to 5 messages <br />
                 Question Count: {questions}
@@ -449,7 +454,7 @@ export default function Page({ user }) {
             )}
             {!initialLoad ? (
               <>
-                {!(questions >= 5 && !paidMember) ? (
+                {!(questions >= 5 && !premiumMember) ? (
                   <div className="text-center py-2 w-full bg-blend-saturation">
                     <div className="w-3/4 mx-auto mb-4">
                       <p className="text-4xl font-rozhaOne text-primaryPink">
@@ -498,6 +503,7 @@ export default function Page({ user }) {
                             (res) => res.json()
                           );
                           if (data.success) {
+                            alert("Deleted history");
                             setQueriesAndResponses([]);
                           } else {
                             alert("Failed to delete history");
