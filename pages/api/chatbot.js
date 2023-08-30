@@ -1,28 +1,21 @@
-import { ironOptions } from "@/utils/ironConfig";
-import { loginUser, connectMongo, addToGptHistorySection, checkForUser, getGptHistory } from "@/utils/api"
-import { withIronSessionApiRoute } from "iron-session/next"
-import { sendEmail } from "@/utils/mailing";
-import { OpenaiBot, openAiBot } from "@/utils/gpt";
+// import { connectMongo } from "@/utils/api"
+import { openAiBot } from "@/utils/gpt";
 
 export const config = {
     runtime: "edge"
 }
-export default withIronSessionApiRoute(handler, ironOptions)
 
-async function handler(req, res) {
+export default async function handler(req, res) {
     //TODO: Refine chatGPT messags with specific system message, personality message, demographisc message, and standard messages
     //TODO: Add separate tabs like with ChatGPT
+    console.log("Loading it in")
     try {
-        await connectMongo()
-        
-        let content = []
-    
-        console.log(req.body)
-        let { query, sectionName, gptHistory } = req.body
-        console.log("Hello?")
-        console.log(gptHistory)
-        console.log(query)    
-        // let user = await checkForUser(req.session.user.username)
+        let content = await req.json()
+        // let content = req.body
+        console.log(content)
+        let { query, user, sectionName, gptHistory } = content
+        console.log("History: ", gptHistory)
+        console.log("Query: ", query)    
     
         // let pastQuestions = await getGptHistory(user._id)
         // if(pastQuestions) {
@@ -30,7 +23,6 @@ async function handler(req, res) {
         //     sectionContent = sectionContent.map(s => {return {role: s.role, content: s.content}})
         //     console.log("Section Content: ", sectionContent)
         gptHistory = gptHistory.map(s => {return s.role != "system" ? {role: s.role, content: s.content} : null})
-        let user = req.session.user
         // console.log("User: ", user)
         let hasAll = Number.isInteger(user.age) && user.country && user.region && Number.isInteger(user.incomeBracket) && Number.isInteger(user.raceEthnicity) && Number.isInteger(user.education) && Number.isInteger(user.pregnancyStatus)
         openAiBot.setMessages(gptHistory)
@@ -41,15 +33,12 @@ async function handler(req, res) {
         
         // }
         console.log("Sending")
-        let response = await openAiBot.question(query)
-        openAiBot.setMessages([...openAiBot.messages, {"role": "assistant", "content": response}])
-
-        //We have user and assistant roles
-        // let messagesToSave = openAiBot.messages.slice(0, 25)
-        // console.log("Messages: ", messagesToSave) //obtains the 50 responses we'll be saving
-        // // await addToGptHistorySection(user._id, 0, null, messagesToSave)
-        // //Need to add some error handling
-        return new Response({success: true, response}, completion.body, {
+        const stream = await OpenAIStream(payload);
+        return new Response(stream);
+        
+    } catch (error) {
+        console.log("Error: ", error)
+        return new Response({success: false, error}, {
             headers: {
               "Access-Control-Allow-Origin": "*",
               "Content-Type": "text/event-stream;charset=utf-8",
@@ -57,8 +46,5 @@ async function handler(req, res) {
               "X-Accel-Buffering": "no",
             },
           })
-    } catch (error) {
-        console.log("Error: ", error)
-        return res.json({success: false})
     }
 }

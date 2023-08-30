@@ -37,14 +37,6 @@ export const getServerSideProps = withIronSessionSsr(async function ({
 }) {
   await connectMongo();
   let user = null;
-  // if(user) {
-  //   delete user.key
-  //   delete user.salt
-  //   console.log("User: ", user)
-  //   console.log("Key: " + user.keys)
-  //   req.session.user = user
-  //   await req.session.save()
-  // }
   console.log("Session User in Profile View: ", req.session.user);
   console.log(`Undefined ${req.session.user === undefined}`);
   if (!req.session.user?.verified) {
@@ -288,9 +280,9 @@ export default function Page({ user }) {
         alert("Small error with chatbot, ask again or come back later");
         setLoading(false);
       }
-    }, 30000 * 1);
+    }, 6000 * 1);
     console.log("Queries etc...", queriesAndResponses);
-    const decoder = TextDecoder();
+    const decoder = new TextDecoder();
     let done = false;
     let data = await fetch("/api/chatbot", {
       method: "POST",
@@ -299,21 +291,30 @@ export default function Page({ user }) {
       },
       body: JSON.stringify({
         query,
+        user,
         gptHistory: queriesAndResponses,
       }),
-    }).then((res) => {
-      return res.json();
-    });
-    console.log(data);
-    foundResult = data.success;
+    })
+
+    
+    console.log("Data: ");
+    console.log(data)
+    foundResult = data.ok;
 
     if (foundResult) {
+      data = data.body
+      console.log(data.body)
       const reader = data.getReader();
-      additions.unshift({content, role: "assistant"})
+      additions.unshift({role: "assistant"})
       while (!done) {
-        const { value, done: doneReading } = await reader.read();
+        console.log("Whatsup")
+        const readerOut = await reader.read();
+        console.log(readerOut)
+        let { value, done: doneReading } = readerOut
         done = doneReading;
+        console.log("Value: ", value)
         const chunkValue = decoder.decode(value);
+        console.log("Chunk Value: ")
         console.log(chunkValue)
         // additions[0].content += chunkValue
         // setQuestions(questions + 1);
@@ -328,7 +329,7 @@ export default function Page({ user }) {
     }
   };
 
-  console.log("User: ", user);
+  // console.log("User: ", user);
 
   return (
     <div className="h-screen !bg-lightEarth justify-center items-center px-4 flex">

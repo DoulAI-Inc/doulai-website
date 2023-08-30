@@ -1,4 +1,4 @@
-import { Configuration, OpenAIApi, ResponseTypes } from "openai-edge"
+import { Configuration, OpenAIApi } from "openai-edge"
 import { ages, educationLevels, getCountry, incomeBrackets, raceEthnicities, trimesters } from "./standards";
 
 const configuration = new Configuration({
