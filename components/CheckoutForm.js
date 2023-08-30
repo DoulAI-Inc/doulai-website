@@ -5,12 +5,14 @@ import { CardElement, Elements, useElements, useStripe } from "@stripe/react-str
 import { loadStripe } from "@stripe/stripe-js";
 import { useRouter } from "next/router";
 import { useState } from "react";
+import Spinner from "./Spinner";
 
 
 export default function CheckoutForm({
     customerId,
     subscription,
-    close
+    close,
+    setError
 }) {
     const stripe = useStripe();
     const router = useRouter()
@@ -19,9 +21,11 @@ export default function CheckoutForm({
 
     const [disabled, setDisabled] = useState(false)
     const [priceId, setPriceId] = useState(subscriptions[subscription].priceId)
+    const [loading, setLoading] = useState(false)
 
     const handleCheckoutFormSubmit = async (e) => {
         e.preventDefault()
+        setLoading(true)
         console.log("Price ID: ", priceId)
 
         const linkData = await fetch("/api/stripe/purchase", {
@@ -33,13 +37,17 @@ export default function CheckoutForm({
             "Content-Type":"application/json"
           }
         }).then(res => res.json())
-
         console.log(linkData)
         if(linkData.success) {
-          console.log(linkData)
+          setLoading(false)
           router.push(linkData.url)
         } else {
-          alert(`The error we encountered: ${linkData.error}`)
+          //simulate a loading attempt
+          setTimeout(()=>{
+            setLoading(false)
+            close()
+            setError(linkData.error)
+          }, 1000)
         }
     }
 
@@ -55,7 +63,14 @@ export default function CheckoutForm({
                <span className="text-grayPink secondary">One time payment of</span> {subscriptions[subscription].price}
             </p>
           <button className="w-min mt-8 min-w-max mx-auto px-4 py-2 hover:bg-pink-400 transition duration-300 ease-in-out bg-primaryPink text-white rounded" disabled={!stripe && disabled} type="submit">
-            Pay Now
+            {
+              loading ? <div className='text-white flex'>
+              <div className='text-white mr-2 flex my-auto w-4 h-4'>
+                  <Spinner></Spinner>
+              </div>
+              Loading...
+              </div> : "Pay Now"
+            }
           </button>
           <button onClick={close} className="w-min absolute bottom-2 right-2 mt-8 min-w-max mx-auto px-4 py-2 transition duration-300 text-primaryPink hover:text-unsaturatedPink rounded" type="submit">
             <FontAwesomeIcon className="h-6" icon={faXmark}></FontAwesomeIcon>

@@ -25,10 +25,10 @@ async function handler(req, res) {
         // console.log(newUser)
         if(newUser.success) {
             console.log("Successfully updated")
-            // return res.redirect("/profile/?message=Issue with database&success=true")
+            return res.redirect("/profile/?message=Successful purchase!&success=true")
         } else {
             //Refund process bc the error was with out database
-            return res.redirect("/profile/?message=Issue with database&success=false")
+            return res.redirect("/profile/?message=Issue with database&success=false&additional=Contact doulai refunds to refund your purchase")
         }
     } catch (error) {
         console.log("Error: ", error)

@@ -24,7 +24,7 @@
 
 /* Track */
 ::-webkit-scrollbar-track {
-  background: #0000001d;
+  background: #00000007;
 }
 
 /* Handle */
@@ -104,18 +104,20 @@ body {
     @apply  text-3xl md:text-4xl lg:text-7xl
   }
 
-  .large {
-    @apply text-xl lg:text-2xl 
-  }
-  
-  .secondary {
-    @apply text-sm md:text-lg lg:text-xl 
-  }
-  
   .semi {
     @apply text-xl md:text-3xl
   }
 
+  .large {
+    @apply text-xl lg:text-2xl 
+  }
+  .secondary {
+    @apply text-sm md:text-lg lg:text-xl 
+  }
+  .tertiary {
+    @apply md:text-base lg:text-lg 
+  }
+  
   .small {
     @apply text-xs md:text-sm
   }
