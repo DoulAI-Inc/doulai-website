@@ -2,7 +2,7 @@ import { Configuration, OpenAIApi } from "openai-edge"
 import { ages, educationLevels, getCountry, incomeBrackets, raceEthnicities, trimesters } from "./standards";
 
 const configuration = new Configuration({
-    apiKey: process.env.OPEN_AI_KEY
+    apiKey: process.env.OPENAI_KEY
 })
 
 const openai = new OpenAIApi(configuration)

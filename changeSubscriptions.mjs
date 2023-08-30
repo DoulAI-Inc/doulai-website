@@ -84,7 +84,7 @@ async function changeSubscriptionTo(idOrEmail, subscriptionStatus) {
     }
   }
 let emails = [
-    // "diorrw@gmail.com",
+    "diorrw@gmail.com",
     // "kwillsun@exeter.edu",
     "azwebb@exeter.edu"
 ]

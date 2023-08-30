@@ -268,6 +268,7 @@ export default function Page({ user }) {
   }, []);
 
   const submitQuery = async () => {
+    let original = queriesAndResponses
     let foundResult = false;
     setQuery("");
     console.log("Query: ", query);
@@ -305,21 +306,31 @@ export default function Page({ user }) {
       data = data.body
       console.log(data.body)
       const reader = data.getReader();
-      additions.unshift({role: "assistant"})
+      additions.unshift({role: "assistant", content: ""})
       while (!done) {
         console.log("Whatsup")
         const readerOut = await reader.read();
         console.log(readerOut)
         let { value, done: doneReading } = readerOut
         done = doneReading;
-        console.log("Value: ", value)
-        const chunkValue = decoder.decode(value);
-        console.log("Chunk Value: ")
-        console.log(chunkValue)
-        // additions[0].content += chunkValue
-        // setQuestions(questions + 1);
-        // setQueriesAndResponses([...additions, ...queriesAndResponses]);
-        // queriesAndResponsesRef.current = [...additions, ...queriesAndResponses];
+        if(!done) {
+          console.log("Value: ", value)
+          let chunkValue = decoder.decode(value);
+          // console.log("1st: ", chunkValue)
+          chunkValue = chunkValue.replaceAll("data: [DONE]", "").replace("data: ", "[").replaceAll("data: ", ",").replaceAll(/\s+/g, " ") + "]"
+          // console.log("2nd: ", chunkValue)
+          chunkValue = JSON.parse(`${chunkValue}`)[0]
+          console.log("Parsed: ", chunkValue)
+          let content = chunkValue.choices[0].delta.content
+          console.log("Content: ", content)
+          let reason = chunkValue.choices[0].finish_reason
+          if(!reason) {
+            additions[0].content += content
+            setQueriesAndResponses([...additions, ...original]);
+            queriesAndResponsesRef.current = [...additions, ...original];
+          }
+        }
+        setQuestions(questions + 1);
       }
       setLoading(false);
     } else if (!foundResult) {

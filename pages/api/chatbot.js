@@ -33,12 +33,19 @@ export default async function handler(req, res) {
         
         // }
         console.log("Sending")
-        const stream = await OpenAIStream(payload);
-        return new Response(stream);
+        let response = await openAiBot.question(query)
         
+        return new Response(response.body, {
+            headers: {
+              "Access-Control-Allow-Origin": "*",
+              "Content-Type": "text/event-stream;charset=utf-8",
+              "Cache-Control": "no-cache, no-transform",
+              "X-Accel-Buffering": "no",
+            },
+          })
     } catch (error) {
         console.log("Error: ", error)
-        return new Response({success: false, error}, {
+        return new Response({success: false, error }, {
             headers: {
               "Access-Control-Allow-Origin": "*",
               "Content-Type": "text/event-stream;charset=utf-8",

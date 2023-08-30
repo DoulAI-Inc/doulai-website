@@ -1,13 +1,14 @@
 import { createParser, ParsedEvent, ReconnectInterval } from "eventsource-parser";
+import { openAiBot } from "./gpt";
 
 
-export async function OpenAIStream(query) {
+export async function OpenAIStream(query, bot) {
     const encoder = new TextEncoder();
     const decoder = new TextDecoder();
   
     let counter = 0;
   
-    const res = await openAiBot.question(query)
+    const res = await bot.question(query)
   
     const stream = new ReadableStream({
       async start(controller) {
