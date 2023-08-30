@@ -21,7 +21,7 @@ export default function SubscriptionCard({
   return (
     <>
       <div
-        onClick={upgradeTo}
+        onClick={subscription.index > activeSubscription ? upgradeTo : ()=>{}}
         className={`w-1/${split} ${
           subscription.index > activeSubscription ? "group cursor-pointer" : ""
         } h-72 flex flex-col z-0 hover:-translate-y-3 hover:-rotate-3 transition-all duration-300 ease-in-out bg-primaryPink text-start px-6 py-4 rounded`}

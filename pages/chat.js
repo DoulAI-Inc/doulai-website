@@ -124,7 +124,7 @@ export default function Page({ user }) {
   const [isOpen, setIsOpen] = useState(true)
   const [loadingPast, setLoadingPast] = useState(false)
   const [errorMessage, setErrorMessage] = useState("Loading...")
-  const [paidMember, setPaidMember] = useState(user.subscription == 1 || user.subscription == 2)
+  const [paidMember, setPaidMember] = useState(!(user.subscription == 1 || user.subscription == 2))
   const [questions, setQuestions] = useState(0)
   const [initialLoad, setInitialLoad] = useState(true)
 
@@ -324,7 +324,7 @@ export default function Page({ user }) {
         {
           !paidMember ? 
           <div className="small font-semibold mx-auto text-grayPink">
-            *As a member on trial you are limited to 5 messages <br/>
+            *As a non-premium member you are limited to 5 messages <br/>
             Question Count: {questions}
           </div> : <></>
         }
@@ -382,7 +382,7 @@ export default function Page({ user }) {
           {
             !(questions >= 5 && !paidMember) ?
             <div className="text-center py-2 w-full bg-blend-saturation">
-              <div className="w-1/2 mx-auto mb-4">
+              <div className="w-3/4 mx-auto mb-4">
                 <p className="text-4xl font-rozhaOne text-primaryPink">
                     Ask anything:
                 </p>
@@ -393,7 +393,7 @@ export default function Page({ user }) {
                     }
                 }} action="" className="space-y-4">
                     <input min={1} onChange={e=>setQuery(e.target.value)} value={query} type="text" className="w-3/4 px-2 py-1 text-primaryPink mx-auto appearance-none outline-none border-primaryPink bg-transparent border-b-2" />
-                    <button disabled={loading} type="submit" className={`px-2 w-min min-w-max ${!loading ? "text-white" : "text-primaryPink"} flex justify-center disabled:bg-transparent w-1/2 mx-auto py-1 bg-primaryPink hover:bg-rose-400 transition duration-300 ease-in-out rounded`}>
+                    <button disabled={loading} type="submit" className={`px-2 w-min min-w-max ${!loading ? "text-white" : "text-primaryPink"} flex justify-center disabled:bg-transparent w-1/2 mx-auto py-1 bg-primaryPink hover:bg-pink-400 transition duration-300 ease-in-out rounded`}>
                         <FontAwesomeIcon className={`${loading ? "animate-spin" : "hidden"} mr-2 w-3 h-3 my-auto`} icon={faSpinner}></FontAwesomeIcon>
                         {loading ? "Thinking..." : "Send"}
                     </button>

@@ -249,8 +249,10 @@ export default function Profile({ user }) {
       <Navbar user={user}></Navbar>
       <div className="relative">
         {
-          message ? <PopupMessage close={() => {
+          message && typeof messageSuccess !== "undefined" ? <PopupMessage close={() => {
             setMessage(null)
+            setAditional(null)
+            setMessageSuccess(null)
             router.replace('/profile', undefined, { shallow: true });
           }} additional={additional} message={message} success={messageSuccess} /> : <></>
         }
