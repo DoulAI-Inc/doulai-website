@@ -270,6 +270,10 @@ export default function Page({ user }) {
   const submitQuery = async () => {
     let original = queriesAndResponses
     let foundResult = false;
+    if(query.trim().length == 0) {
+      alert("Query is empty")
+      return
+    }
     setQuery("");
     console.log("Query: ", query);
     let additions = [];
@@ -471,8 +475,8 @@ export default function Page({ user }) {
                         className="space-y-4"
                       >
                         <input
-                          min={1}
-                          onChange={(e) => setQuery(e.target.value)}
+                          minLength={1}
+                          onChange={(e) => setQuery(e.target.value.replace(/\s+/g, " "))}
                           value={query}
                           type="text"
                           className="w-3/4 px-2 py-1 text-primaryPink mx-auto appearance-none outline-none border-primaryPink bg-transparent border-b-2"

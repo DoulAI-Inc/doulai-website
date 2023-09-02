@@ -25,7 +25,7 @@ async function handler(req, res) {
         // console.log(newUser)
         if(newUser.success) {
             console.log("Successfully updated")
-            req.session.user = sub
+            req.session.user.subscription = sub
             req.session.paymentCode = null
             req.session.payingFor = null
             await req.session.save()
