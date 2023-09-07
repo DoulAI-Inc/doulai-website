@@ -338,8 +338,8 @@ export const subscriptions = [
         index: 2,
         title: "Premium Membership",
         price: "$60",
-        priceId: process.env.PRODUCTION == "true" ? "price_1NnrjkDfNByv3uXPumwmS1hu" : "price_1NkIpNDfNByv3uXPCGl2bcZK",
-        benefits: [
+        priceId: process.env.PRODUCTION ? "price_1NnrjkDfNByv3uXPumwmS1hu" : "price_1NkIpNDfNByv3uXPCGl2bcZK",
+        benefits: [ 
             "Regular Benefits",
             "Access to all Blogs"
         ]
