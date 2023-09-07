@@ -6,6 +6,6 @@ export const ironOptions = {
   password: cookiePassword,
   // secure: true should be used in production (HTTPS) but can't be used in development (HTTP)
   cookieOptions: {
-    secure: process.env.PRODUCTION == true
+    secure: process.env.PRODUCTION == "true"
   },
 };
