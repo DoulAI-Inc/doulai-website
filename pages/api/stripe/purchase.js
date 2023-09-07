@@ -37,6 +37,7 @@ async function handler(req, res) {
           });
           return res.json({success: true, url: session.url})
     } catch (error) {
+      console.log(error)
       return res.json({success: false, error: "Error setting up the payment, please try again later"})
     }
 }
