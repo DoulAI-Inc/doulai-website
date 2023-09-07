@@ -326,7 +326,7 @@ export const subscriptions = [
         index: 1,
         title: "Regular Membership",
         price: "$50",
-        priceId: "price_1NkIoXDfNByv3uXPUavhfyCV",
+        priceId: process.env.PRODUCTION == "true" ? "price_1NnrjpDfNByv3uXP7K6Gv9xO" : "price_1NkIoXDfNByv3uXPUavhfyCV",
         benefits: [
             "Unlimited Messages with Chatbot",
             "Task List",
@@ -338,7 +338,7 @@ export const subscriptions = [
         index: 2,
         title: "Premium Membership",
         price: "$60",
-        priceId: "price_1NkIpNDfNByv3uXPCGl2bcZK",
+        priceId: process.env.PRODUCTION == "true" ? "price_1NnrjkDfNByv3uXPumwmS1hu" : "price_1NkIpNDfNByv3uXPCGl2bcZK",
         benefits: [
             "Regular Benefits",
             "Access to all Blogs"
