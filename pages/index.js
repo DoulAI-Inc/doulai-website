@@ -1,4 +1,5 @@
 import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 import { withIronSessionSsr } from "iron-session/next";
 import { ironOptions } from "@/utils/ironConfig";
 import { checkForUser, connectMongo } from "@/utils/api";
@@ -197,7 +198,7 @@ export default function Page({ user }) {
           </Link>
         </div>
         <div className="my-48">
-          <div className="secondary font-sans">Here at DoulAi, We Believe That</div>
+          <div className="secondary font-sans">Here at DoulAI, We Believe That</div>
           <div className="primary font-antiqua w-full sm:w-1/2 mx-auto">
             The power of support transforms pregnancy challenges into achievable milestones.
           </div>
@@ -227,6 +228,7 @@ export default function Page({ user }) {
         <DemographicsForm setShowDemographics={setShowDemographics} handleFormSubmit={handleFormSubmit} user={user}/>
         : <></>
       }
+      <Footer />
     </div>
   );
 }
