@@ -125,22 +125,22 @@ export default function Page() {
   })
 
   return (
-    <div className='flex items-center h-screen'>
+    <div className='flex items-center h-screen bg-gradient-to-b from-unsaturatedPink via-white to-unsaturatedPink'>
       <Link href={"/"}>
         <FontAwesomeIcon className="w-8 h-8 hover:text-unsaturatedPink duration-300 transition ease-in-out fixed cursor-pointer text-primaryPink top-4 right-4" icon={faXmark}></FontAwesomeIcon>
       </Link>
         <div className={`my-auto w-11/12 md:w-2/3 lg:w-5/12 bg-lightGreen mx-auto px-10 py-6 text-center rounded font-playfair`}>
-            <div className="primary text-primaryPink text-center font-antiqua mx-auto font-bold">
-            Login
+            <div className="primary text-primaryPink py-10 text-center font-antiqua mx-auto font-bold">
+            Log In
             </div>
             <form onSubmit={(e) => {
               e.preventDefault()
               handleSubmit()
             }} className='text-center text-primaryPink w-full flex flex-col items-center'>
-                <label htmlFor="" className="text-lg">Username or Email:</label>
-                <input autoComplete='on' required onChange={e => setUsernameOrEmail(e.target.value)} value={usernameOrEmail} type="text" className='pb-0.5 border-b-2 border-primaryPink bg-inherit outline-none w-2/3 lg:w-1/2' />
-                <label htmlFor="" className="text-lg">Password:</label>
-                <input autoComplete='on' required onChange={e => setPassword(e.target.value)} value={password} type="password" className='pb-0.5 border-b-2 border-primaryPink bg-inherit outline-none w-2/3 lg:w-1/2' />
+                <label htmlFor="" className="text-lg pt-5">Username or Email:</label>
+                <input autoComplete='on' required onChange={e => setUsernameOrEmail(e.target.value)} value={usernameOrEmail} type="text" className='pb-1 border-b-2 border-primaryPink bg-inherit outline-none w-2/3 lg:w-1/2' />
+                <label htmlFor="" className="text-lg pt-5">Password:</label>
+                <input autoComplete='on' required onChange={e => setPassword(e.target.value)} value={password} type="password" className='pb-1 mb-5 border-b-2 border-primaryPink bg-inherit outline-none w-2/3 lg:w-1/2' />
                   <button disabled={submitDisabled} type='submit' className='px-4 flex py-2 text-white disabled:bg-primaryPink bg-pink-300 hover:bg-pink-400 transtion duration-300 ease-in-out rounded mt-2'>
                   {!loading ? "Submit" : <>
                       <div className='text-white mr-2 flex my-auto w-4 h-4'>
@@ -150,8 +150,8 @@ export default function Page() {
                       </>}
                   </button>
             </form>
-            <Link href={"/auth/signup"} onClick={() => setShowingModal(false)} className="text-grayPink flex mx-auto w-min min-w-max font-sans cursor-pointer hover:text-primaryPink duration-300 ease-in-out transition font-bold">
-                Signup
+            <Link href={"/auth/signup"} onClick={() => setShowingModal(false)} className="text-grayPink flex mx-auto w-min min-w-max font-sans cursor-pointer hover:text-primaryPink duration-300 ease-in-out transition font-bold py-6">
+                Sign Up
               </Link>
             <button disabled={forgotDisabled} onClick={() => {
               setShowingModal(true)
@@ -198,7 +198,7 @@ export default function Page() {
             <label htmlFor="" className="text-lg">Username or Email:</label>
             <input required onChange={e => setForgotEmail(e.target.value)} value={forgotEmail} type="email" className='mx-auto border-b-2 text-center bg-inherit outline-none w-1/2 border-primaryPink' />
             <div className="flex w-min min-w-max gap-2 mx-auto">
-              <button className='bg-pink-300 hover:bg-pink-400 duration-300 ease-in-out transition text-white px-2 py-1 mx-auto w-min rounded mt-4' type="submit">
+              <button className='bg-pink-300 hover:bg-pink-400 duration-300 ease-in-out transition text-white px-2 py-4 mt-4 mx-auto w-min rounded' type="submit">
               {!loadingReset ? "Submit" : <div className='text-white flex'>
                       <div className='text-white mr-2 flex my-auto w-4 h-4'>
                           <Spinner></Spinner>

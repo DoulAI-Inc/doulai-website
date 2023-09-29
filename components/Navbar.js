@@ -71,8 +71,8 @@ export default function Navbar({user}) {
                     <Link className={`${hidden ? "cursor-default" : "cursor-pointer"} hover:text-unsaturatedPink transition duration-300 ease-in-out`} href={"/api/logout"}>Logout</Link>                
                 </> : 
                 <>
-                    <Link className={`${hidden ? "cursor-default" : "cursor-pointer"} hover:text-unsaturatedPink transition duration-300 ease-in-out`} href={"/auth/login"}>Login</Link>
-                    <Link className={`${hidden ? "cursor-default" : "cursor-pointer"} hover:text-unsaturatedPink transition duration-300 ease-in-out`} href={"/auth/signup"}>Signup</Link>                
+                    <Link className={`${hidden ? "cursor-default" : "cursor-pointer"} hover:text-unsaturatedPink transition duration-300 ease-in-out`} href={"/auth/login"}>Log In</Link>
+                    <Link className={`${hidden ? "cursor-default" : "cursor-pointer"} hover:text-unsaturatedPink transition duration-300 ease-in-out`} href={"/auth/signup"}>Sign Up</Link>                
                 </>}
             </div>
         </div>

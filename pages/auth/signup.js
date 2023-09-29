@@ -112,7 +112,7 @@ export default function Page() {
   });
 
   return (
-    <div className="h-screen flex items-center">
+    <div className="h-screen flex items-center bg-gradient-to-b from-unsaturatedPink via-white to-unsaturatedPink">
       <Link href={"/"}>
         <FontAwesomeIcon
           className="w-8 h-8 hover:text-unsaturatedPink duration-300 transition ease-in-out fixed cursor-pointer text-primaryPink top-4 right-4"
@@ -131,11 +131,11 @@ export default function Page() {
         }}
         className={`mt-8 w-4/5 sm:w-5/12 bg-lightGreen mx-auto px-10 py-6 text-center rounded font-playfair`}
       >
-        <div className="primary text-center font-antiqua text-primaryPink mx-auto font-bold">
-          Signup
+        <div className="primary text-center font-antiqua text-primaryPink mx-auto font-bold py-10">
+          Sign Up
         </div>
         <div className="text-center w-full text-primaryPink flex flex-col items-center">
-          <label htmlFor="" className="text-lg">
+          <label htmlFor="" className="text-lg pt-5">
             Username:
           </label>
           <input
@@ -143,9 +143,9 @@ export default function Page() {
             onChange={(e) => setUsername(e.target.value)}
             value={username}
             type="text"
-            className="pb-0.5 border-b-2 border-primaryPink bg-inherit outline-none w-1/2"
+            className="pb-1 border-b-2 border-primaryPink bg-inherit outline-none w-1/2"
           />
-          <label htmlFor="" className="text-lg">
+          <label htmlFor="" className="text-lg pt-5">
             Email:
           </label>
           <input
@@ -153,9 +153,9 @@ export default function Page() {
             required
             onChange={(e) => setEmail(e.target.value)}
             value={email}
-            className="pb-0.5 border-b-2 border-primaryPink bg-inherit outline-none w-1/2"
+            className="pb-1 border-b-2 border-primaryPink bg-inherit outline-none w-1/2"
           />
-          <label htmlFor="" className="text-lg">
+          <label htmlFor="" className="text-lg pt-5">
             Password:
           </label>
           <input
@@ -163,9 +163,9 @@ export default function Page() {
             onChange={(e) => setPassword(e.target.value)}
             value={password}
             type="password"
-            className="pb-0.5 border-b-2 border-primaryPink bg-inherit outline-none w-1/2"
+            className="pb-1 border-b-2 border-primaryPink bg-inherit outline-none w-1/2"
           />
-          <div className="flex align-baseline text-grayPink small mt-2">
+          <div className="flex align-baseline text-grayPink small mt-2 pt-5">
           <input onClick={(e) => {
             console.log(!agreed)
             setAgreed(!agreed)
@@ -176,7 +176,7 @@ export default function Page() {
           <button
             disabled={submitDisabled}
             type="submit"
-            className={`px-4 py-2 flex text-white disabled:bg-primaryPink bg-pink-300 hover:bg-pink-400 transtion duration-300 ease-in-out rounded mt-2`}
+            className={`my-5 px-4 py-2 flex text-white disabled:bg-primaryPink bg-pink-300 hover:bg-pink-400 transtion duration-300 ease-in-out rounded`}
           >
             {!loading ? (
               "Submit"
@@ -194,7 +194,7 @@ export default function Page() {
           href={"/auth/login"}
           className="text-grayPink flex mx-auto w-min min-w-max font-sans cursor-pointer hover:text-primaryPink duration-300 ease-in-out transition font-bold"
         >
-          Login
+          Log In
         </Link>
       <div className="flex mt-8 flex-col">
         <div className="secondary font-bold text-primaryPink underline decoration-2 decoration-unsaturatedPink">
